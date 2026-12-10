@@ -4,7 +4,7 @@ import type { Messages } from '..';
 export const HEALTH_NOTICE: Messages['HEALTH_NOTICE'] = [
   "Remanso és un quadern personal de notes, objectius i hàbits. No és un servei sanitari: no diagnostica, no tracta i no substitueix un professional de la salut.",
   "Les tècniques provenen de la recerca en autoajuda; els seus efectes solen ser modestos i varien d'una persona a una altra. Si el que vols canviar afecta la teva salut, o et preocupa, un professional et pot acompanyar millor que aquesta aplicació.",
-  "Si estàs en perill, truca al 112 o a una persona de confiança. A Espanya, el 024 atén la conducta suïcida les 24 hores, de manera gratuïta i confidencial.",
+  "Si estàs en perill, truca al 112 o a una persona de confiança. A Espanya, el 024 atén la conducta suïcida les 24 hores, de manera gratuïta i confidencial. A la resta de països: findahelpline.com.",
 ];
 
 export const PRIVACY_NOTICE: Messages['PRIVACY_NOTICE'] = "Remanso ho desa tot en aquest dispositiu, xifrat amb la teva contrasenya. No hi ha servidor, no hi ha compte, no s'envia res enlloc. Si esborres les dades del navegador o perds el dispositiu sense còpia, es perden. Si oblides la contrasenya, no es poden recuperar.";

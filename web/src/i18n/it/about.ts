@@ -2,7 +2,7 @@
 export const HEALTH_NOTICE = [
   'Remanso è un quaderno personale di note, obiettivi e abitudini. Non è un servizio sanitario: non fa diagnosi, non cura e non sostituisce un professionista della salute.',
   'Le tecniche provengono dalla ricerca sull\'auto-aiuto; i loro effetti di solito sono modesti e variano da una persona all\'altra. Se ciò che vuoi cambiare riguarda la tua salute, o ti preoccupa, un professionista può seguirti meglio di questa applicazione.',
-  'Se sei in pericolo, chiama il 112 o una persona di fiducia. Per trovare una linea di ascolto: findahelpline.com.',
+  'Se sei in pericolo, chiama il 112 o una persona di fiducia. In Italia puoi parlare con Telefono Amico Italia: 02 2327 2327. Altrove: findahelpline.com.',
 ];
 
 export const PRIVACY_NOTICE = 'Remanso conserva tutto su questo dispositivo, cifrato con la tua password. Non c\'è un server, non c\'è un account, niente viene inviato da nessuna parte. Se cancelli i dati del browser o perdi il dispositivo senza una copia, i dati vanno persi. Se dimentichi la password, non si possono recuperare.';

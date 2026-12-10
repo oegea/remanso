@@ -362,7 +362,7 @@ export const T = {
   SUPERVISED_LABEL: "Uso con acompañamiento profesional",
   SUPERVISED_HELP: "Si un profesional de la salud conoce lo que registras aquí y te acompaña, los avisos de derivación se acortan.",
   SUPERVISED_CONFIRM_TITLE: "Acortar los avisos",
-  SUPERVISED_CONFIRM_BODY: "Los avisos de Remanso existen porque la autoayuda sin acompañamiento funciona peor que la acompañada, y porque algunas conductas necesitan atención médica. Si activas esta opción, Remanso dará por hecho que un profesional de la salud conoce lo que registras aquí y te acompaña: los avisos largos se sustituyen por una nota breve, que se mantiene tras una apuesta o un daño, y la indicación del 112 en caso de peligro no desaparece nunca. Puedes desactivarlo cuando quieras.",
+  SUPERVISED_CONFIRM_BODY: "Los avisos de Remanso existen porque la autoayuda sin acompañamiento funciona peor que la acompañada, y porque algunas conductas necesitan atención médica. Si activas esta opción, Remanso dará por hecho que un profesional de la salud conoce lo que registras aquí y te acompaña: los avisos largos se sustituyen por una nota breve, que se mantiene tras una apuesta o después de hacerte daño, y la indicación del 112 en caso de peligro no desaparece nunca. Puedes desactivarlo cuando quieras.",
   SUPERVISED_CONFIRM_CHECK: "Confirmo que uso Remanso con el acompañamiento de un profesional de la salud que conoce lo que registro aquí.",
   SUPERVISED_CONFIRM_BTN: "Confirmo y activo",
   SUPERVISED_ON_NOTE: "Avisos acortados. Lo que registras aquí merece comentarse con quien te acompaña.",

@@ -2,7 +2,7 @@
 export const HEALTH_NOTICE = [
   'Remanso is a personal notebook for notes, goals and habits. It is not a health service: it does not diagnose or treat anything, and it does not replace a health professional.',
   'The techniques come from self-help research; their effects tend to be modest and vary from person to person. If what you want to change affects your health, or worries you, a GP or mental-health professional can support you better than this app.',
-  'If you are in danger, call your local emergency number (112 in Europe, 999 in the UK, 911 in the US and Canada) or someone you trust. In the UK and Ireland, Samaritans: 116 123. In the US: 988. Elsewhere: findahelpline.com.',
+  'If you are in danger, call your local emergency number (112 in Europe, 999 in the UK, 911 in the US and Canada) or someone you trust. In the UK and Ireland, Samaritans: 116 123. In the US and Canada: 988. Elsewhere: findahelpline.com.',
 ];
 
 export const PRIVACY_NOTICE = 'Remanso keeps everything on this device, encrypted with your password. There is no server and no account, and nothing is sent anywhere. If you clear your browser data or lose the device without a backup, it is gone. If you forget the password, it cannot be recovered.';

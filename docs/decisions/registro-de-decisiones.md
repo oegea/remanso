@@ -616,7 +616,8 @@ la evidencia manda.
   - **Avisos de seguridad por idioma, no por país.** El 024 es sólo de España; cada idioma
     da el número de emergencias y las líneas de crisis verificadas de los países donde más
     se habla (Francia 3114; Alemania 0800 111 0 111, Austria 142, Suiza 143; Portugal SNS 24
-    y Brasil CVV 188; Ucrania 7333; Japón いのちの電話; China 12356; Reino Unido e Irlanda
+    y Brasil CVV 188; Ucrania 7333; Japón よりそいホットライン 0120-279-338, gratuita y 24 h; China 12356;
+    Italia Telefono Amico 02 2327 2327; Reino Unido e Irlanda
     116 123, EE. UU. 988), y findahelpline.com cuando no hay una línea clara.
 - **Detalles que dependen del idioma.**
   - Cada idioma pone las formas de plural que necesita: el ruso y el ucraniano usan
