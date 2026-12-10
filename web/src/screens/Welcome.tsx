@@ -6,8 +6,11 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { WELCOME_STEPS } from '../text/about';
+import { L, fmt } from '../i18n';
+import { Icon } from '../ui/Icon';
+import { LanguagePicker } from '../ui/LanguagePicker';
 
-export function Welcome({ onDone, onSkip, doneLabel = 'Siguiente', extraStep }: { onDone: () => void; onSkip?: () => void; doneLabel?: string; extraStep?: { title: string; body: string[] } }) {
+export function Welcome({ onDone, onSkip, doneLabel, extraStep, languagePicker = false }: { onDone: () => void; onSkip?: () => void; doneLabel?: string; extraStep?: { title: string; body: readonly string[] }; languagePicker?: boolean }) {
   const [i, setI] = useState(0);
   const reduce = useReducedMotion();
   const steps = extraStep ? [...WELCOME_STEPS, extraStep] : WELCOME_STEPS;
@@ -16,7 +19,7 @@ export function Welcome({ onDone, onSkip, doneLabel = 'Siguiente', extraStep }: 
   const ease = [0.2, 0.8, 0.2, 1] as const;
   return (
     <div className="welcome stack-lg">
-      <div className="steps" role="img" aria-label={`Paso ${i + 1} de ${steps.length}`}>
+      <div className="steps" role="img" aria-label={fmt(L.access.stepOf, { n: i + 1, total: steps.length })}>
         {steps.map((s, k) => <span key={s.title} className={k <= i ? 'is-on' : ''} />)}
       </div>
       <AnimatePresence mode="wait">
@@ -38,11 +41,18 @@ export function Welcome({ onDone, onSkip, doneLabel = 'Siguiente', extraStep }: 
         </motion.section>
       </AnimatePresence>
       <div className="stack">
-        <button className="btn btn-primary btn-block" onClick={() => (last ? onDone() : setI(i + 1))}>{last ? doneLabel : 'Siguiente'}</button>
+        <button className="btn btn-primary btn-block" onClick={() => (last ? onDone() : setI(i + 1))}>{last ? (doneLabel ?? L.access.next) : L.access.next}</button>
         <div className="row" style={{ justifyContent: 'space-between' }}>
-          <button className="btn btn-text" style={{ visibility: i === 0 ? 'hidden' : 'visible' }} onClick={() => setI(i - 1)}>Atrás</button>
-          {onSkip && !last && <button className="btn btn-text" onClick={onSkip}>Saltar la presentación</button>}
+          <button className="btn btn-text" style={{ visibility: i === 0 ? 'hidden' : 'visible' }} onClick={() => setI(i - 1)}>{L.access.back}</button>
+          {onSkip && !last && <button className="btn btn-text" onClick={onSkip}>{L.access.skipWelcome}</button>}
         </div>
+        {/* Sólo en el primer paso: si el idioma detectado no es el suyo, se cambia antes de leer. */}
+        {languagePicker && i === 0 && (
+          <div className="row t-foot t-muted" style={{ gap: 8, justifyContent: 'center' }}>
+            <Icon name="globe" size={16} />
+            <LanguagePicker />
+          </div>
+        )}
       </div>
     </div>
   );

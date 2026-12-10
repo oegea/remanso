@@ -7,7 +7,7 @@ import { fmtDateShort, fmtTime } from '../domain/dates';
 import { Topbar } from '../ui/Topbar';
 import { Icon } from '../ui/Icon';
 import { T } from '../text/texts';
-import { plural } from '../text/plural';
+import { L, plural } from '../i18n';
 
 export function DiaryList() {
   const dataVersion = useDataVersion();
@@ -26,13 +26,13 @@ export function DiaryList() {
   let lastDay = '';
   return (
     <div className="screen">
-      <Topbar title={T.DIARY} subtitle={total ? plural(total, 'entrada', 'entradas') : undefined}
-        actions={<button className="btn btn-primary" onClick={create}><Icon name="plus" /> Escribir</button>} />
+      <Topbar title={T.DIARY} subtitle={total ? plural(total, L.notes.entries) : undefined}
+        actions={<button className="btn btn-primary" onClick={create}><Icon name="plus" /> {L.notes.write}</button>} />
       <div className="content screen-body">
         {entries.length === 0 ? (
           <div className="empty">
             <p>{T.DIARY_EMPTY[0]}</p>
-            <p>Toca «Escribir» para empezar. No hay plantilla ni preguntas: escribe lo que quieras.</p>
+            <p>{L.notes.diaryEmptyHint}</p>
           </div>
         ) : (
           <div className="list" role="list">
@@ -47,7 +47,7 @@ export function DiaryList() {
                       <span className="t-foot t-muted num">{fmtTime(e.created_at)}</span>
                       {e.title && <span className="title ellipsis">{e.title}</span>}
                       <span className="grow" />
-                      <span className="t-foot t-faint num">{plural(e.words, 'palabra', 'palabras')}</span>
+                      <span className="t-foot t-faint num">{plural(e.words, L.common.words)}</span>
                     </div>
                     {e.preview && <div className="preview">{e.preview}</div>}
                   </Link>
@@ -55,7 +55,7 @@ export function DiaryList() {
               );
             })}
             {entries.length >= limit && entries.length < total && (
-              <button className="btn btn-text" onClick={() => setLimit(limit + 100)}>Ver más</button>
+              <button className="btn btn-text" onClick={() => setLimit(limit + 100)}>{L.notes.seeMore}</button>
             )}
           </div>
         )}

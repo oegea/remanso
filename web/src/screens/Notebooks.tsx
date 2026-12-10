@@ -9,6 +9,7 @@ import { Icon } from '../ui/Icon';
 import { Prompt, Confirm, Choice } from '../ui/Sheet';
 import { announce } from '../ui/Live';
 import { T } from '../text/texts';
+import { L, fmt, plural } from '../i18n';
 
 export function NotebookList() {
   const dataVersion = useDataVersion();
@@ -20,28 +21,28 @@ export function NotebookList() {
   const menuFor = sheet && typeof sheet === 'object' && 'menu' in sheet ? sheet.menu : null;
   return (
     <div className="screen">
-      <Topbar title={T.NOTEBOOKS} actions={<button className="btn btn-primary" onClick={() => setSheet('new')}><Icon name="plus" /> Nuevo</button>} />
+      <Topbar title={T.NOTEBOOKS} actions={<button className="btn btn-primary" onClick={() => setSheet('new')}><Icon name="plus" /> {L.notes.newNotebook}</button>} />
       <div className="content screen-body">
         {books.length === 0 ? (
-          <div className="empty"><p>{T.NOTEBOOKS_EMPTY[0]}</p><p>Un cuaderno agrupa notas: ideas, un proyecto, listas, lo que quieras.</p></div>
+          <div className="empty"><p>{T.NOTEBOOKS_EMPTY[0]}</p><p>{L.notes.notebooksHint}</p></div>
         ) : (
           <div className="list">
             {books.map((b) => (
               <div key={b.id} className="list-item">
                 <Link href={`/cuadernos/${b.id}`} className="grow" style={{ color: b.archived ? 'var(--ink-2)' : 'var(--ink)' }}>
                   <div>{b.name}</div>
-                  <div className="meta">{b.archived ? T.NOTEBOOK_ARCHIVED + ' · ' : ''}{b.note_count} {T.NOTES_COUNT}</div>
+                  <div className="meta">{b.archived ? T.NOTEBOOK_ARCHIVED + ' · ' : ''}{plural(b.note_count, L.notes.noteCount)}</div>
                 </Link>
-                <button className="btn btn-icon" aria-label={`Opciones de ${b.name}`} onClick={() => setSheet({ menu: b })}><Icon name="more" /></button>
+                <button className="btn btn-icon" aria-label={fmt(L.notes.notebookOptions, { name: b.name })} onClick={() => setSheet({ menu: b })}><Icon name="more" /></button>
               </div>
             ))}
           </div>
         )}
-        <button className="btn btn-text" style={{ marginTop: 16 }} onClick={() => setShowArchived(!showArchived)}>{showArchived ? 'Ocultar archivados' : 'Mostrar archivados'}</button>
+        <button className="btn btn-text" style={{ marginTop: 16 }} onClick={() => setShowArchived(!showArchived)}>{showArchived ? L.notes.hideArchivedNotebooks : L.notes.showArchivedNotebooks}</button>
       </div>
-      <Prompt open={sheet === 'new'} onClose={() => setSheet(null)} title={T.NOTEBOOK_NAME_PROMPT} submitLabel="Crear"
+      <Prompt open={sheet === 'new'} onClose={() => setSheet(null)} title={T.NOTEBOOK_NAME_PROMPT} submitLabel={L.notes.create}
         onSubmit={(v) => { if (v.trim()) { const id = nb.createNotebook(db, v); bumpData(); navigate(`/cuadernos/${id}`); } }} />
-      <Choice open={!!menuFor} onClose={() => setSheet(null)} title={menuFor?.name ?? ''} options={['Renombrar', menuFor?.archived ? T.UNARCHIVE : T.ARCHIVE, 'Borrar cuaderno y notas']}
+      <Choice open={!!menuFor} onClose={() => setSheet(null)} title={menuFor?.name ?? ''} options={[L.notes.rename, menuFor?.archived ? T.UNARCHIVE : T.ARCHIVE, L.notes.deleteNotebookAndNotes]}
         onPick={(i) => {
           if (!menuFor) return;
           if (i === 0) setSheet({ rename: menuFor });
@@ -51,8 +52,8 @@ export function NotebookList() {
       <Prompt open={!!(sheet && typeof sheet === 'object' && 'rename' in sheet)} onClose={() => setSheet(null)} title={T.NOTEBOOK_NAME_PROMPT}
         initial={sheet && typeof sheet === 'object' && 'rename' in sheet ? sheet.rename.name : ''}
         onSubmit={(v) => { if (sheet && typeof sheet === 'object' && 'rename' in sheet && v.trim()) { nb.renameNotebook(db, sheet.rename.id, v, sheet.rename.description); bumpData(); } }} />
-      <Confirm open={!!(sheet && typeof sheet === 'object' && 'del' in sheet)} onClose={() => setSheet(null)} destructive title="¿Borrar el cuaderno?" body={T.NOTEBOOK_DELETE_CONFIRM} confirmLabel="Borrar"
-        onConfirm={() => { if (sheet && typeof sheet === 'object' && 'del' in sheet) { nb.deleteNotebook(db, sheet.del.id); bumpData(); announce('Cuaderno borrado.'); } }} />
+      <Confirm open={!!(sheet && typeof sheet === 'object' && 'del' in sheet)} onClose={() => setSheet(null)} destructive title={L.notes.deleteNotebookTitle} body={T.NOTEBOOK_DELETE_CONFIRM} confirmLabel={L.notes.delete}
+        onConfirm={() => { if (sheet && typeof sheet === 'object' && 'del' in sheet) { nb.deleteNotebook(db, sheet.del.id); bumpData(); announce(L.notes.notebookDeleted); } }} />
     </div>
   );
 }
@@ -70,17 +71,17 @@ export function NoteList() {
   if (!book) return null;
   return (
     <div className="screen">
-      <Topbar title={book.name} back="/cuadernos" actions={<button className="btn btn-primary" onClick={() => setSheet('new')}><Icon name="plus" /> Nota</button>} />
+      <Topbar title={book.name} back="/cuadernos" actions={<button className="btn btn-primary" onClick={() => setSheet('new')}><Icon name="plus" /> {L.notes.newNote}</button>} />
       <div className="content screen-body">
         {notes.length === 0 ? (
-          <div className="empty"><p>{T.NOTES_EMPTY[0]}</p><p>Toca «Nota» para escribir la primera.</p></div>
+          <div className="empty"><p>{T.NOTES_EMPTY[0]}</p><p>{L.notes.notesEmptyHint}</p></div>
         ) : (
           <div className="list">
             {notes.map((n) => (
               <Link key={n.id} href={`/cuadernos/${nbId}/${n.id}`} className="entry-row">
                 <div className="row">
                   {n.pinned && <Icon name="pin" size={14} className="t-muted" aria-label={T.NOTE_PINNED} />}
-                  <span className="title ellipsis" style={{ color: n.archived ? 'var(--ink-2)' : undefined }}>{n.title || '(sin título)'}</span>
+                  <span className="title ellipsis" style={{ color: n.archived ? 'var(--ink-2)' : undefined }}>{n.title || L.notes.untitled}</span>
                   <span className="grow" />
                   <span className="t-foot t-faint">{fmtDateCompact(tsToDay(n.updated_at))}</span>
                 </div>
@@ -89,9 +90,9 @@ export function NoteList() {
             ))}
           </div>
         )}
-        <button className="btn btn-text" style={{ marginTop: 16 }} onClick={() => setShowArchived(!showArchived)}>{showArchived ? 'Ocultar archivadas' : 'Mostrar archivadas'}</button>
+        <button className="btn btn-text" style={{ marginTop: 16 }} onClick={() => setShowArchived(!showArchived)}>{showArchived ? L.notes.hideArchivedNotes : L.notes.showArchivedNotes}</button>
       </div>
-      <Prompt open={sheet === 'new'} onClose={() => setSheet(null)} title={T.NOTE_TITLE_PROMPT} submitLabel="Crear"
+      <Prompt open={sheet === 'new'} onClose={() => setSheet(null)} title={T.NOTE_TITLE_PROMPT} submitLabel={L.notes.create}
         onSubmit={(v) => { const id = nb.createNote(db, nbId, v); bumpData(); navigate(`/cuadernos/${nbId}/${id}?nueva=1`); }} />
     </div>
   );

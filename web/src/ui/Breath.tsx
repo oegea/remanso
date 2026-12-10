@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { T } from '../text/texts';
+import { L } from '../i18n';
 
 export const BREATH_IN_MS = 4000;
 export const BREATH_OUT_MS = 6000;
@@ -26,7 +27,7 @@ export function Breath() {
     return () => window.clearTimeout(id);
   }, []);
   return (
-    <div className="breath" role="group" aria-label="Guía de respiración">
+    <div className="breath" role="group" aria-label={L.impulses.breathGuide}>
       <div className={`breath-ring ${reduce ? 'is-static' : ''}`} aria-hidden="true"><div className="breath-core" /></div>
       <p className="breath-label" aria-live="polite" aria-atomic="true">{phase === 'in' ? T.BREATH_IN : T.BREATH_OUT}</p>
       <p className="t-foot t-muted" style={{ textAlign: 'center' }}>{reduce ? T.BREATH_HINT_STATIC : T.BREATH_HINT}</p>

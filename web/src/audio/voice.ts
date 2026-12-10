@@ -7,14 +7,16 @@
  * y `warmVoice` las pide todas de golpe para que la sesión funcione sin conexión.
  */
 import LINES from './voice-lines.json';
+import { L } from '../i18n';
 
 export type VoiceId = keyof typeof LINES;
 export type VoiceName = 'serena' | 'ryan';
 
 export const VOICE_IDS = Object.keys(LINES) as VoiceId[];
-export const VOICES: { id: VoiceName; label: string; desc: string }[] = [
-  { id: 'serena', label: 'Serena', desc: 'voz femenina' },
-  { id: 'ryan', label: 'Ryan', desc: 'voz masculina' },
+/** `label` es el nombre propio de la voz; `desc` se lee del idioma vigente. */
+export const VOICES: { id: VoiceName; label: string; readonly desc: string }[] = [
+  { id: 'serena', label: 'Serena', get desc() { return L.meditate.voiceFemale; } },
+  { id: 'ryan', label: 'Ryan', get desc() { return L.meditate.voiceMale; } },
 ];
 
 export function isVoiceName(v: unknown): v is VoiceName { return v === 'serena' || v === 'ryan'; }

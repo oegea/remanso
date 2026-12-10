@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "nota": "Catálogo declarativo de técnicas. Origem e limites em docs/research/interventions.md e evidence-matrix.md. Os números vêm apenas de fontes lidas.",
+  "tecnicas": [
+    {
+      "clave": "registro_conducta",
+      "nombre": "Registo da ação",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Anotar se a ação foi feita, no momento, com um gesto.",
+      "explicacion": "Consiste em anotar, com um só toque, se hoje fizeste a ação a que te propuseste. Parece pouca coisa, mas é das técnicas mais bem estudadas: o simples facto de registar um comportamento torna mais provável que se repita. No Remanso é a marca diária de cada ação, sem sequências nem pontuações.",
+      "evidencia": [
+        "Harkin et al., 2016 (d+ = 0,40; registar o comportamento muda o comportamento)",
+        "Michie et al., 2009"
+      ],
+      "limites": "Efeito pequeno a moderado; medido quase sempre em intervenções acompanhadas."
+    },
+    {
+      "clave": "meta_proceso",
+      "nombre": "Meta específica de comportamento",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Formular a meta como um comportamento concreto com frequência semanal.",
+      "explicacion": "Em vez de um resultado («perder cinco quilos»), a meta formula-se como algo que fazes e que depende de ti («caminhar meia hora, três vezes por semana»). As metas concretas e com frequência semanal funcionam melhor do que as vagas ou as que exigem «todos os dias». É a forma como o Remanso te pede que definas as ações de um objetivo.",
+      "evidencia": [
+        "Locke & Latham, 2002",
+        "Epton et al., 2017 (d = 0,34)"
+      ],
+      "limites": "Metas difíceis só ajudam se forem vistas como alcançáveis; nunca «todos os dias» por omissão."
+    },
+    {
+      "clave": "senal_contexto",
+      "nombre": "Sinal de contexto",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Associar a ação a um momento, lugar ou ação anterior estável.",
+      "explicacion": "Um hábito forma-se quando uma ação vem sempre a seguir ao mesmo sinal: um momento, um lugar ou algo que já fazes («depois do pequeno-almoço»). Ao repeti-la aí, a ação acaba por sair sozinha. Demora semanas ou meses e varia muito de pessoa para pessoa; saltar um dia não a desfaz. Por isso, cada ação no Remanso pode ter o seu sinal.",
+      "evidencia": [
+        "Lally et al., 2010",
+        "Wood & Neal, 2016",
+        "Gardner et al., 2012"
+      ],
+      "limites": "A automatização demora semanas ou meses e varia muito; saltar um dia não a desfaz."
+    },
+    {
+      "clave": "plan_si_entonces",
+      "nombre": "Plano se–então",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Entregar o início de um comportamento a um sinal concreto.",
+      "explicacion": "Um plano se–então (ou intenção de implementação) é uma frase do tipo «Se [situação concreta], então [ação concreta]»: «Se chegar a casa às 19:00, então calço os sapatos de caminhar». Decidir de antemão quando e onde vais fazer algo deixa o arranque nas mãos da situação, não da vontade do momento. É uma das técnicas com mais apoio na investigação. Funciona mal se a situação for vaga («quando puder»). No Remanso escrevem-se no separador Planos de cada objetivo e, aos 7 e aos 14 dias, é-te perguntado se ajudou.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (d = 0,65)",
+        "Sheeran, Listrom & Gollwitzer, 2025",
+        "Milkman et al., 2011 (data e hora)"
+      ],
+      "limites": "Falha se a situação for vaga («quando puder»); não verifica o cumprimento."
+    },
+    {
+      "clave": "automaticidad_srbai",
+      "nombre": "Verificação da automaticidade (SRBAI)",
+      "experimental": false,
+      "confianza": "Média",
+      "finalidad": "Medir se uma ação se torna hábito sem contar dias seguidos.",
+      "explicacion": "Quatro perguntas breves para saber se uma ação começa a sair sozinha, sem ter de pensar nela. É uma medida, não um diploma: o Remanso nunca declara que algo «já é um hábito». Responde-se a partir de Revisão quando quiseres compará-la com a vez anterior.",
+      "evidencia": [
+        "Gardner et al., 2012 (4 itens, α ≥ 0,80)"
+      ],
+      "limites": "É uma medida, não um limiar: a aplicação não declara «já é um hábito»."
+    },
+    {
+      "clave": "revision_semanal",
+      "nombre": "Revisão semanal",
+      "experimental": true,
+      "confianza": "Média",
+      "finalidad": "Olhar para a semana em comparação com a anterior e decidir uma mudança pequena.",
+      "explicacion": "Uma vez por semana, olhar para o que aconteceu em comparação com a semana anterior e decidir uma mudança pequena. Comparar com o teu próprio passado funciona tão bem como comparar com a meta, e não é preciso mais. Não há ensaios sobre revisões semanais de metas pessoais, por isso marcamo-la como experimental.",
+      "evidencia": [
+        "Harkin et al., 2016 (comparar com o próprio passado)",
+        "Wrosch, Scheier & Miller, 2013"
+      ],
+      "limites": "Sem ensaios de revisão semanal de metas pessoais: experimental."
+    },
+    {
+      "clave": "nuevo_comienzo",
+      "nombre": "Retomar depois de uma ausência",
+      "experimental": true,
+      "confianza": "Média",
+      "finalidad": "Voltar sem censura; ancorar num marco temporal só depois de ≥ 14 dias.",
+      "explicacion": "Depois de alguns dias sem abrir a aplicação, o Remanso mostra-te o que ficou pendente, sem censuras, e deixa-te retomar, replanear ou fechar. Alguns estudos sugerem que as datas marcantes (uma segunda-feira, um mês novo) ajudam a recomeçar, mas a evidência é fraca e um «recomeço» pode prejudicar quem estava a ir bem; por isso só se sugere depois de uma ausência longa.",
+      "evidencia": [
+        "Dai, Milkman & Riis, 2014 (correlacional)",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "Evidência correlacional; um «recomeço» prejudica depois de um bom desempenho."
+    },
+    {
+      "clave": "revision_objetivo",
+      "nombre": "Revisão de objetivo",
+      "experimental": false,
+      "confianza": "Média",
+      "finalidad": "Manter, ajustar, pausar ou fechar sem julgamentos.",
+      "explicacion": "De tempos a tempos, decidir se um objetivo se mantém, se ajusta, se pausa ou se fecha. Deixar uma meta que já não encaixa não é desistir: há evidência de que largá-la a tempo protege o bem-estar. O Remanso propõe a revisão; a decisão é sempre tua.",
+      "evidencia": [
+        "Kwasnicka et al., 2016",
+        "Wrosch et al., 2003"
+      ],
+      "limites": "Não aconselha a abandonar; fechar é uma decisão da pessoa."
+    },
+    {
+      "clave": "entorno_checklist",
+      "nombre": "Mudanças no ambiente",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Mudar a situação antes é melhor do que resistir no momento.",
+      "explicacion": "Mudar a situação antes de o impulso aparecer (deixar o telefone noutra divisão, não ter em casa o que não queres consumir) funciona melhor do que resistir no momento. Na preparação do módulo de impulsos podes anotar que mudanças fizeste no teu ambiente, e o Remanso lembra-tas quando revês o padrão.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016",
+        "Carter & Tiffany, 1999 (reatividade a pistas, d = 0,92)"
+      ],
+      "limites": "Depende do que a pessoa consiga mudar no seu ambiente."
+    },
+    {
+      "clave": "pausa_stop",
+      "nombre": "Pausa STOP",
+      "experimental": false,
+      "confianza": "Média",
+      "finalidad": "Quebrar o automatismo nos primeiros segundos de um impulso.",
+      "explicacion": "Quatro passos para os primeiros segundos de um impulso: parar, dar um passo atrás, notar o que sentes e onde, e só depois decidir. Vem das competências da terapia comportamental dialética; como autoajuda isolada tem apoio preliminar, não ensaios. É o primeiro passo de cada episódio no Remanso.",
+      "evidencia": [
+        "Valentine et al., 2015 (revisão; apoio preliminar)",
+        "Linehan et al., 2015"
+      ],
+      "limites": "Sem ensaios como autoajuda isolada.",
+      "pasos": [
+        "Para.",
+        "Um passo atrás.",
+        "O que notas, onde o notas?",
+        "Depois decides."
+      ]
+    },
+    {
+      "clave": "surfear_impulso",
+      "nombre": "Surfar o impulso",
+      "experimental": false,
+      "confianza": "Média",
+      "finalidad": "Observar o impulso sem agir nem o suprimir.",
+      "explicacion": "Observar o impulso como se fosse uma onda, sem lhe obedecer e sem tentar afastá-lo: onde o notas, que forma tem, como sobe e desce. Num ensaio, quem o praticou consumiu menos, embora a urgência não tenha descido. É isso que importa: não se trata de o fazer desaparecer, mas de não agir em piloto automático.",
+      "evidencia": [
+        "Bowen & Marlatt, 2009 (ECA N = 123: menos consumo sem que a urgência descesse)",
+        "Tapper, 2018"
+      ],
+      "limites": "Pode acontecer que a intensidade não desça; práticas breves (efeitos adversos na meditação longa, Farias et al., 2020).",
+      "pasos": [
+        "Nota o impulso. Não tens de fazer nada com ele.",
+        "Onde o notas no corpo? Que forma tem: pressão, calor, inquietação?",
+        "Respira e olha para ele como uma onda: pode subir e descer. A tua tarefa é olhar para ele, não obedecer-lhe.",
+        "Pode não descer. O que treinas é não agir em piloto automático."
+      ]
+    },
+    {
+      "clave": "respiracion_lenta",
+      "nombre": "Respiração lenta",
+      "experimental": false,
+      "confianza": "Média",
+      "finalidad": "Reduzir a ativação fisiológica durante alguns minutos.",
+      "explicacion": "Respirar mais devagar do que o habitual, uns quatro segundos a inspirar e seis a expirar, durante três a cinco minutos. Reduz a ativação do corpo de forma mensurável; o que não está demonstrado é que mude um comportamento por si só. No Remanso, um círculo marca-te o ritmo. Se sentires tonturas, volta a respirar normalmente.",
+      "evidencia": [
+        "Laborde et al., 2022 (meta-análise k = 223 sobre respiração lenta)"
+      ],
+      "limites": "Efeito fisiológico; sem ensaios comportamentais de autoajuda.",
+      "pasos": [
+        "Quatro segundos a inspirar, seis a expirar.",
+        "Repete durante três a cinco minutos, sem forçar.",
+        "Se sentires tonturas, respira normalmente."
+      ]
+    },
+    {
+      "clave": "distraccion_concreta",
+      "nombre": "Mudar de lugar ou fazer outra coisa",
+      "experimental": false,
+      "confianza": "Média",
+      "finalidad": "Sair da situação com uma alternativa escolhida de antemão.",
+      "explicacion": "Sair da situação e fazer outra coisa escolhida de antemão: lavar a cara, ir à varanda, ligar a alguém. Funciona muito melhor se a alternativa estiver decidida antes de o impulso chegar; por isso prepara-se com calma e depois oferece-se como uma via.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016 (modificação da situação)"
+      ],
+      "limites": "Funciona melhor com alternativas concretas preparadas antes."
+    },
+    {
+      "clave": "espera_activa",
+      "nombre": "Espera ativa com reavaliação e imagem futura",
+      "experimental": false,
+      "confianza": "Média",
+      "finalidad": "Pôr tempo com conteúdo entre o impulso e a ação.",
+      "explicacion": "Pôr tempo entre o impulso e a ação, mas com conteúdo: pensar em como vais estar daqui a uma hora ou na próxima semana, ou procurar outra leitura do que está a acontecer. Pensar nas consequências e imaginar o futuro reduzem o desejo nos estudos. Não há um tempo ótimo; dez minutos é uma convenção, e o desejo pode não descer.",
+      "evidencia": [
+        "Kober et al., 2010 (pensar nas consequências reduz o craving)",
+        "Colton et al., 2024 (g = 0,55 imaginar o futuro)",
+        "Lundahl & Greenwald, 2016 (o desejo continua alto aos 30 min)"
+      ],
+      "limites": "Não há um tempo de espera ótimo; 10 min é uma convenção prática; o desejo pode não descer.",
+      "pasos": [
+        "Se o fizer agora, como vou estar daqui a uma hora? E na próxima semana?",
+        "Que outra leitura há do que está a acontecer?"
+      ]
+    },
+    {
+      "clave": "respuesta_competidora",
+      "nombre": "Resposta concorrente",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Substituir um hábito motor por um gesto incompatível.",
+      "explicacion": "Para hábitos do corpo (roer as unhas, mexer na pele ou no cabelo): substituir o gesto por outro incompatível, como fechar o punho ou apertar as mãos durante alguns segundos. Tem bom apoio para esse tipo de hábitos; não serve para comportamentos mais complexos.",
+      "evidencia": [
+        "Bate et al., 2011 (d = 0,80)",
+        "Moritz et al., 2023 (N = 334, d ≈ 0,5)"
+      ],
+      "limites": "Para hábitos motores (unhas, pele, cabelo); não para comportamentos complexos."
+    },
+    {
+      "clave": "pantalla_desliz",
+      "nombre": "Depois de um deslize",
+      "experimental": false,
+      "confianza": "Média",
+      "finalidad": "Registar sem culpa e tirar um sinal para a próxima vez.",
+      "explicacion": "O que aparece quando marcas que fizeste mesmo aquilo que querias evitar. Um deslize é um dado: o que havia antes, o que podes fazer de diferente da próxima vez e, se sentires culpa, uma frase para a largar. A culpa não ajuda a retomar; olhar para o que aconteceu, sim.",
+      "evidencia": [
+        "Witkiewitz & Marlatt, 2004",
+        "Sirois, Kitner & Hirsch, 2015",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "A autocompaixão tem evidência correlacional; a redação, essa, está bem fundamentada."
+    },
+    {
+      "clave": "cierre_del_dia",
+      "nombre": "Fecho do dia",
+      "experimental": false,
+      "confianza": "Média",
+      "finalidad": "Factos do dia, uma coisa que funcionou e pendentes por escrito.",
+      "explicacion": "Algumas perguntas ao fim do dia: o que aconteceu, o que funcionou e o que fica pendente, por escrito. Deixar o que está pendente anotado ajudou a adormecer mais depressa num ensaio pequeno. Ativa-se nas Definições e responde-se a partir de Revisão, sem obrigação de responder a tudo.",
+      "evidencia": [
+        "Scullin et al., 2018 (lista de pendentes: latência do sono 15,8 vs 25,1 min, d = 0,63)",
+        "Seligman et al., 2005"
+      ],
+      "limites": "Um único ensaio pequeno para o efeito no sono."
+    },
+    {
+      "clave": "apertura_del_dia",
+      "nombre": "Abertura do dia",
+      "experimental": true,
+      "confianza": "Baixa",
+      "finalidad": "Escolher uma prioridade e antecipar um obstáculo.",
+      "explicacion": "Ao começar o dia, escolher uma prioridade e antecipar um obstáculo. Apoia-se na lógica dos planos se–então, mas não há ensaios diretos sobre «intenções matinais»; por isso é experimental.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (pela componente se–então)"
+      ],
+      "limites": "Sem ensaios diretos de «intenções matinais»."
+    },
+    {
+      "clave": "tres_cosas_buenas",
+      "nombre": "Uma coisa que correu bem",
+      "experimental": false,
+      "confianza": "Baixa",
+      "finalidad": "Descrever algo que correu bem e o que o tornou possível.",
+      "explicacion": "Descrever algo que correu bem e o que o tornou possível. Os efeitos são pequenos, e o essencial está em descrever, não em analisar. Faz parte do fecho do dia.",
+      "evidencia": [
+        "Seligman et al., 2005",
+        "Cregg & Cheavens, 2021 (efeitos pequenos)"
+      ],
+      "limites": "Efeitos pequenos; descrever, não analisar (Lyubomirsky et al., 2006)."
+    },
+    {
+      "clave": "escritura_expresiva",
+      "nombre": "Escrita sobre algo difícil",
+      "experimental": true,
+      "confianza": "Baixa",
+      "finalidad": "Escrever 15–20 minutos sobre algo que pesa, três ou quatro vezes.",
+      "explicacion": "Escrever 15 ou 20 minutos, três ou quatro vezes, sobre algo que pesa. A longo prazo pode ajudar; logo a seguir costuma aumentar o mal-estar. Não é para traumas graves sem acompanhamento. No Remanso é um tipo de entrada do diário que tu escolhes.",
+      "evidencia": [
+        "Smyth, 1998 (d = 0,47; mal-estar imediato d = 0,84)",
+        "Frattaroli, 2006 (r = 0,075)"
+      ],
+      "limites": "Pode aumentar o mal-estar a curto prazo; não é para traumas sem acompanhamento."
+    },
+    {
+      "clave": "revision_aplazamientos",
+      "nombre": "Tarefa adiada várias vezes",
+      "experimental": false,
+      "confianza": "Média",
+      "finalidad": "Rever sem culpa o que torna uma tarefa difícil.",
+      "explicacion": "Quando uma tarefa foi adiada três vezes, o Remanso oferece um minuto para ver o que a torna difícil, sem culpa: é demasiado grande? Está mal definida? Já não importa? Adiar costuma dizer algo sobre a tarefa, não sobre ti. O limiar de três é uma decisão de design.",
+      "evidencia": [
+        "Steel, 2007",
+        "Sirois & Pychyl, 2013",
+        "Wohl, Pychyl & Bennett, 2010"
+      ],
+      "limites": "O limiar de três adiamentos é uma decisão de design, não um número da literatura."
+    },
+    {
+      "clave": "diario_sueno",
+      "nombre": "Diário do sono e regularidade",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Registar as horas de deitar e de levantar; olhar para a regularidade.",
+      "explicacion": "Anotar a que horas te deitas e te levantas e olhar para a regularidade, que importa mais do que parece. Sem pontuações de sono nem fases: isso não pode ser medido por uma aplicação como esta.",
+      "evidencia": [
+        "Carney et al., 2012 (Consensus Sleep Diary)",
+        "Phillips et al., 2017",
+        "Windred et al., 2024"
+      ],
+      "limites": "Sem pontuações de sono nem fases; a restrição do sono é clínica."
+    },
+    {
+      "clave": "recordatorio_accionable",
+      "nombre": "Lembrete como sinal",
+      "experimental": false,
+      "confianza": "Média",
+      "finalidad": "Avisos semanais, escolhidos pela pessoa, com o texto literal do plano.",
+      "explicacion": "Os avisos funcionam melhor quando são poucos, escolhidos por ti e dizem exatamente o que fazer (o texto literal do teu plano). Um aviso diário não funciona melhor do que um semanal, e o efeito desgasta-se em semanas. Por isso, o Remanso não repete o mesmo aviso mais de duas vezes.",
+      "evidencia": [
+        "Thakkar et al., 2016 (OR 2,11)",
+        "Pop-Eleches et al., 2011 (semanal melhor do que diário)",
+        "Klasnja et al., 2019 (o efeito diminui)"
+      ],
+      "limites": "Habituação em semanas; o mesmo aviso não se repete mais de duas vezes."
+    }
+  ]
+}

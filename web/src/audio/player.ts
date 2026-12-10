@@ -7,6 +7,7 @@ import { useSyncExternalStore } from 'react';
 import { engine } from './engine';
 import { nextId, sound, type SoundId, type Use } from './catalog';
 import { nextTrackId, playableUrl, track, type Track } from './tracks';
+import { L } from '../i18n';
 
 export interface PlayerState {
   /** Ambiente sintetizado en marcha, o null. */
@@ -65,7 +66,7 @@ function mediaSession(): void {
   const t = state.trackId ? track(state.trackId) : null;
   if (!state.soundId && !t) { ms.metadata = null; ms.playbackState = 'none'; return; }
   const title = t ? t.title : sound(state.soundId!).name;
-  try { ms.metadata = new MediaMetadata({ title, artist: t ? 'Oriol Egea · Remanso' : 'Remanso', album: t ? 'Música' : 'Sonidos' }); } catch { /* sin soporte */ }
+  try { ms.metadata = new MediaMetadata({ title, artist: t ? 'Oriol Egea · Remanso' : 'Remanso', album: t ? L.sounds.albumMusic : L.sounds.albumSounds }); } catch { /* sin soporte */ }
   ms.playbackState = state.status === 'playing' ? 'playing' : 'paused';
 }
 

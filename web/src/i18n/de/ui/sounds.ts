@@ -1,0 +1,58 @@
+/** Texte für: sounds. */
+export const sounds = {
+  title: 'Klänge',
+  tabsLabel: 'Art',
+  usesLabel: 'Wofür',
+  uses: {
+    write: 'Schreiben',
+    calm: 'Beruhigen',
+    sleep: 'Schlafen',
+    meditate: 'Meditieren',
+  },
+  families: {
+    rain: 'Regen',
+    nature: 'Natur',
+    noise: 'Rauschen',
+  },
+  /** Synthetisierte Atmosphären, nach ID. */
+  sounds: {
+    rain_soft: { name: 'Sanfter Regen', desc: 'Feine Tropfen und ein gleichmäßiger Hintergrund, wie ein Regennachmittag hinter dem Fenster.' },
+    rain_heavy: { name: 'Starker Regen', desc: 'Dichter und tiefer; überdeckt Geräusche ringsum besser.' },
+    storm: { name: 'Fernes Gewitter', desc: 'Starker Regen mit gelegentlichem Donner, weit weg.' },
+    waves: { name: 'Wellen', desc: 'Wellen, die kommen und gehen, jede ein wenig anders.' },
+    wind: { name: 'Wind', desc: 'Wind, der langsam an- und abschwillt, ohne heftige Böen.' },
+    stream: { name: 'Bach', desc: 'Wasser, das zwischen Steinen fließt, lebendig, aber gleichmäßig.' },
+    fire: { name: 'Kaminfeuer', desc: 'Ein tiefer Hintergrund und ab und zu knisterndes Holz.' },
+    brown: { name: 'Braunes Rauschen', desc: 'Tief und rund, wie ein fernes Flugzeug. Ermüdet am wenigsten.' },
+    pink: { name: 'Rosa Rauschen', desc: 'Ausgewogen, ähnlich wie ein ferner Wasserfall.' },
+    grey: { name: 'Graues Rauschen', desc: 'So abgestimmt, dass es für das Ohr in allen Frequenzen gleich laut klingt.' },
+    white: { name: 'Weißes Rauschen', desc: 'Alle Frequenzen gleich stark; heller und präsenter.' },
+  },
+  /** Musikstücke, nach ID. */
+  tracks: {
+    'pagina-en-blanco': { title: 'Leere Seite', desc: 'Filz-Klavier und Rhodes über einem langsamen, sanften Puls; nichts, was Aufmerksamkeit verlangt.' },
+    orilla: { title: 'Ufer', desc: 'Lange Streicher und ein Klavier mit viel Raum, ohne Rhythmus; still und warm.' },
+    'bajo-la-manta': { title: 'Unter der Decke', desc: 'Ein tiefer, warmer Klangteppich, der sich sehr langsam verändert; ohne Melodie und ohne Rhythmus.' },
+    'cuerdas-de-nailon': { title: 'Nylonsaiten', desc: 'Gezupfte Nylongitarre mit einem einfachen Muster, Kontrabass und ferne Besen; gleichmäßig und nah.' },
+    'tarde-de-domingo': { title: 'Sonntagnachmittag', desc: 'Filz-Klavier solo, langsame Arpeggien und viel Stille zwischen den Phrasen; warm, ohne Dramatik.' },
+    'marea-baja': { title: 'Ebbe', desc: 'Ein warmer Klangteppich mit einem langsamen, gedämpften Puls, wie ein Herzschlag; hypnotisch und stetig.' },
+    templo: { title: 'Tempel', desc: 'Tanpura-Bordun, ab und zu Klangschalen und lange Stille; trocken und gelassen.' },
+    quietud: { title: 'Stille', desc: 'Ein einziger gehaltener Bordunton mit langsam wandernden Obertönen und einem fernen Gong; fast nichts geschieht.' },
+  },
+  /** Zeit bis zum Ausschalten: „28 min“, „1 h 05 min“, „weniger als eine Minute“. */
+  remainingLessThanMinute: 'weniger als eine Minute',
+  remainingMinutes: '{m} min',
+  remainingHours: '{h} h',
+  remainingHoursMinutes: '{h} h {m} min',
+  timerMinutes: '{m} min',
+  trackPlay: '{title} abspielen',
+  trackPause: '{title} pausieren',
+  trackDesc: '{desc} · {duration}',
+  unsavedAnnounce: 'Von diesem Gerät entfernt.',
+  savedAnnounce: 'Auf diesem Gerät gespeichert.',
+  saveFailed: 'Speichern fehlgeschlagen.',
+  miniPaused: 'pausiert · {time}',
+  miniEnds: '{time} · endet in {t}',
+  albumMusic: 'Musik',
+  albumSounds: 'Klänge',
+};

@@ -4,6 +4,7 @@
  */
 import type { Database } from '../db/sqlite';
 import { nowTs, today } from './dates';
+import { L } from '../i18n';
 
 export type Id = number;
 
@@ -21,16 +22,7 @@ export function parseGoalStatus(s: string): GoalStatus {
 }
 
 export function goalStatusLabel(s: GoalStatus): string {
-  switch (s) {
-    case 'active':
-      return 'activo';
-    case 'paused':
-      return 'pausado';
-    case 'achieved':
-      return 'alcanzado';
-    case 'closed':
-      return 'cerrado';
-  }
+  return L.goals.status[s];
 }
 
 /** Tipo de meta (nota C: proceso por defecto; Freund & Hennecke; Harkin). */
@@ -49,14 +41,7 @@ export function parseGoalKind(s: string): GoalKind {
 }
 
 export function goalKindLabel(k: GoalKind): string {
-  switch (k) {
-    case 'process':
-      return 'proceso (hacer algo con regularidad)';
-    case 'outcome':
-      return 'resultado (llegar a un valor o estado)';
-    case 'learning':
-      return 'aprendizaje (adquirir una habilidad)';
-  }
+  return L.goals.kind[k];
 }
 
 export type RedFlag = 'substance' | 'eating' | 'self_harm' | 'gambling' | 'suicidal';
@@ -72,18 +57,25 @@ export interface Category {
   red_flag: RedFlag | null;
 }
 
+type CategoryKey = keyof typeof L.goals.categories;
+
+/** La etiqueta se lee al usarla (getter): el idioma puede cambiar. */
+function cat(key: CategoryKey, sensitive: boolean, red_flag: RedFlag | null): Category {
+  return { key, sensitive, red_flag, get label() { return L.goals.categories[key]; } };
+}
+
 export const CATEGORIES: readonly Category[] = [
-  { key: 'general', label: 'General', sensitive: false, red_flag: null },
-  { key: 'project', label: 'Proyecto personal (escribir, crear, estudiar)', sensitive: false, red_flag: null },
-  { key: 'activity', label: 'Actividad física', sensitive: false, red_flag: null },
-  { key: 'sleep', label: 'Sueño y descanso', sensitive: false, red_flag: null },
-  { key: 'learning', label: 'Aprender una habilidad', sensitive: false, red_flag: null },
-  { key: 'time', label: 'Gestión del tiempo y hábitos de trabajo', sensitive: false, red_flag: null },
-  { key: 'reduce', label: 'Reducir una conducta (móvil, compras, picoteo…)', sensitive: false, red_flag: null },
-  { key: 'food_weight', label: 'Controlar lo que como o mi peso', sensitive: true, red_flag: 'eating' },
-  { key: 'substance', label: 'Dejar de beber alcohol o de consumir una sustancia', sensitive: true, red_flag: 'substance' },
-  { key: 'gambling', label: 'Dejar de apostar', sensitive: true, red_flag: 'gambling' },
-  { key: 'self_harm', label: 'Dejar de hacerme daño', sensitive: true, red_flag: 'self_harm' },
+  cat('general', false, null),
+  cat('project', false, null),
+  cat('activity', false, null),
+  cat('sleep', false, null),
+  cat('learning', false, null),
+  cat('time', false, null),
+  cat('reduce', false, null),
+  cat('food_weight', true, 'eating'),
+  cat('substance', true, 'substance'),
+  cat('gambling', true, 'gambling'),
+  cat('self_harm', true, 'self_harm'),
 ];
 
 export function category(key: string): Category {
@@ -189,15 +181,16 @@ export function setStatus(db: Database, id: Id, status: GoalStatus, closeReason:
   db.run('UPDATE goals SET status = ?2, close_reason = ?3, updated_at = ?4 WHERE id = ?1', [id, status, closeReason, nowTs()]);
 }
 
-export const CLOSE_REASONS: readonly (readonly [string, string])[] = [
-  ['achieved', 'alcanzado'],
-  ['replaced', 'sustituido por otro objetivo'],
-  ['unreachable', 'no es alcanzable ahora'],
-  ['not_important', 'ya no me importa'],
-];
+export const CLOSE_REASON_KEYS: readonly string[] = ['achieved', 'replaced', 'unreachable', 'not_important'];
+
+/** Pares [clave, etiqueta] en el idioma vigente. */
+export function closeReasons(): [string, string][] {
+  return CLOSE_REASON_KEYS.map((k) => [k, closeReasonLabel(k)]);
+}
 
 export function closeReasonLabel(key: string): string {
-  return CLOSE_REASONS.find(([k]) => k === key)?.[1] ?? 'cerrado';
+  const r = L.goals.closeReasons as Record<string, string>;
+  return Object.hasOwn(r, key) ? r[key] : L.goals.closedFallback;
 }
 
 export function archive(db: Database, id: Id): void {

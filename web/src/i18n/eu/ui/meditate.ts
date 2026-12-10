@@ -1,0 +1,136 @@
+import type { Messages } from '../..';
+/** Testuak: meditate. */
+export const meditate: Messages['L']['meditate'] = {
+  title: 'Meditatu',
+  // Saioan pantailan ikusten dena. Ahots gidaria gaztelaniaz dago (voice-lines.json);
+  // gaztelaniaz ez dakienarentzat, testu hauek azpititulu gisa balio dute. Esaldi bakoitzak bere audioaren id-a du.
+  intentions: {
+    intention_1: 'Pentsatu gaur ondo joatea opa diozun norbaitengan. Geratu une batez desio horrekin.',
+    intention_2: 'Gogoratu egun hauetako gauza txiki eta on bat: elkarrizketa bat, eguzkitan emandako une bat, gustatu zitzaizun plater bat.',
+    intention_3: 'Opa iezaiozu zeure buruari lasaitasuna une honetarako, ezer eskatu gabe.',
+    intention_4: 'Pentsatu gaur eskertzen duzun zerbaitetan, txikia izanda ere, eta utzi hor une batez.',
+    intention_5: 'Opa iezaiezu gaur topatuko dituzun pertsonei ondo egotea. Besterik ez.',
+    intention_6: 'Eman zeure buruari baimena minutu hauetan ezer baliagarririk ez egiteko.',
+    intention_7: 'Gogoratu zergatik esertzen zaren gaur. Lasaitasun une bat nahi izatea nahikoa da.',
+    intention_8: 'Minutu hauetan ez dago ezer konpondu edo lortu beharrik. Egotea besterik ez.',
+  },
+  reminders: {
+    reminder_1: 'Burua beste nonbait dagoela ohartzen bazara, ez da ezer gertatzen. Itzuli arnasara, leunki.',
+    reminder_2: 'Pentsamenduak etorri eta joan egiten dira. Ez dago haiek baztertu edo jarraitu beharrik; begiratu nola igarotzen diren.',
+    reminder_3: 'Ez saiatu burua hutsik uzten. Behatu besterik ez, eta itzuli arnasara.',
+    reminder_4: 'Sentsazio bat, zarata bat edo ideia bat agertzen bada, utzi hor eta itzuli.',
+    reminder_5: 'Itzultzen zaren aldi bakoitza da praktika. Itzultzea ez da huts egitea.',
+    reminder_6: 'Lasaitu aurpegia, sorbaldak, eskuak. Eta jarraitu arnasarekin.',
+    reminder_7: 'Logura edo astuntasuna nabaritzen baduzu, zuzendu apur bat bizkarra eta piztu arreta.',
+    reminder_8: 'Presa edo egonezina nabaritzen baduzu, askatu sorbaldak eta utzi arretari leunago pausatzen.',
+    reminder_9: 'Noizean behin, begiratu zeharka zure euskarriarekin jarraitzen duzun. Bestela, itzuli.',
+    reminder_10: 'Arreta pausatu egiten da, ez da estutzen. Behartzen baduzu, askatu apur bat.',
+    reminder_11: 'Utzi arnasaldi hau lehena izaten.',
+  },
+  /** Gorputzaren zatiaren aldaerak: izenburua eta esaldiak (grabatutako esaldi bera desberdin ikus daiteke aldaera bakoitzean). */
+  bodies: {
+    settle: {
+      title: 'Kokatzea',
+      lines: {
+        settle: 'Itxi begiak. Arnasa hartu normal eta nabaritu gorputza eserita: pisua eserlekuan, oinak lurrean, eskuak dauden lekuan.',
+        settle_feet: 'Oinak lurrean.',
+        scan_2: 'Hankak: non bermatzen diren eta non ez.',
+        scan_3: 'Aldaka eta bizkarra, ezer zuzendu gabe.',
+        settle_hands: 'Eskuak, atseden hartzen duten lekuan.',
+        scan_5: 'Sorbaldak eta lepoa.',
+        scan_6: 'Aurpegia. Eta gorputz osoa, eserita, arnasa hartzen.',
+      },
+    },
+    scan: {
+      title: 'Gorputzean barrena ibilbide bat',
+      lines: {
+        scan: 'Itxi begiak eta arnasa hartu normal. Gorputza poliki zeharkatuko dugu, oinetatik aurpegiraino, dagoena nabaritzea besterik egin gabe.',
+        scan_1: 'Eraman arreta oinetara: haien pisua, lurrarekin edo oinetakoarekin duten ukipena.',
+        scan_2: 'Igo hanketara. Nabaritu non bermatzen diren eta non ez.',
+        scan_3: 'Aldaka eserlekuaren gainean, bizkarra. Nabaritu euskarria, ezer zuzendu gabe.',
+        scan_4: 'Eskuak, atseden hartzen duten lekuan. Haien tenperatura, haien pisua.',
+        scan_5: 'Sorbaldak eta lepoa. Tentsiorik badago, behatu besterik ez.',
+        scan_6: 'Aurpegia: kopeta, begiak, masailezurra. Utzi lasaitzen, nahi badute.',
+      },
+    },
+    sounds: {
+      title: 'Soinuak',
+      lines: {
+        sounds: 'Itxi begiak. Utzi inguruko soinuak iristen, hurbilekoak eta urrunekoak, haien bila joan gabe eta izenik jarri gabe.',
+        sounds_step: 'Soinuak berez agertzen eta desagertzen dira.',
+      },
+    },
+    posture: {
+      title: 'Jarrera, puntuz puntu',
+      lines: {
+        posture: 'Itxi begiak. Jarrera behetik gora kokatuko dugu, ahalik eta gutxien doituz, gorputza esfortzurik gabe geldi gera dadin.',
+        posture_1: 'Oinak eta eserlekua.',
+        posture_2: 'Bizkarra: zuzen, zurruntasunik gabe.',
+        posture_3: 'Eskuak, eroso dauden lekuan.',
+        posture_4: 'Sorbaldak, belarrietatik urrun.',
+        posture_5: 'Burua eta aurpegia.',
+      },
+    },
+    weight: {
+      title: 'Pisua eta euskarria',
+      lines: {
+        weight: 'Itxi begiak. Nabaritu soilik gorputzaren pisua eta hura eusten duena, zutik irauteko ezer egiten ez duen mendi bat bezala.',
+        weight_support: 'Non bermatzen den gorputza.',
+        weight_still: 'Pisu horrek ematen duen geldotasuna.',
+      },
+    },
+    breath_body: {
+      title: 'Arnasa gorputz osoan',
+      lines: {
+        breath_body: 'Itxi begiak. Sentitu nola mugitzen den gorputz osoa airearekin, kulunka oso txiki batean, arnasa sakonago hartu gabe.',
+        breath_body_step: 'Gorputza apur bat zabaltzen da airea sartzean, eta lasaitu egiten da ateratzean.',
+      },
+    },
+  },
+  /** Zati nagusiaren euskarria, bere esaldiaren id-aren arabera. */
+  focuses: {
+    breath_nose: 'Eraman orain arreta sudurretik sartu eta ateratzen den airera. Freskoa sartzean, epela ateratzean. Hori da zure euskarria.',
+    breath_belly: 'Eraman orain arreta sabelera: igo egiten da airea hartzean eta jaitsi askatzean. Erritmoa aldatu gabe. Hori da zure euskarria.',
+    breath_count: 'Eraman orain arreta arnasara eta zenbatu arnasa-botatze bakoitza: bat, bi… hamarrera arte, eta hasi berriro. Galtzen bazara, hasi batetik, besterik gabe.',
+    breath_cycle: 'Jarraitu ziklo bakoitza osorik: airea sartzen da, eten labur bat, ateratzen da, beste eten bat. Erritmoa aldatu gabe. Hori da zure euskarria.',
+    breath_count_in: 'Zenbatu airea hartzen hastean, atzeraka: hamar, bederatzi… batera arte, eta itzuli hamarrera. Galtzen bazara, hasi berriro hamarretik.',
+    gaze: 'Begiak erdi irekita, begirada zure aurreko puntu geldi batean pausatuta, begien altueratik apur bat beherago. Arreta joaten denean, itzuli puntu horretara.',
+    mind: 'Utzi pentsamenduak agertzen eta igarotzen, mugitzen ez den zeru bateko hodeiak bezala. Ez jarraitu eta ez baztertu: begiratu nola iristen diren eta nola joaten diren.',
+  },
+  phaseIntention: 'Hasteko',
+  phaseDeepBreaths: 'Hiru arnasaldi sakon',
+  cueDeepBreaths: 'Zirkulua agertzen denean, hartu airea poliki hazten den bitartean eta askatu txikitzen den bitartean. Hiru aldiz.',
+  phaseBreath: 'Arnasa',
+  phaseGaze: 'Puntu bat begi-bistan',
+  phaseMind: 'Burura begiratu',
+  phaseOpenEyes: 'Amaitzeko',
+  cueOpenEyes: 'Ireki begiak poliki. Begiratu inguruan. Prest zaudenean, beste hiru arnasaldi zirkuluari jarraituz.',
+  phaseClosingBreaths: 'Hiru arnasaldi',
+  cueClosingBreaths: 'Hartu airea zirkulua hazten den bitartean eta askatu txikitzen den bitartean. Hiru aldiz.',
+  /** Nola sentitzen zaren amaitzean (datu-basean zenbakia gordetzen da, 2tik -2ra). */
+  feelings: {
+    calmer: 'Lasaiago',
+    calmish: 'Pixka bat lasaiago',
+    same: 'Berdin',
+    restless: 'Pixka bat urduri',
+    worse: 'Lehen baino okerrago',
+  },
+  feelingNone: 'Adierazi gabe',
+  voiceFemale: 'emakume-ahotsa',
+  voiceMale: 'gizon-ahotsa',
+  voiceAria: '{name}, {desc}',
+  backgroundNone: 'Bat ere ez',
+  totals: '{sessions} · {minutes}',
+  sessionCount: { one: 'saio {n}', other: '{n} saio' },
+  minutesTotal: { one: 'minutu {n} guztira', other: '{n} minutu guztira' },
+  doneOf: '{done}/{planned}',
+  doneOfSentence: '{done}/{planned}.',
+  notes: 'Oharrak',
+  save: 'Gorde',
+  deleteTitle: 'Saio hau ezabatu?',
+  deleteConfirm: 'Ezabatu',
+  yes: 'bai',
+  no: 'ez',
+  partOf: '{n}/{total} zatia',
+  saved: 'Saioa gorde da.',
+};

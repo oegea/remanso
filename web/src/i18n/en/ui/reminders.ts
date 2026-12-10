@@ -1,0 +1,22 @@
+/** Texts for: reminders. */
+export const reminders = {
+  todayAt: 'today {time}',
+  dateAt: '{date} {time}',
+  shownTwice: 'shown twice',
+  closed: 'Closed.',
+  done: 'Done',
+  optionsOf: 'Options for {title}',
+  new: 'New',
+  emptyHint: 'They are checked when you open the app and while it is open. A reminder that has already been shown twice invites you to review it rather than insisting.',
+  next: 'Next',
+  whenHelp: 'tomorrow 9:00 · mon 18:30 · 15/12 10:00 · +2h',
+  repeatHelp: 'Leave empty for no repetition.',
+  save: 'Save',
+  menu: ['Close (done)', 'Snooze until…', 'Reschedule…', 'Change repetition…', 'Delete'],
+  delete: 'Delete',
+  notifNote: 'With no server, Remanso can only alert you while it is open (or installed and recently in the background). Reminders are checked when you open it, and nothing is ever marked as missed.',
+  notifAllow: 'Allow browser notifications',
+  notifGranted: 'Browser notifications allowed.',
+  reviewHint: 'This reminder has already been shown twice. Does it still make sense? You can reschedule it, change how it repeats or close it.',
+  notifDenied: 'Browser notifications are blocked in the site permissions.',
+};

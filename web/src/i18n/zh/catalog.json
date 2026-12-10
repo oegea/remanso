@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "nota": "方法的声明式目录。来源与局限见 docs/research/interventions.md 和 evidence-matrix.md。所有数字仅来自已阅读的资料。",
+  "tecnicas": [
+    {
+      "clave": "registro_conducta",
+      "nombre": "记录行动",
+      "experimental": false,
+      "confianza": "高",
+      "finalidad": "当下用一个动作记下是否做了这个行动。",
+      "explicacion": "只需点一下，记下今天有没有做你给自己定的那个行动。看起来不起眼，却是研究得最充分的方法之一：仅仅是记录一种行为，就会让它更可能重复发生。在 Remanso 中，这就是每个行动每天的标记，没有连续打卡，也没有分数。",
+      "evidencia": [
+        "Harkin et al., 2016（d+ = 0.40；记录行为会改变行为）",
+        "Michie et al., 2009"
+      ],
+      "limites": "效果小到中等；几乎都是在有人陪伴的干预中测得的。"
+    },
+    {
+      "clave": "meta_proceso",
+      "nombre": "具体的行为目标",
+      "experimental": false,
+      "confianza": "高",
+      "finalidad": "把目标表述为有每周频率的具体行为。",
+      "explicacion": "不说结果（“减掉五公斤”），而是把目标表述为你做的、取决于你的事（“每周三次，每次走半小时”）。具体且有每周频率的目标，比模糊的目标或要求“每天都做”的目标效果更好。Remanso 就是这样请你设定目标中的行动的。",
+      "evidencia": [
+        "Locke & Latham, 2002",
+        "Epton et al., 2017（d = 0.34）"
+      ],
+      "limites": "困难的目标只有在被相信能够实现时才有帮助；默认绝不设为“每天”。"
+    },
+    {
+      "clave": "senal_contexto",
+      "nombre": "情境信号",
+      "experimental": false,
+      "confianza": "高",
+      "finalidad": "把行动和一个稳定的时刻、地点或前一个动作联系起来。",
+      "explicacion": "当一个行动总是跟在同一个信号之后，习惯就会形成：一个时刻、一个地点，或者一件你已经在做的事（“吃完早饭后”）。在那里反复去做，行动最终会自然而然地发生。这需要几周到几个月，而且因人而异；跳过一天并不会让它前功尽弃。所以在 Remanso 中，每个行动都可以带上它的信号。",
+      "evidencia": [
+        "Lally et al., 2010",
+        "Wood & Neal, 2016",
+        "Gardner et al., 2012"
+      ],
+      "limites": "自动化需要几周到几个月，因人差异很大；跳过一天不会让它前功尽弃。"
+    },
+    {
+      "clave": "plan_si_entonces",
+      "nombre": "“如果–那么”计划",
+      "experimental": false,
+      "confianza": "高",
+      "finalidad": "把一个行为的启动交给一个具体的信号。",
+      "explicacion": "“如果–那么”计划（执行意向）是这样一句话：“如果[具体情境]，那么[具体行动]”，例如“如果我 19:00 到家，那么我就换上运动鞋”。提前决定在什么时候、什么地方做某件事，会把启动交给情境，而不是交给当下想不想做。这是研究支持最多的方法之一。如果情境很模糊（“有空的时候”），效果就不好。在 Remanso 中，它写在每个目标的“计划”标签页里，第 7 天和第 14 天会问你它是否有用。",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006（d = 0.65）",
+        "Sheeran, Listrom & Gollwitzer, 2025",
+        "Milkman et al., 2011（日期和时间）"
+      ],
+      "limites": "情境模糊（“有空的时候”）时会失效；它不检查是否做到。"
+    },
+    {
+      "clave": "automaticidad_srbai",
+      "nombre": "自动化程度检查（SRBAI）",
+      "experimental": false,
+      "confianza": "中",
+      "finalidad": "不数连续天数，衡量一个行动是否正在变成习惯。",
+      "explicacion": "四个简短的问题，用来了解一个行动是否开始不假思索地自动发生。它是一种测量，不是一张证书：Remanso 从不宣布某件事“已经成为习惯”。想和上一次比较时，可以在“回顾”中作答。",
+      "evidencia": [
+        "Gardner et al., 2012（4 个条目，α ≥ 0.80）"
+      ],
+      "limites": "它是一种测量，不是一个门槛：应用不会宣布“已经成为习惯”。"
+    },
+    {
+      "clave": "revision_semanal",
+      "nombre": "每周回顾",
+      "experimental": true,
+      "confianza": "中",
+      "finalidad": "把本周和上周对比，决定一个小改变。",
+      "explicacion": "每周一次，把这周发生的事和上周对比，然后决定一个小改变。和自己的过去比较，效果和与目标比较一样好，不需要更多。目前没有关于个人目标每周回顾的试验，所以我们把它标为实验性。",
+      "evidencia": [
+        "Harkin et al., 2016（与自己的过去比较）",
+        "Wrosch, Scheier & Miller, 2013"
+      ],
+      "limites": "没有关于个人目标每周回顾的试验：实验性。"
+    },
+    {
+      "clave": "nuevo_comienzo",
+      "nombre": "中断后重新开始",
+      "experimental": true,
+      "confianza": "中",
+      "finalidad": "不带责备地回来；只有在 ≥ 14 天后才锚定到一个时间节点。",
+      "explicacion": "几天没有打开应用后，Remanso 会不带责备地给你看待处理的事，让你接着做、重新安排或关闭。一些研究提示，有标志意义的日子（一个周一、一个新的月份）有助于重新开始，但证据较弱，而且“重新开始”可能会伤害原本进展顺利的人；所以只有在长时间中断后才会建议。",
+      "evidencia": [
+        "Dai, Milkman & Riis, 2014（相关性研究）",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "证据是相关性的；在表现良好之后“重新开始”反而有害。"
+    },
+    {
+      "clave": "revision_objetivo",
+      "nombre": "目标回顾",
+      "experimental": false,
+      "confianza": "中",
+      "finalidad": "不带评判地保持、调整、暂停或关闭。",
+      "explicacion": "每隔一段时间，决定一个目标是保持、调整、暂停还是关闭。放下一个已经不再合适的目标并不是放弃：有证据表明，及时抽身有益于身心健康。Remanso 提供回顾；决定永远由你来做。",
+      "evidencia": [
+        "Kwasnicka et al., 2016",
+        "Wrosch et al., 2003"
+      ],
+      "limites": "它不建议放弃；关闭是本人的决定。"
+    },
+    {
+      "clave": "entorno_checklist",
+      "nombre": "改变环境",
+      "experimental": false,
+      "confianza": "高",
+      "finalidad": "提前改变情境，胜过当下硬扛。",
+      "explicacion": "在冲动出现之前改变情境（把手机放在另一个房间，家里不放你不想吃或喝的东西），比当下硬扛更有效。在冲动模块的准备中，你可以记下自己对环境做了哪些改变，Remanso 会在你查看规律时提醒你。",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016",
+        "Carter & Tiffany, 1999（线索反应性，d = 0.92）"
+      ],
+      "limites": "取决于这个人能在多大程度上改变自己的环境。"
+    },
+    {
+      "clave": "pausa_stop",
+      "nombre": "STOP 暂停",
+      "experimental": false,
+      "confianza": "中",
+      "finalidad": "在冲动最初的几秒打破自动反应。",
+      "explicacion": "冲动最初几秒钟的四个步骤：停下，退后一步，留意你感受到了什么、在哪里感受到，然后再做决定。它来自辩证行为疗法的技能训练；作为单独的自助方法，只有初步的支持，没有试验。它是 Remanso 中每次冲动记录的第一步。",
+      "evidencia": [
+        "Valentine et al., 2015（综述；初步支持）",
+        "Linehan et al., 2015"
+      ],
+      "limites": "没有作为单独自助方法的试验。",
+      "pasos": [
+        "停下。",
+        "退后一步。",
+        "你注意到了什么？在哪里注意到的？",
+        "然后再决定。"
+      ]
+    },
+    {
+      "clave": "surfear_impulso",
+      "nombre": "冲动冲浪",
+      "experimental": false,
+      "confianza": "中",
+      "finalidad": "观察冲动，既不付诸行动，也不压抑它。",
+      "explicacion": "像看一道浪那样观察冲动，不听从它，也不试图把它推开：你在哪里感受到它，它是什么样子，它怎样起落。在一项试验中，练习过的人使用量减少了，即使渴望并没有减弱。这才是重点：不是要让它消失，而是不在自动驾驶状态下行动。",
+      "evidencia": [
+        "Bowen & Marlatt, 2009（RCT，N = 123：使用量减少，而渴望没有减弱）",
+        "Tapper, 2018"
+      ],
+      "limites": "强度可能不会下降；练习很简短（长时间冥想中出现过不良事件，Farias et al., 2020）。",
+      "pasos": [
+        "留意这个冲动。你不需要对它做任何事。",
+        "你在身体哪里感觉到它？它是什么样子：压迫感、发热、坐立不安？",
+        "呼吸，像看一道浪那样看着它：它可能涨起，也可能落下。你的任务是看着它，而不是听从它。",
+        "它可能不会减弱。你在练习的，是不在自动驾驶状态下行动。"
+      ]
+    },
+    {
+      "clave": "respiracion_lenta",
+      "nombre": "慢呼吸",
+      "experimental": false,
+      "confianza": "中",
+      "finalidad": "在几分钟内降低生理唤醒。",
+      "explicacion": "比平时呼吸得更慢，吸气大约四秒，呼气大约六秒，持续三到五分钟。它能可测量地降低身体的唤醒水平；尚未证实的是，它本身能改变某种行为。在 Remanso 中，会有一个圆圈为你打节奏。如果感到头晕，就恢复正常呼吸。",
+      "evidencia": [
+        "Laborde et al., 2022（关于慢呼吸的元分析，k = 223）"
+      ],
+      "limites": "生理层面的效果；没有关于自助的行为试验。",
+      "pasos": [
+        "吸气四秒，呼气六秒。",
+        "重复三到五分钟，不要勉强。",
+        "如果感到头晕，就正常呼吸。"
+      ]
+    },
+    {
+      "clave": "distraccion_concreta",
+      "nombre": "换个地方，或者做点别的",
+      "experimental": false,
+      "confianza": "中",
+      "finalidad": "用一个提前选好的替代做法离开当下的情境。",
+      "explicacion": "离开当下的情境，去做一件提前选好的别的事：洗把脸，去阳台待一会儿，给某人打个电话。如果替代做法在冲动到来之前就已经决定好，效果会好得多；所以它要平静地提前准备，之后作为一种方式提供给你。",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016（情境调整）"
+      ],
+      "limites": "有提前准备好的具体替代做法时效果更好。"
+    },
+    {
+      "clave": "espera_activa",
+      "nombre": "主动等待：重新评估与未来想象",
+      "experimental": false,
+      "confianza": "中",
+      "finalidad": "在冲动和行动之间放进一段有内容的时间。",
+      "explicacion": "在冲动和行动之间放进一段时间，但要有内容：想想一小时后或下周你会怎样，或者换一种方式理解正在发生的事。在研究中，思考后果和想象未来都能降低渴望。没有最佳的等待时长；十分钟只是一个惯例，而渴望也可能不会下降。",
+      "evidencia": [
+        "Kober et al., 2010（思考后果能降低渴求）",
+        "Colton et al., 2024（g = 0.55，想象未来）",
+        "Lundahl & Greenwald, 2016（30 分钟时渴望仍然很高）"
+      ],
+      "limites": "没有最佳的等待时长；10 min 是实用上的惯例；渴望可能不会下降。",
+      "pasos": [
+        "如果现在就做，一小时后我会怎样？下周呢？",
+        "对正在发生的事，还有什么别的理解？"
+      ]
+    },
+    {
+      "clave": "respuesta_competidora",
+      "nombre": "竞争反应",
+      "experimental": false,
+      "confianza": "高",
+      "finalidad": "用一个与之不相容的动作替代动作习惯。",
+      "explicacion": "针对身体上的习惯（咬指甲、抠皮肤或摸头发）：用一个与之不相容的动作来替代，比如握拳或双手用力相握几秒钟。对这类习惯有很好的研究支持；对更复杂的行为没有用。",
+      "evidencia": [
+        "Bate et al., 2011（d = 0.80）",
+        "Moritz et al., 2023（N = 334，d ≈ 0.5）"
+      ],
+      "limites": "适用于动作习惯（指甲、皮肤、头发）；不适用于复杂行为。"
+    },
+    {
+      "clave": "pantalla_desliz",
+      "nombre": "失足之后",
+      "experimental": false,
+      "confianza": "中",
+      "finalidad": "不带内疚地记录，并从中提取一个下次用得上的信号。",
+      "explicacion": "当你标记自己做了原本想避免的事时，会出现这一页。一次失足是一条信息：之前发生了什么，下次可以有什么不同，以及如果感到内疚，用一句话把它放下。内疚无助于重新开始；看清发生了什么，才有帮助。",
+      "evidencia": [
+        "Witkiewitz & Marlatt, 2004",
+        "Sirois, Kitner & Hirsch, 2015",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "自我关怀的证据是相关性的；措辞本身有充分依据。"
+    },
+    {
+      "clave": "cierre_del_dia",
+      "nombre": "一天的收尾",
+      "experimental": false,
+      "confianza": "中",
+      "finalidad": "一天中发生的事、一件进展顺利的事，以及写下来的待办。",
+      "explicacion": "一天结束时的几个问题：发生了什么，什么进展顺利，还有什么待办，都写下来。在一项小型试验中，把待办写下来帮助人们更快入睡。在设置中开启，在“回顾”中作答，不必每个问题都回答。",
+      "evidencia": [
+        "Scullin et al., 2018（待办清单：入睡潜伏期 15.8 vs 25.1 min，d = 0.63）",
+        "Seligman et al., 2005"
+      ],
+      "limites": "关于睡眠的效果只有一项小型试验。"
+    },
+    {
+      "clave": "apertura_del_dia",
+      "nombre": "一天的开始",
+      "experimental": true,
+      "confianza": "低",
+      "finalidad": "选一个优先事项，并预想一个障碍。",
+      "explicacion": "一天开始时，选一个优先事项，并预想一个可能的障碍。它基于“如果–那么”计划的逻辑，但没有关于“早晨意向”的直接试验；所以它是实验性的。",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006（就其“如果–那么”的部分而言）"
+      ],
+      "limites": "没有关于“早晨意向”的直接试验。"
+    },
+    {
+      "clave": "tres_cosas_buenas",
+      "nombre": "一件进展顺利的事",
+      "experimental": false,
+      "confianza": "低",
+      "finalidad": "描述一件进展顺利的事，以及是什么让它成为可能。",
+      "explicacion": "描述一件进展顺利的事，以及是什么让它成为可能。效果不大，关键在于描述，而不是分析。它是一天收尾的一部分。",
+      "evidencia": [
+        "Seligman et al., 2005",
+        "Cregg & Cheavens, 2021（效果较小）"
+      ],
+      "limites": "效果较小；要描述，不要分析（Lyubomirsky et al., 2006）。"
+    },
+    {
+      "clave": "escritura_expresiva",
+      "nombre": "书写困难的事（表达性写作）",
+      "experimental": true,
+      "confianza": "低",
+      "finalidad": "就一件压在心上的事写 15–20 分钟，写三四次。",
+      "explicacion": "就一件压在心上的事，写 15 到 20 分钟，写三四次。从长远看可能有帮助；但刚写完时，不适感通常会增加。在没有人陪伴的情况下，它不适用于严重的创伤。在 Remanso 中，它是你自己选择的一种日记类型。",
+      "evidencia": [
+        "Smyth, 1998（d = 0.47；即时不适 d = 0.84）",
+        "Frattaroli, 2006（r = 0.075）"
+      ],
+      "limites": "短期内可能增加不适；没有人陪伴时不适用于创伤。"
+    },
+    {
+      "clave": "revision_aplazamientos",
+      "nombre": "多次推迟的任务",
+      "experimental": false,
+      "confianza": "中",
+      "finalidad": "不带内疚地看看是什么让一个任务变难。",
+      "explicacion": "当一个任务被推迟了三次，Remanso 会给你一分钟，不带内疚地看看是什么让它变难：它是不是太大了？是不是没有定义清楚？是不是已经不重要了？推迟通常说明的是任务本身的问题，而不是你的问题。三次这个门槛是一个设计上的决定。",
+      "evidencia": [
+        "Steel, 2007",
+        "Sirois & Pychyl, 2013",
+        "Wohl, Pychyl & Bennett, 2010"
+      ],
+      "limites": "三次推迟这个门槛是设计上的决定，不是文献中的数字。"
+    },
+    {
+      "clave": "diario_sueno",
+      "nombre": "睡眠日记与规律性",
+      "experimental": false,
+      "confianza": "高",
+      "finalidad": "记录上床和起床时间；关注规律性。",
+      "explicacion": "记下你几点上床、几点起床，关注规律性，它比看起来更重要。没有睡眠评分，也没有睡眠分期：这类应用测不了这些。",
+      "evidencia": [
+        "Carney et al., 2012（Consensus Sleep Diary）",
+        "Phillips et al., 2017",
+        "Windred et al., 2024"
+      ],
+      "limites": "没有睡眠评分或分期；睡眠限制属于临床方法。"
+    },
+    {
+      "clave": "recordatorio_accionable",
+      "nombre": "作为信号的提醒",
+      "experimental": false,
+      "confianza": "中",
+      "finalidad": "由本人选择的每周提醒，内容就是计划的原文。",
+      "explicacion": "提醒在数量少、由你自己选择、并准确说明要做什么（就是你计划的原文）时效果最好。每天提醒并不比每周提醒更有效，而且效果会在几周内减弱。所以 Remanso 不会把同一条提醒重复超过两次。",
+      "evidencia": [
+        "Thakkar et al., 2016（OR 2.11）",
+        "Pop-Eleches et al., 2011（每周优于每天）",
+        "Klasnja et al., 2019（效果会衰减）"
+      ],
+      "limites": "几周内就会习惯化；同一条提醒不会重复超过两次。"
+    }
+  ]
+}

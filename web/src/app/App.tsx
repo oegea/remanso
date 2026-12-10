@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Route, Switch, useLocation } from 'wouter';
 import { useReducedMotion } from 'motion/react';
 import { session } from './session';
@@ -19,20 +19,29 @@ import { Today } from '../screens/Today';
 import { Reminders } from '../screens/Reminders';
 import { GoalList, GoalDetail, MetricView } from '../screens/Goals';
 import { Impulse } from '../screens/Impulse';
-import { ImpulseHistory } from '../screens/ImpulseHistory';
+import { ImpulsesHome } from '../screens/Impulses';
 import { ReviewMenu, ReviewSession } from '../screens/Review';
 import { Sounds } from '../screens/Sounds';
 import { Meditate, MeditateSession } from '../screens/Meditate';
 import { MiniPlayer } from '../ui/MiniPlayer';
 import { UpdateBanner } from './Update';
+import { useLocale } from '../i18n/useLocale';
+import { L } from '../i18n';
 
+/** Al cambiar de idioma se vuelve a montar todo lo de dentro (la sesión sigue abierta). */
 export function App() {
-  const s = useSession();
+  const lang = useLocale();
+  // init() fuera de lo que se vuelve a montar: cambiar de idioma no bloquea la sesión.
   useEffect(() => {
     void session.init();
   }, []);
+  return <Fragment key={lang}><AppInner /></Fragment>;
+}
+
+function AppInner() {
+  const s = useSession();
   if (s.phase === 'loading') {
-    return <div className="veil"><div className="spinner" aria-label="Cargando" role="status" /></div>;
+    return <div className="veil"><div className="spinner" aria-label={L.common.loading} role="status" /></div>;
   }
   if (s.phase === 'first-use') return <><FirstUse /><UpdateBanner /><LiveRegion /></>;
   if (s.phase === 'locked') return <><Lock /><MiniPlayer raised={false} /><UpdateBanner /><LiveRegion /></>;
@@ -76,7 +85,7 @@ function Shell() {
               <Route path="/revision" component={ReviewMenu} />
               <Route path="/revision/sesion/:kind" component={ReviewSession} />
               <Route path="/impulso" component={Impulse} />
-              <Route path="/impulsos" component={ImpulseHistory} />
+              <Route path="/impulsos" component={ImpulsesHome} />
               <Route path="/buscar" component={Search} />
               <Route path="/mas" component={More} />
               <Route path="/meditar" component={Meditate} />

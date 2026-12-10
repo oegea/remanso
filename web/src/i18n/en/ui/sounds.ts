@@ -1,0 +1,58 @@
+/** Texts for: sounds. */
+export const sounds = {
+  title: 'Sounds',
+  tabsLabel: 'Type',
+  usesLabel: 'What for',
+  uses: {
+    write: 'Writing',
+    calm: 'Calming down',
+    sleep: 'Sleeping',
+    meditate: 'Meditating',
+  },
+  families: {
+    rain: 'Rain',
+    nature: 'Nature',
+    noise: 'Steady noise',
+  },
+  /** Synthesised soundscapes, by id. */
+  sounds: {
+    rain_soft: { name: 'Soft rain', desc: 'Fine drops over a steady background, like a rainy afternoon outside the window.' },
+    rain_heavy: { name: 'Heavy rain', desc: 'Denser and deeper; better at masking the noise around you.' },
+    storm: { name: 'Distant storm', desc: 'Heavy rain with the occasional roll of thunder, far away.' },
+    waves: { name: 'Waves', desc: 'Waves that come in and draw back, each one a little different.' },
+    wind: { name: 'Wind', desc: 'Wind that rises and falls slowly, without sudden gusts.' },
+    stream: { name: 'Stream', desc: 'Water running between stones, lively but even.' },
+    fire: { name: 'Fireside', desc: 'A low background with the crackle of logs every now and then.' },
+    brown: { name: 'Brown noise', desc: 'Deep and rounded, like a distant aeroplane. The least tiring.' },
+    pink: { name: 'Pink noise', desc: 'Balanced, a bit like a distant waterfall.' },
+    grey: { name: 'Grey noise', desc: 'Tuned to sound equally loud to the ear at every frequency.' },
+    white: { name: 'White noise', desc: 'Every frequency equally; brighter and more present.' },
+  },
+  /** Music tracks, by id. */
+  tracks: {
+    'pagina-en-blanco': { title: 'Blank Page', desc: 'Felt piano and Rhodes over a slow, gentle pulse; nothing that demands attention.' },
+    orilla: { title: 'Shore', desc: 'Long strings and a very airy piano, with no rhythm; still and warm.' },
+    'bajo-la-manta': { title: 'Under the Blanket', desc: 'A low, warm pad that changes very slowly; no melody, no rhythm.' },
+    'cuerdas-de-nailon': { title: 'Nylon Strings', desc: 'Fingerpicked nylon-string guitar in a simple pattern, double bass and distant brushes; steady and close.' },
+    'tarde-de-domingo': { title: 'Sunday Afternoon', desc: 'Solo felt piano, slow arpeggios and plenty of silence between phrases; warm, without drama.' },
+    'marea-baja': { title: 'Low Tide', desc: 'A warm pad with a slow, muffled pulse, like a heartbeat; hypnotic and steady.' },
+    templo: { title: 'Temple', desc: 'Tanpura drone, the occasional singing bowl and long silences; dry and serene.' },
+    quietud: { title: 'Stillness', desc: 'A single sustained drone with slowly shifting overtones and a distant gong; almost nothing happens.' },
+  },
+  /** Time until switch-off: "28 min", "1 h 05 min", "less than a minute". */
+  remainingLessThanMinute: 'less than a minute',
+  remainingMinutes: '{m} min',
+  remainingHours: '{h} h',
+  remainingHoursMinutes: '{h} h {m} min',
+  timerMinutes: '{m} min',
+  trackPlay: 'Play {title}',
+  trackPause: 'Pause {title}',
+  trackDesc: '{desc} · {duration}',
+  unsavedAnnounce: 'Removed from this device.',
+  savedAnnounce: 'Saved on this device.',
+  saveFailed: 'Couldn’t save.',
+  miniPaused: 'paused · {time}',
+  miniEnds: '{time} · switches off in {t}',
+  albumMusic: 'Music',
+  albumSounds: 'Sounds',
+};

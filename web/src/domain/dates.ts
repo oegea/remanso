@@ -1,12 +1,15 @@
 /**
- * Fechas y horas locales con nombres en español. Sin librerías.
- * `day` = 'AAAA-MM-DD' en hora local; `ts` = segundos Unix.
+ * Fechas y horas locales con los nombres del idioma de la interfaz (src/i18n/<idioma>/dates.ts).
+ * Sin librerías. `day` = 'AAAA-MM-DD' en hora local; `ts` = segundos Unix.
  */
-export const WEEKDAYS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'] as const;
-export const WEEKDAYS_SHORT = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'] as const;
-export const WEEKDAYS_INITIAL = ['L', 'M', 'X', 'J', 'V', 'S', 'D'] as const;
-export const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'] as const;
-export const MONTHS_SHORT = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] as const;
+import { DATES, fmt, plural } from '../i18n';
+
+/** Nombres del idioma vigente (lunes = 0). Funciones, no constantes: el idioma puede cambiar. */
+export const weekdays = (): readonly string[] => DATES.weekdays;
+export const weekdaysShort = (): readonly string[] => DATES.weekdaysShort;
+export const weekdaysInitial = (): readonly string[] => DATES.weekdaysInitial;
+export const months = (): readonly string[] => DATES.months;
+export const monthsShort = (): readonly string[] => DATES.monthsShort;
 
 export const nowTs = (): number => Math.floor(Date.now() / 1000);
 export const nowDate = (): Date => new Date();
@@ -50,21 +53,32 @@ export function daysInMonth(year: number, month: number): number {
   return new Date(year, month, 0).getDate(); // month 1..12
 }
 
+/** Valores para las plantillas de fecha del idioma. */
+function parts(day: string, d: Date) {
+  return {
+    wd: DATES.weekdays[weekdayIndex(day)], wds: DATES.weekdaysShort[weekdayIndex(day)],
+    d: d.getDate(), m: d.getMonth() + 1, month: DATES.months[d.getMonth()], ms: DATES.monthsShort[d.getMonth()], y: d.getFullYear(),
+  };
+}
 export function fmtDateShort(day: string): string {
   const d = parseDay(day);
   if (!d) return day;
-  return `${WEEKDAYS_SHORT[weekdayIndex(day)]} ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]} ${d.getFullYear()}`;
+  return fmt(DATES.fmtShort, parts(day, d));
+}
+/** «diciembre 2026»: cabecera de calendario. */
+export function fmtMonthYear(year: number, month: number): string {
+  return fmt(DATES.fmtMonthYear, { month: DATES.months[month - 1], ms: DATES.monthsShort[month - 1], m: month, y: year });
 }
 export function fmtDateLong(day: string): string {
   const d = parseDay(day);
   if (!d) return day;
-  return `${WEEKDAYS[weekdayIndex(day)]}, ${d.getDate()} de ${MONTHS[d.getMonth()]} de ${d.getFullYear()}`;
+  return fmt(DATES.fmtLong, parts(day, d));
 }
 export function fmtDateCompact(day: string, todayDay = today()): string {
   const d = parseDay(day);
   if (!d) return day;
   const sameYear = d.getFullYear() === parseDay(todayDay)!.getFullYear();
-  return `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}${sameYear ? '' : ' ' + d.getFullYear()}`;
+  return fmt(sameYear ? DATES.fmtCompact : DATES.fmtCompactYear, parts(day, d));
 }
 export function fmtTime(ts: number): string {
   const d = new Date(ts * 1000);
@@ -73,25 +87,41 @@ export function fmtTime(ts: number): string {
 /** Descripción relativa, neutra: «hoy», «ayer», «hace 3 días», «hace 2 semanas». */
 export function fmtRelativeDays(day: string, todayDay = today()): string {
   const diff = diffDays(todayDay, day);
-  if (diff === 0) return 'hoy';
-  if (diff === 1) return 'ayer';
-  if (diff >= 2 && diff <= 13) return `hace ${diff} días`;
-  if (diff >= 14 && diff <= 59) return `hace ${Math.floor(diff / 7)} semanas`;
-  if (diff >= 60 && diff <= 365) return `hace ${Math.floor(diff / 30)} meses`;
+  if (diff === 0) return DATES.today;
+  if (diff === 1) return DATES.yesterday;
+  if (diff >= 2 && diff <= 13) return plural(diff, DATES.daysAgo);
+  if (diff >= 14 && diff <= 59) return plural(Math.floor(diff / 7), DATES.weeksAgo);
+  if (diff >= 60 && diff <= 365) return plural(Math.floor(diff / 30), DATES.monthsAgo);
   if (diff < 0) {
     const f = -diff;
-    if (f === 1) return 'mañana';
-    if (f <= 13) return `en ${f} días`;
-    return `en ${Math.floor(f / 7)} semanas`;
+    if (f === 1) return DATES.tomorrow;
+    if (f <= 13) return plural(f, DATES.inDays);
+    return plural(Math.floor(f / 7), DATES.inWeeks);
   }
-  return `hace ${Math.floor(diff / 365)} años`;
+  return plural(Math.floor(diff / 365), DATES.yearsAgo);
 }
 
-const WEEKDAY_WORDS: Record<string, number> = {
-  l: 0, lu: 0, lun: 0, lunes: 0, m: 1, ma: 1, mar: 1, martes: 1, x: 2, mi: 2, 'mié': 2, mie: 2, 'miércoles': 2, miercoles: 2,
-  j: 3, ju: 3, jue: 3, jueves: 3, v: 4, vi: 4, vie: 4, viernes: 4, s: 5, sa: 5, 'sáb': 5, sab: 5, 'sábado': 5, sabado: 5,
-  d: 6, do: 6, dom: 6, domingo: 6,
+/** Español siempre (es el idioma de respaldo) más las palabras del idioma vigente. */
+const ES_INPUT = {
+  none: ['ninguna', 'ninguno', '-', 'no', 'sin fecha'], today: ['hoy'], tomorrow: ['mañana', 'manana'],
+  dayAfter: ['pasado', 'pasado mañana'], nextWeek: ['semana', 'próxima semana', 'proxima semana'],
+  weekdays: [['l', 'lu', 'lun', 'lunes'], ['m', 'ma', 'mar', 'martes'], ['x', 'mi', 'mié', 'mie', 'miércoles', 'miercoles'], ['j', 'ju', 'jue', 'jueves'], ['v', 'vi', 'vie', 'viernes'], ['s', 'sa', 'sáb', 'sab', 'sábado', 'sabado'], ['d', 'do', 'dom', 'domingo']],
 };
+function inputWords() {
+  const i = DATES.input;
+  const low = (xs: readonly string[]) => xs.map((x) => x.toLowerCase());
+  const days: Record<string, number> = {};
+  // Primero las del idioma vigente; las del español sólo donde no chocan (la «m» de lunes en inglés…).
+  ES_INPUT.weekdays.forEach((ws, k) => ws.forEach((w) => { days[w] = k; }));
+  DATES.weekdays.forEach((w, k) => { days[w.toLowerCase()] = k; });
+  DATES.weekdaysShort.forEach((w, k) => { days[w.toLowerCase()] = k; });
+  i.weekdays.forEach((ws, k) => ws.forEach((w) => { days[w.toLowerCase()] = k; }));
+  return {
+    none: [...ES_INPUT.none, ...low(i.none)], today: [...ES_INPUT.today, ...low(i.today)],
+    tomorrow: [...ES_INPUT.tomorrow, ...low(i.tomorrow)], dayAfter: [...ES_INPUT.dayAfter, ...low(i.dayAfter)],
+    nextWeek: [...ES_INPUT.nextWeek, ...low(i.nextWeek)], days,
+  };
+}
 
 /**
  * Interpreta una fecha escrita: hoy, mañana, pasado, lun…dom (próximo), +N,
@@ -100,14 +130,15 @@ const WEEKDAY_WORDS: Record<string, number> = {
  */
 export function parseDayInput(s: string, todayDay = today()): { day: string | null } | undefined {
   const t = s.trim().toLowerCase();
-  if (t === '' || ['ninguna', 'ninguno', '-', 'no', 'sin fecha'].includes(t)) return { day: null };
-  if (t === 'hoy') return { day: todayDay };
-  if (t === 'mañana' || t === 'manana') return { day: addDays(todayDay, 1) };
-  if (t === 'pasado' || t === 'pasado mañana') return { day: addDays(todayDay, 2) };
-  if (['semana', 'próxima semana', 'proxima semana'].includes(t)) return { day: addDays(weekStart(todayDay), 7) };
+  const w = inputWords();
+  if (t === '' || w.none.includes(t)) return { day: null };
+  if (w.today.includes(t)) return { day: todayDay };
+  if (w.tomorrow.includes(t)) return { day: addDays(todayDay, 1) };
+  if (w.dayAfter.includes(t)) return { day: addDays(todayDay, 2) };
+  if (w.nextWeek.includes(t)) return { day: addDays(weekStart(todayDay), 7) };
   if (/^\+\d+$/.test(t)) return { day: addDays(todayDay, Number(t.slice(1))) };
-  if (t in WEEKDAY_WORDS) {
-    let diff = WEEKDAY_WORDS[t] - weekdayIndex(todayDay);
+  if (t in w.days) {
+    let diff = w.days[t] - weekdayIndex(todayDay);
     if (diff <= 0) diff += 7;
     return { day: addDays(todayDay, diff) };
   }

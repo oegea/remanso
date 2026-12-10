@@ -13,6 +13,7 @@ import { Sheet } from '../ui/Sheet';
 import { announce } from '../ui/Live';
 import { FINE_POINTER } from '../ui/env';
 import { RestoreForm } from './FirstUse';
+import { L } from '../i18n';
 
 const m = (s: string) => s.replace('{m}', methodName());
 /** La oferta del atajo (con la clave en claro retenida) no espera más que esto. */
@@ -149,26 +150,26 @@ export function Lock() {
           <label htmlFor="pw">{T.LOCK_PASSWORD}</label>
           <div className="pw-wrap">
             <input id="pw" className="input" type={show && s.prefs.passwordFeedback ? 'text' : 'password'} autoComplete="current-password" autoFocus={FINE_POINTER && !s.biometric} value={pw} onChange={(e) => setPw(e.target.value)} aria-describedby="pw-help" />
-            <button type="button" className="btn btn-text" onClick={() => setShow(!show)} aria-pressed={show}>{show ? 'Ocultar' : 'Mostrar'}</button>
+            <button type="button" className="btn btn-text" onClick={() => setShow(!show)} aria-pressed={show}>{show ? L.access.hide : L.access.show}</button>
           </div>
           {error && !waiting && <span className="error" role="alert">{error}</span>}
           {waiting && <span className="error" role="status">{HELP.LOCK_WAIT.replace('{t}', fmtWait(until - now))}</span>}
         </div>
         <button className={`btn btn-block ${s.biometric ? 'btn-secondary' : 'btn-primary'}`} disabled={busy || !pw || waiting}>
           {busy ? <span className="spinner" aria-hidden="true" /> : null}
-          {busy ? T.LOCK_DERIVING : 'Entrar'}
+          {busy ? T.LOCK_DERIVING : L.access.enter}
         </button>
         <p id="pw-help" className="t-foot t-faint" style={{ textAlign: 'center' }}>
-          Todo se guarda cifrado en este dispositivo. Si olvidas la contraseña, los datos no se pueden recuperar.
+          {L.access.lockNote}
         </p>
       </form>
       <p className="t-foot">
-        <a href="/restaurar" onClick={(e) => { e.preventDefault(); setRestore(true); }}>Restaurar una copia de seguridad</a>
+        <a href="/restaurar" onClick={(e) => { e.preventDefault(); setRestore(true); }}>{L.access.restoreBackup}</a>
       </p>
-      <Sheet open={restore} onClose={() => setRestore(false)} title="Restaurar" closeLabel="Cancelar">
-        <RestoreForm blob={null} setBlob={() => {}} onBack={() => setRestore(false)} onDone={() => { setRestore(false); announce('Copia restaurada.'); }} />
+      <Sheet open={restore} onClose={() => setRestore(false)} title={L.access.restore} closeLabel={L.common.cancel}>
+        <RestoreForm blob={null} setBlob={() => {}} onBack={() => setRestore(false)} onDone={() => { setRestore(false); announce(L.access.restored); }} />
       </Sheet>
-      <Sheet open={offer !== null} onClose={() => later(false)} title={m(HELP.BIO_OFFER_TITLE)} closeLabel="Cerrar" footer={
+      <Sheet open={offer !== null} onClose={() => later(false)} title={m(HELP.BIO_OFFER_TITLE)} closeLabel={L.common.close} footer={
         <div className="row" style={{ justifyContent: 'flex-end' }}>
           <button className="btn btn-secondary" disabled={offer === 'enrolling'} onClick={() => later(true)}>{HELP.BIO_LATER}</button>
           <button className="btn btn-primary" disabled={offer === 'enrolling'} onClick={() => void enroll()}>{offer === 'enrolling' ? <span className="spinner" aria-hidden="true" /> : null} {offer === 'enrolling' ? HELP.BIO_PREPARING : HELP.BIO_ENABLE}</button>

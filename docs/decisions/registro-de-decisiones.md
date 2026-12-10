@@ -552,12 +552,91 @@ la evidencia manda.
   Respecto al ADR-022, las fracciones de cuerpo y respiración, los márgenes por frase y el
   tope de cuatro recordatorios dejan de existir como reglas propias: salen del modelo.
 
+## ADR-027 · La web es la aplicación; navegación, atajos en Hoy y portada de Impulsos (2026-12-10)
+
+- **Contexto.** La versión de terminal (Rust) no se usa ni se va a usar: todo el trabajo
+  reciente es de la web. En la web, la barra inferior daba un hueco fijo a Cuadernos, que
+  casi no se usa, y dejaba Meditar en «Más». En Hoy había un botón «Impulso» fijo que no se
+  usaba y tapaba contenido. Y «Impulso» en «Más» abría directamente el recorrido de
+  registro: entrar a curiosear dejaba un episodio «sin terminar» (se creaba al montar la
+  pantalla), y el patrón y la lista de episodios sólo se veían desde Revisión.
+- **Decisión.**
+  - **Versión de terminal obsoleta.** El código Rust queda en el repositorio como
+    referencia, sin mantenimiento. La web deja de depender de `src/text.rs`:
+    `web/src/text/texts.ts` se edita directamente (ya no se genera con
+    `tools/port_texts.py`).
+  - **Barra inferior:** Hoy · Diario · Meditar · Objetivos · Más. Cuadernos pasa a «Más».
+  - **Sin botón flotante** en Hoy.
+  - **Atajos en Hoy**, bajo «Escribir»: una fila de cinco baldosas (Impulsos, Sonidos,
+    Tareas, Revisión, Cuadernos) con desplazamiento horizontal; caben cuatro y asoma la
+    quinta, para que se vea que la fila sigue. Sólo en móvil; en escritorio la barra lateral
+    ya lo muestra todo. Ajustes no está: no es algo que descubrir.
+  - **Portada de Impulsos** (`/impulsos`), como la de Meditar: tarjeta «¿Tienes un impulso
+    ahora?» con «Empezar ahora», «Prepararte para el próximo», el patrón de 30 días, la
+    comparación con los 30 anteriores y la lista. El recorrido (`/impulso`) sólo se abre
+    desde ahí. Revisión deja de tener el grupo de impulsos. El episodio se crea al primer
+    paso con contenido (intensidad u «Omitir»), no al entrar; al salir se vuelve a la portada.
+- **Evidencia (diseño).** NN/g: el contenido tras un desplazamiento horizontal se descubre
+  poco si no hay señales claras; la «ilusión de continuidad» (un elemento cortado en el
+  borde) es una de ellas, y conviene no pasar de cinco elementos. Nada esencial depende de
+  los atajos: todo sigue en «Más». Divulgación progresiva (NN/g): lo secundario se aplaza,
+  pero lo que se usa a diario no se esconde. Objetivos táctiles de 44–48 px como mínimo
+  (Apple HIG, Material); las baldosas miden 76 px de alto.
+- **Dónde.** `web/src/ui/Nav.tsx`, `web/src/screens/Today.tsx` (`Shortcuts`),
+  `web/src/screens/Impulses.tsx`, `web/src/screens/Impulse.tsx`, `web/src/screens/Review.tsx`.
+
+## ADR-028 · Remanso en trece idiomas, con el del dispositivo por defecto (2026-12-10)
+
+- **Contexto.** Remanso sólo estaba en español. Se quiere ofrecer en inglés, francés,
+  alemán, portugués, italiano, español, catalán, gallego, euskera, ucraniano, ruso, japonés
+  y chino, y que cada persona lo vea en su idioma sin tener que buscar un ajuste: a alguien
+  de Francia no le debe salir en español.
+- **Decisión.**
+  - **Detección:** se recorre la lista completa de idiomas preferidos del navegador
+    (`navigator.languages`), en orden, y se toma el primero disponible: «fr-FR, en» →
+    francés; «ca-ES, es» → catalán; «nl, de» → alemán. Variantes regionales y de escritura
+    van a su idioma (pt-BR → portugués, zh-Hant → chino simplificado, ca-ES-valencia →
+    catalán). Si ninguno coincide, español.
+  - **Elección manual** en Ajustes y en el primer paso de la bienvenida: «Automático (…)»
+    o un idioma, con los nombres escritos en su propio idioma. Se guarda en `localStorage`,
+    fuera de la base cifrada, porque hace falta antes de desbloquear y no es un dato sensible.
+  - **Estructura:** `web/src/i18n/<idioma>/` con la misma forma que el español
+    (`texts.ts`, `help.ts`, `about.ts`, `dates.ts`, `ui/*.ts`, `catalog.json`); TypeScript
+    exige que cada idioma tenga todas las claves. El español va en el paquete principal; los
+    demás se cargan bajo demanda antes de pintar (sin parpadeo en español) y quedan en la
+    caché sin conexión. Los mensajes son enlaces vivos: al cambiar de idioma se reasignan y
+    la interfaz se vuelve a montar sin cerrar la sesión.
+  - **Plurales** con `Intl.PluralRules` (ruso y ucraniano tienen tres formas; japonés y
+    chino, una); fechas con nombres y plantillas de cada idioma; números con `Intl`.
+  - **Portugués europeo** como variante escrita (lo leen también en Brasil); **chino
+    simplificado**.
+  - **La voz guía de Meditar sigue en español** en todos los idiomas: grabar trece voces
+    no es sostenible por ahora y el modelo usado no cubre catalán, gallego, euskera ni
+    ucraniano. El texto en pantalla sí se traduce y hace de subtítulo.
+  - **Avisos de seguridad por idioma, no por país.** El 024 es sólo de España; cada idioma
+    da el número de emergencias y las líneas de crisis verificadas de los países donde más
+    se habla (Francia 3114; Alemania 0800 111 0 111, Austria 142, Suiza 143; Portugal SNS 24
+    y Brasil CVV 188; Ucrania 7333; Japón いのちの電話; China 12356; Reino Unido e Irlanda
+    116 123, EE. UU. 988), y findahelpline.com cuando no hay una línea clara.
+- **Detalles que dependen del idioma.**
+  - Cada idioma pone las formas de plural que necesita: el ruso y el ucraniano usan
+    one/few/many, el japonés y el chino sólo other.
+  - En chino y japonés el contador del diario cuenta caracteres (字, 文字), porque esos
+    idiomas no separan las palabras con espacios.
+  - Los atajos de Hoy parten las palabras largas con guion (`hyphens: auto` y, en alemán,
+    un guion opcional en «Notiz­bücher»).
+  - Una prueba e2e comprueba la detección, y otra que ninguna pantalla desborda a lo ancho.
+- **Pendiente de revisión humana.** Las traducciones se hicieron con un modelo de lenguaje
+  siguiendo un glosario común; los textos de seguridad, la carta de bienvenida y el
+  catálogo de técnicas deberían revisarlos hablantes nativos antes de darlos por buenos.
+- **Dónde.** `web/src/i18n/` (`locales.ts`: idiomas y detección; `index.ts`: carga,
+  `fmt`, `plural`, `num`), `web/src/domain/dates.ts`, `web/src/ui/LanguagePicker.tsx`.
+
 ## Pendientes
 
 - Temporizador opcional de veinte minutos en el episodio de impulso («decido cuando
   acabe»). Evidencia aún por revisar: la espera sola tiene evidencia baja y el craving
   puede durar más de treinta minutos (nota B); encajaría como variante de la espera activa.
-- Paridad de la versión de terminal con los cambios de la web.
 - Sonidos, fase 2 (en marcha): ocho pistas instrumentales propias (CC BY 4.0, en
   `web/public/musica/`, catálogo en `web/src/audio/tracks.ts`, script
   `web/tools/add_track.py`) para escribir, calmarse, dormir y meditar; faltan unas veinte

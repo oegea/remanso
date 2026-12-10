@@ -4,6 +4,33 @@
  */
 import type { Database } from '../db/sqlite';
 import { nowTs } from './dates';
+import { L, T } from '../i18n';
+import { T as ES } from '../i18n/es/texts';
+
+/*
+ * Lo que había antes del impulso y el contexto se guardan siempre con el texto español de
+ * la lista (forma canónica), sea cual sea el idioma de la interfaz, y se traducen al
+ * mostrarlos. Así el patrón no se parte en «estrés» y «stress» si se cambia de idioma.
+ */
+export function storedTrigger(i: number): string { return ES.IMPULSE_TRIGGERS[i] ?? ''; }
+export function storedContext(selected: readonly boolean[]): string {
+  return ES.IMPULSE_CONTEXTS.filter((_, i) => selected[i]).join(', ');
+}
+export function triggerLabel(stored: string): string {
+  const i = (ES.IMPULSE_TRIGGERS as readonly string[]).indexOf(stored);
+  return i >= 0 ? T.IMPULSE_TRIGGERS[i] : stored;
+}
+export function contextLabel(stored: string): string {
+  const i = (ES.IMPULSE_CONTEXTS as readonly string[]).indexOf(stored);
+  return i >= 0 ? T.IMPULSE_CONTEXTS[i] : stored;
+}
+/** Texto del contexto guardado («hambre, estrés»), en el idioma vigente. */
+export function contextText(stored: string): string {
+  return splitContext(stored).map(contextLabel).join(', ');
+}
+function splitContext(stored: string): string[] {
+  return stored.split(',').map((s) => s.trim()).filter((s) => s !== '');
+}
 
 export type Id = number;
 
@@ -136,16 +163,15 @@ export interface Episode {
 }
 
 export type Outcome = 'changed' | 'partly' | 'acted' | 'unknown' | 'unsaid';
-export const OUTCOMES: readonly (readonly [Outcome, string])[] = [
-  ['changed', 'No lo hice'],
-  ['partly', 'En parte'],
-  ['acted', 'Lo hice'],
-  ['unknown', 'No lo sé'],
-  ['unsaid', 'Prefiero no decirlo'],
-];
+const OUTCOME_KEYS: readonly Outcome[] = ['changed', 'partly', 'acted', 'unknown', 'unsaid'];
+
+/** Resultados posibles con su etiqueta en el idioma vigente (se guarda la clave, no el texto). */
+export function outcomes(): [Outcome, string][] {
+  return OUTCOME_KEYS.map((k) => [k, L.impulses.outcomes[k]]);
+}
 
 export function outcomeLabel(key: string): string {
-  return OUTCOMES.find(([k]) => k === key)?.[1] ?? '';
+  return outcomes().find(([k]) => k === key)?.[1] ?? '';
 }
 
 export function start(db: Database, goalId: Id | null): Id {
@@ -307,8 +333,8 @@ export function pattern(db: Database, goalId: Id | null, now: number): Pattern {
     const hour = new Date(e.started_at * 1000).getHours();
     const slot = hour >= 5 && hour <= 11 ? 0 : hour >= 12 && hour <= 15 ? 1 : hour >= 16 && hour <= 20 ? 2 : 3;
     p.by_slot[slot] += 1;
-    if (e.trigger_text !== '') trig.set(e.trigger_text, (trig.get(e.trigger_text) ?? 0) + 1);
-    for (const c of e.context.split(',').map((s) => s.trim()).filter((s) => s !== '')) {
+    if (e.trigger_text !== '') { const k = triggerLabel(e.trigger_text); trig.set(k, (trig.get(k) ?? 0) + 1); }
+    for (const c of splitContext(e.context).map(contextLabel)) {
       ctx.set(c, (ctx.get(c) ?? 0) + 1);
     }
     if (e.pathway) {

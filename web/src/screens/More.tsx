@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link } from 'wouter';
 import { Topbar } from '../ui/Topbar';
 import { Icon } from '../ui/Icon';
-import { SIDE_EXTRA } from '../ui/Nav';
+import { SIDE_EXTRA, navLabel } from '../ui/Nav';
+import { L } from '../i18n';
 import { HELP } from '../text/help';
 import * as sup from '../domain/support';
 import { SupportSheet } from './Support';
@@ -11,13 +12,13 @@ export function More() {
   const [support, setSupport] = useState(false);
   return (
     <div className="screen">
-      <Topbar title="Más" />
+      <Topbar title={L.common.nav.more} />
       <div className="content screen-body">
         <div className="list">
           {SIDE_EXTRA.map((d) => (
             <Link key={d.href} href={d.href} className="list-item">
               <Icon name={d.icon} className="t-muted" />
-              <span className="grow"><span>{d.label}</span>{HELP.MORE_DESC[d.href] && <span className="meta" style={{ display: 'block' }}>{HELP.MORE_DESC[d.href]}</span>}</span>
+              <span className="grow"><span>{navLabel(d)}</span>{HELP.MORE_DESC[d.href] && <span className="meta" style={{ display: 'block' }}>{HELP.MORE_DESC[d.href]}</span>}</span>
               <Icon name="forward" className="t-faint" />
             </Link>
           ))}

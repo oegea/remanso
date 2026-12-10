@@ -17,6 +17,7 @@
  * el sistema sustituye la anterior en vez de acumular llaves huérfanas en el llavero. Al
  * cambiar la contraseña se vuelve a envolver con la misma credencial (`rewrap`).
  */
+import { L } from '../i18n';
 
 export const BIOMETRIC_VERSION = 1;
 const HKDF_INFO = new TextEncoder().encode('remanso/biometric-wrap/v1');
@@ -134,8 +135,8 @@ function rpId(): string { return location.hostname; }
 /** Nombre del método según el dispositivo, para los textos de la interfaz. */
 export function methodName(): string {
   const ua = navigator.userAgent;
-  if (/iPhone|iPad|Macintosh/.test(ua)) return 'Face ID o Touch ID';
-  return 'huella o cara';
+  if (/iPhone|iPad|Macintosh/.test(ua)) return L.access.methodApple;
+  return L.access.methodOther;
 }
 
 /**

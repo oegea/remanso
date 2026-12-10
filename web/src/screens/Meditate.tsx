@@ -23,12 +23,14 @@ import { player } from '../audio/player';
 import { SOUNDS, type SoundId } from '../audio/catalog';
 import { TRACKS, track } from '../audio/tracks';
 import { HELP } from '../text/help';
+import { L, fmt, plural } from '../i18n';
 
 /** Plan preparado en Inicio y recogido por la sesión (no pasa por la URL). */
 let pending: { plan: med.Phase[]; prefs: med.Prefs } | null = null;
 
-const BACKGROUNDS: { id: string; label: string }[] = [
-  { id: '', label: 'Ninguno' },
+/** Fondos posibles: el id se guarda en las preferencias; la etiqueta se lee al pintar (el idioma puede cambiar). */
+const backgrounds = (): { id: string; label: string }[] => [
+  { id: '', label: L.meditate.backgroundNone },
   ...TRACKS.filter((t) => t.uses.includes('meditate')).map((t) => ({ id: `track:${t.id}`, label: t.title })),
   ...SOUNDS.filter((s) => s.uses.includes('meditate')).map((s) => ({ id: `sound:${s.id}`, label: s.name })),
 ];
@@ -55,7 +57,7 @@ export function Meditate() {
   };
   return (
     <div className="screen">
-      <Topbar title="Meditar" actions={<button className="btn btn-icon" aria-label={HELP.MED_WHAT_Q} onClick={() => setHelp(true)}><Icon name="help" /></button>} />
+      <Topbar title={L.meditate.title} actions={<button className="btn btn-icon" aria-label={HELP.MED_WHAT_Q} onClick={() => setHelp(true)}><Icon name="help" /></button>} />
       <div className="content screen-body stack-lg">
         <p className="t-muted">{HELP.MED_INTRO}</p>
         <section className="card stack" aria-labelledby="h-med-start">
@@ -70,7 +72,7 @@ export function Meditate() {
               <div className="list-item" style={{ flexWrap: 'wrap', rowGap: 8 }}>
                 <span className="grow" style={{ flexBasis: '100%' }}><span>{HELP.MED_VOICE_PICK}</span><span className="meta" style={{ display: 'block' }}>{HELP.MED_VOICE_PICK_HELP}</span></span>
                 <div className="row" style={{ gap: 6 }} role="group" aria-label={HELP.MED_VOICE_PICK}>
-                  {VOICES.map((v) => <button key={v.id} className="chip" aria-pressed={prefs.voiceName === v.id} aria-label={`${v.label}, ${v.desc}`} onClick={() => setPrefs({ voiceName: v.id })}>{v.label}</button>)}
+                  {VOICES.map((v) => <button key={v.id} className="chip" aria-pressed={prefs.voiceName === v.id} aria-label={fmt(L.meditate.voiceAria, { name: v.label, desc: v.desc })} onClick={() => setPrefs({ voiceName: v.id })}>{v.label}</button>)}
                   <button className="btn btn-text" aria-label={HELP.MED_VOICE_TEST} onClick={() => void playLine(prefs.voiceName, 'empecemos')}><Icon name="play" size={16} /> {HELP.MED_VOICE_TEST}</button>
                 </div>
               </div>
@@ -80,7 +82,7 @@ export function Meditate() {
             <div className="list-item" style={{ flexWrap: 'wrap' }}>
               <span className="grow">{HELP.MED_BACKGROUND}</span>
               <select className="input" style={{ width: 'auto', minHeight: 36, padding: '4px 10px' }} aria-label={HELP.MED_BACKGROUND} value={prefs.background} onChange={(e) => setPrefs({ background: e.target.value })}>
-                {BACKGROUNDS.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+                {backgrounds().map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
               </select>
             </div>
           </div>
@@ -91,7 +93,7 @@ export function Meditate() {
           <h2 id="h-med-list" className="list-head">{HELP.MED_SESSIONS}</h2>
           {sessions.length === 0 ? <p className="t-muted">{HELP.MED_SESSIONS_EMPTY}</p> : (
             <>
-              <p className="t-foot t-muted" style={{ marginBottom: 8 }}>{totals.sessions} {totals.sessions === 1 ? HELP.MED_SESSION_ONE : HELP.MED_SESSION_MANY} · {totals.minutes} {totals.minutes === 1 ? 'minuto' : 'minutos'} en total</p>
+              <p className="t-foot t-muted" style={{ marginBottom: 8 }}>{fmt(L.meditate.totals, { sessions: plural(totals.sessions, L.meditate.sessionCount), minutes: plural(totals.minutes, L.meditate.minutesTotal) })}</p>
               <div className="list">
                 {sessions.map((s) => (
                   <button key={s.id} className="list-item" onClick={() => setOpen(s)}>
@@ -115,15 +117,15 @@ export function Meditate() {
         footer={<div className="row" style={{ flexWrap: 'wrap', gap: 8 }}><button className="btn btn-secondary" onClick={() => setAsk('notes')}><Icon name="edit" size={16} /> {HELP.MED_EDIT_NOTES}</button><button className="btn btn-text btn-danger" onClick={() => setAsk('delete')}>{HELP.MED_DELETE}</button></div>}>
         {open && (
           <dl className="stack t-muted" style={{ margin: 0 }}>
-            <div><dt className="t-foot" style={{ fontWeight: 600 }}>{HELP.MED_DURATION}</dt><dd style={{ margin: 0, color: 'var(--ink)' }}>{fmtMMSS(open.done_seconds)} de {fmtMMSS(open.planned_seconds)}</dd></div>
+            <div><dt className="t-foot" style={{ fontWeight: 600 }}>{HELP.MED_DURATION}</dt><dd style={{ margin: 0, color: 'var(--ink)' }}>{fmt(L.meditate.doneOf, { done: fmtMMSS(open.done_seconds), planned: fmtMMSS(open.planned_seconds) })}</dd></div>
             <div><dt className="t-foot" style={{ fontWeight: 600 }}>{HELP.MED_FEELING}</dt><dd style={{ margin: 0, color: 'var(--ink)' }}>{med.feelingLabel(open.feeling)}{open.unpleasant ? ` · ${HELP.MED_UNPLEASANT_FLAG}` : ''}</dd></div>
-            {open.notes && <div><dt className="t-foot" style={{ fontWeight: 600 }}>Notas</dt><dd style={{ margin: 0, color: 'var(--ink)', whiteSpace: 'pre-wrap' }}>{open.notes}</dd></div>}
+            {open.notes && <div><dt className="t-foot" style={{ fontWeight: 600 }}>{L.meditate.notes}</dt><dd style={{ margin: 0, color: 'var(--ink)', whiteSpace: 'pre-wrap' }}>{open.notes}</dd></div>}
             <p className="t-foot" style={{ margin: 0 }}>{HELP.MED_SESSION_FIXED}</p>
           </dl>
         )}
       </Sheet>
-      <Prompt open={ask === 'notes'} onClose={() => setAsk(null)} title={HELP.MED_EDIT_NOTES} initial={open?.notes ?? ''} multiline submitLabel="Guardar" onSubmit={(v) => { if (open) { med.setNotes(db, open.id, v); bumpData(); setOpen({ ...open, notes: v.trim() }); announce(HELP.MED_NOTES_SAVED); } }} />
-      <Confirm open={ask === 'delete'} onClose={() => setAsk(null)} destructive title="¿Borrar esta sesión?" body={HELP.MED_DELETE_CONFIRM} confirmLabel="Borrar" onConfirm={() => { if (open) { med.remove(db, open.id); bumpData(); setOpen(null); announce(HELP.MED_DELETED); } }} />
+      <Prompt open={ask === 'notes'} onClose={() => setAsk(null)} title={HELP.MED_EDIT_NOTES} initial={open?.notes ?? ''} multiline submitLabel={L.meditate.save} onSubmit={(v) => { if (open) { med.setNotes(db, open.id, v); bumpData(); setOpen({ ...open, notes: v.trim() }); announce(HELP.MED_NOTES_SAVED); } }} />
+      <Confirm open={ask === 'delete'} onClose={() => setAsk(null)} destructive title={L.meditate.deleteTitle} body={HELP.MED_DELETE_CONFIRM} confirmLabel={L.meditate.deleteConfirm} onConfirm={() => { if (open) { med.remove(db, open.id); bumpData(); setOpen(null); announce(HELP.MED_DELETED); } }} />
     </div>
   );
 }
@@ -132,7 +134,7 @@ function OptRow({ label, help, on, disabled, onChange }: { label: string; help?:
   return (
     <div className="list-item" style={{ alignItems: help ? 'flex-start' : 'center' }}>
       <span className="grow"><span>{label}</span>{help && <span className="meta" style={{ display: 'block' }}>{help}</span>}</span>
-      <button className="chip" aria-pressed={on} disabled={disabled} onClick={() => onChange(!on)}>{on ? 'sí' : 'no'}</button>
+      <button className="chip" aria-pressed={on} disabled={disabled} onClick={() => onChange(!on)}>{on ? L.meditate.yes : L.meditate.no}</button>
     </div>
   );
 }
@@ -240,7 +242,7 @@ export function MeditateSession() {
       <header className="topbar">
         <div className="content row" style={{ minHeight: 52 }}>
           <div className="grow"><div className="t-foot t-muted">{phase.title} · {fmtMMSS(phase.seconds)}</div></div>
-          <div className="med-dots" aria-label={`Parte ${idx + 1} de ${plan.length}`}>{plan.map((_, i) => <span key={i} className={`dot ${i < idx ? 'is-done' : i === idx ? 'is-current' : 'is-blank'}`} />)}</div>
+          <div className="med-dots" aria-label={fmt(L.meditate.partOf, { n: idx + 1, total: plan.length })}>{plan.map((_, i) => <span key={i} className={`dot ${i < idx ? 'is-done' : i === idx ? 'is-current' : 'is-blank'}`} />)}</div>
         </div>
       </header>
       <div className="content med-body">
@@ -275,14 +277,14 @@ function EndForm({ rowId, doneSeconds, planned }: { rowId: number | null; doneSe
   const save = () => {
     if (rowId !== null) med.finish(db, rowId, { now: Math.floor(Date.now() / 1000), doneSeconds, feeling, unpleasant: unpleasant === true, notes });
     bumpData();
-    announce('Sesión guardada.');
+    announce(L.meditate.saved);
     navigate('/meditar');
   };
   return (
     <div className="screen">
       <Topbar title={HELP.MED_DONE_TITLE} />
       <div className="content screen-body stack-lg">
-        <p className="t-muted">{fmtMMSS(doneSeconds)} de {fmtMMSS(planned)}. {HELP.MED_DONE_HELP}</p>
+        <p className="t-muted">{fmt(L.meditate.doneOfSentence, { done: fmtMMSS(doneSeconds), planned: fmtMMSS(planned) })} {HELP.MED_DONE_HELP}</p>
         <div className="list" role="radiogroup" aria-label={HELP.MED_DONE_TITLE}>
           {med.FEELINGS.map((f) => (
             <button key={f.value} role="radio" aria-checked={feeling === f.value} className={`list-item ${feeling === f.value ? 'is-current' : ''}`} onClick={() => setFeeling(f.value)}>

@@ -1,0 +1,30 @@
+import type { Messages } from '../..';
+/** Testuak: common (nabigazioa, orriak, goiburua, editorea, aplikazioa). */
+export const common: Messages['L']['common'] = {
+  nav: {
+    today: 'Gaur',
+    diary: 'Egunerokoa',
+    meditate: 'Meditatu',
+    goals: 'Helburuak',
+    more: 'Gehiago',
+    notebooks: 'Koadernoak',
+    tasks: 'Zereginak',
+    reminders: 'Oroigarriak',
+    review: 'Berrikuspena',
+    impulses: 'Bulkadak',
+    sounds: 'Soinuak',
+    search: 'Bilatu',
+    settings: 'Ezarpenak',
+  },
+  sections: 'Atalak',
+  back: 'Atzera',
+  close: 'Itxi',
+  cancel: 'Utzi',
+  yes: 'Bai',
+  no: 'Ez',
+  accept: 'Ados',
+  loading: 'Kargatzen',
+  underConstruction: 'Eraikitzen.',
+  editorText: 'Testua',
+  words: { one: 'hitz {n}', other: '{n} hitz' },
+};

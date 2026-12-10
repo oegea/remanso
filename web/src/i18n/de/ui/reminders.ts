@@ -1,0 +1,22 @@
+/** Texte für: reminders. */
+export const reminders = {
+  todayAt: 'heute {time}',
+  dateAt: '{date} {time}',
+  shownTwice: 'zweimal angezeigt',
+  closed: 'Geschlossen.',
+  done: 'Erledigt',
+  optionsOf: 'Optionen für {title}',
+  new: 'Neu',
+  emptyHint: 'Sie werden beim Öffnen der App geprüft und solange sie geöffnet ist. Eine Erinnerung, die schon zweimal angezeigt wurde, lädt dazu ein, sie zu überdenken, statt weiter zu drängen.',
+  next: 'Nächste',
+  whenHelp: 'morgen 9:00 · Mo 18:30 · 15/12 10:00 · +2h',
+  repeatHelp: 'Leer lassen, um nicht zu wiederholen.',
+  save: 'Speichern',
+  menu: ['Schließen (erledigt)', 'Zurückstellen bis…', 'Neu planen…', 'Wiederholung ändern…', 'Löschen'],
+  delete: 'Löschen',
+  notifNote: 'Ohne Server kann sich Remanso nur melden, solange die App geöffnet ist (oder installiert und erst kurz im Hintergrund). Erinnerungen werden beim Öffnen geprüft, und nichts wird als versäumt markiert.',
+  notifAllow: 'Browser-Benachrichtigungen erlauben',
+  notifGranted: 'Browser-Benachrichtigungen erlaubt.',
+  reviewHint: 'Diese Erinnerung wurde schon zweimal angezeigt. Ist sie noch sinnvoll? Du kannst sie neu planen, ihre Wiederholung ändern oder sie schließen.',
+  notifDenied: 'Browser-Benachrichtigungen sind in den Website-Berechtigungen blockiert.',
+};

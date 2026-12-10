@@ -4,28 +4,37 @@
  * copia a la caché del navegador. Cada pista lleva para qué usos se ofrece y una frase.
  */
 import type { Use } from './catalog';
+import { L } from '../i18n';
 
 export interface Track {
   id: string;
-  title: string;
+  /** Título y frase: se leen del idioma vigente (L.sounds.tracks). */
+  readonly title: string;
   /** Nombre del fichero dentro de /musica/. */
   file: string;
   uses: Use[];
   /** Una frase sobre cómo suena. */
-  desc: string;
+  readonly desc: string;
   /** Duración en segundos (orientativa; la real la da el fichero). */
   seconds: number;
 }
 
+type TrackId = keyof typeof L.sounds.tracks;
+const trk = (id: TrackId, file: string, uses: Use[], seconds: number): Track => ({
+  id, file, uses, seconds,
+  get title() { return L.sounds.tracks[id].title; },
+  get desc() { return L.sounds.tracks[id].desc; },
+});
+
 export const TRACKS: Track[] = [
-  { id: 'pagina-en-blanco', title: 'Página en blanco', file: 'pagina-en-blanco.mp3', uses: ['write'], desc: 'Piano de fieltro y Rhodes sobre un pulso lento y suave; nada que reclame atención.', seconds: 183 },
-  { id: 'orilla', title: 'Orilla', file: 'orilla.mp3', uses: ['calm'], desc: 'Cuerdas largas y un piano con mucho aire, sin ritmo; quieta y cálida.', seconds: 224 },
-  { id: 'bajo-la-manta', title: 'Bajo la manta', file: 'bajo-la-manta.mp3', uses: ['sleep'], desc: 'Un colchón grave y cálido que cambia muy despacio; sin melodía ni ritmo.', seconds: 179 },
-  { id: 'cuerdas-de-nailon', title: 'Cuerdas de nailon', file: 'cuerdas-de-nailon.mp3', uses: ['write'], desc: 'Guitarra de nailon punteada con un patrón sencillo, contrabajo y escobillas lejanas; regular y cercana.', seconds: 180 },
-  { id: 'tarde-de-domingo', title: 'Tarde de domingo', file: 'tarde-de-domingo.mp3', uses: ['calm'], desc: 'Piano solo de fieltro, arpegios lentos y mucho silencio entre frases; cálida, sin dramatismo.', seconds: 199 },
-  { id: 'marea-baja', title: 'Marea baja', file: 'marea-baja.mp3', uses: ['write'], desc: 'Un colchón cálido con un pulso lento y apagado, como un latido; hipnótica y constante.', seconds: 196 },
-  { id: 'templo', title: 'Templo', file: 'templo.mp3', uses: ['meditate'], desc: 'Dron de tanpura, cuencos de vez en cuando y silencios largos; seca y serena.', seconds: 179 },
-  { id: 'quietud', title: 'Quietud', file: 'quietud.mp3', uses: ['meditate'], desc: 'Un solo dron sostenido con armónicos que se mueven despacio y un gong lejano; casi nada pasa.', seconds: 187 },
+  trk('pagina-en-blanco', 'pagina-en-blanco.mp3', ['write'], 183),
+  trk('orilla', 'orilla.mp3', ['calm'], 224),
+  trk('bajo-la-manta', 'bajo-la-manta.mp3', ['sleep'], 179),
+  trk('cuerdas-de-nailon', 'cuerdas-de-nailon.mp3', ['write'], 180),
+  trk('tarde-de-domingo', 'tarde-de-domingo.mp3', ['calm'], 199),
+  trk('marea-baja', 'marea-baja.mp3', ['write'], 196),
+  trk('templo', 'templo.mp3', ['meditate'], 179),
+  trk('quietud', 'quietud.mp3', ['meditate'], 187),
 ];
 
 export function track(id: string): Track | undefined {

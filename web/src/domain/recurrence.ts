@@ -7,7 +7,9 @@
  *   `every:N:d|w|m`    cada N días / semanas / meses
  *   `monthly:D`        el día D de cada mes (se recorta al último día si no existe)
  */
-import { WEEKDAYS_SHORT, addDays, daysInMonth, parseDay, weekdayIndex } from './dates';
+import { weekdaysShort, addDays, daysInMonth, parseDay, weekdayIndex } from './dates';
+import { hasWord, weekdayLetters, weekdayWords, words } from '../i18n/input';
+import { L, fmt, plural } from '../i18n';
 
 export type Unit = 'days' | 'weeks' | 'months';
 
@@ -72,69 +74,47 @@ export function toStorage(r: Rule): string {
   }
 }
 
-const DAY_WORDS: Record<string, number> = {
-  l: 0, lu: 0, lun: 0, lunes: 0,
-  m: 1, ma: 1, mar: 1, martes: 1,
-  x: 2, mi: 2, 'mié': 2, mie: 2, 'miércoles': 2, miercoles: 2,
-  j: 3, ju: 3, jue: 3, jueves: 3,
-  v: 4, vi: 4, vie: 4, viernes: 4,
-  s: 5, sa: 5, 'sáb': 5, sab: 5, 'sábado': 5, sabado: 5,
-  d: 6, do: 6, dom: 6, domingo: 6,
-};
-
 /**
- * Interpreta lo que escribe el usuario: «diario», «cada día», «L X V»,
- * «laborables», «semanal», «cada 2 semanas», «cada 10 días», «mensual», «día 15».
+ * Interpreta lo que escribe el usuario, en español o en el idioma vigente (src/i18n/input.ts):
+ * «diario», «cada día», «L X V», «laborables», «semanal», «cada 2 semanas», «cada 10 días»,
+ * «mensual», «día 15», «el día 15 de cada mes»; y lo que devuelve `describe` en cada idioma.
  */
 export function parseHuman(s: string): Rule | null {
-  const t = s.trim().toLowerCase();
-  if (t === '' || t === 'no' || t === 'nunca' || t === '-') return null;
+  const t = s.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (t === '' || words('never').includes(t)) return null;
   const stored = parse(t);
   if (stored) return stored;
-  switch (t) {
-    case 'diario': case 'diaria': case 'cada día': case 'cada dia': case 'todos los días': case 'todos los dias':
-      return DAILY;
-    case 'laborables': case 'entre semana':
-      return weekdays([...WORKDAYS]);
-    case 'fin de semana': case 'fines de semana':
-      return weekdays([false, false, false, false, false, true, true]);
-    case 'semanal': case 'cada semana':
-      return every(1, 'weeks');
-    case 'quincenal': case 'cada dos semanas': case 'cada 2 semanas':
-      return every(2, 'weeks');
-    case 'mensual': case 'cada mes':
-      return every(1, 'months');
+  if (words('daily').includes(t)) return DAILY;
+  if (words('workdays').includes(t)) return weekdays([...WORKDAYS]);
+  if (words('weekend').includes(t)) return weekdays([false, false, false, false, false, true, true]);
+  if (words('weekly').includes(t)) return every(1, 'weeks');
+  if (words('biweekly').includes(t)) return every(2, 'weeks');
+  if (words('monthly').includes(t)) return every(1, 'months');
+  const num = /\d+/.exec(t);
+  if (num) {
+    const n = Number(num[0]);
+    const toks = t.split(/[\s,]+/);
+    const months = hasWord(t, words('unitMonths'));
+    // «día 15», «el día 15 de cada mes», «毎月15日»: día del mes.
+    if (hasWord(t, words('dayOfMonth')) && (months || words('dayOfMonth').includes(toks[0]))) {
+      return n >= 1 && n <= 31 ? monthly(n) : null;
+    }
+    // «cada 10 días», «every 2 weeks», «2週間ごと».
+    const unit: Unit | null = hasWord(t, words('unitDays')) ? 'days' : hasWord(t, words('unitWeeks')) ? 'weeks' : months ? 'months' : null;
+    return unit && n >= 1 ? every(n, unit) : null;
   }
-  if (t.startsWith('cada ')) {
-    const it = t.slice(5).split(/\s+/).filter((w) => w !== '');
-    const ns = it[0], u = it[1];
-    if (ns === undefined || !isUint(ns) || u === undefined) return null;
-    const unit: Unit | null =
-      ['día', 'dias', 'días', 'dia'].includes(u) ? 'days'
-      : ['semana', 'semanas'].includes(u) ? 'weeks'
-      : ['mes', 'meses'].includes(u) ? 'months'
-      : null;
-    return unit ? every(Number(ns), unit) : null;
-  }
-  if (t.startsWith('día ') || t.startsWith('dia ')) {
-    const ds = t.slice(4).trim();
-    if (!isUint(ds)) return null;
-    const d = Number(ds);
-    return d >= 1 && d <= 31 ? monthly(d) : null;
-  }
-  // Letras de días: «l x v», «lmx», «lunes miércoles»
+  // Días de la semana: «l x v», «lmx», «lunes miércoles», «mon wed fri», «月水金».
+  const names = weekdayWords();
+  const letters = weekdayLetters();
   const days = [false, false, false, false, false, false, false];
   let any = false;
-  for (const tok of t.split(/[\s,]+/)) {
+  for (const tok of t.split(/[\s,、]+/)) {
     if (tok === '') continue;
-    if (tok in DAY_WORDS) {
-      days[DAY_WORDS[tok]] = true;
+    if (tok in names) {
+      days[names[tok]] = true;
       any = true;
-    } else if (tok.length <= 7 && [...tok].every((c) => 'lmxjvsd'.includes(c))) {
-      for (const c of tok) {
-        days[LETTERS.indexOf(asciiUpper(c))] = true;
-        any = true;
-      }
+    } else if ([...tok].length <= 7 && [...tok].every((c) => c in letters)) {
+      for (const c of tok) { days[letters[c]] = true; any = true; }
     } else {
       return null;
     }
@@ -142,19 +122,19 @@ export function parseHuman(s: string): Rule | null {
   return any ? weekdays(days) : null;
 }
 
-/** Descripción breve en español. */
+/** Descripción breve en el idioma vigente. */
 export function describe(r: Rule): string {
+  const M = L.tasks.recur;
   switch (r.kind) {
     case 'daily':
-      return 'cada día';
+      return M.daily;
     case 'weekdays':
-      if (r.days.every((d, i) => d === WORKDAYS[i])) return 'laborables';
-      return WEEKDAYS_SHORT.filter((_, i) => r.days[i]).join(' ');
+      if (r.days.every((d, i) => d === WORKDAYS[i])) return M.workdays;
+      return weekdaysShort().filter((_, i) => r.days[i]).join(' ');
     case 'every':
-      if (r.n === 1) return r.unit === 'days' ? 'cada día' : r.unit === 'weeks' ? 'cada semana' : 'cada mes';
-      return `cada ${r.n} ${r.unit === 'days' ? 'días' : r.unit === 'weeks' ? 'semanas' : 'meses'}`;
+      return plural(r.n, r.unit === 'days' ? M.everyDays : r.unit === 'weeks' ? M.everyWeeks : M.everyMonths);
     case 'monthly':
-      return `el día ${r.day} de cada mes`;
+      return fmt(M.monthlyDay, { d: r.day });
   }
 }
 

@@ -11,6 +11,7 @@ import { Prompt, Confirm, Sheet } from '../ui/Sheet';
 import { HELP } from '../text/help';
 import { announce } from '../ui/Live';
 import { T } from '../text/texts';
+import { L } from '../i18n';
 
 /** Editor a pantalla completa: barra fija arriba, texto que crece abajo. */
 export function DiaryEntry() {
@@ -56,7 +57,7 @@ export function DiaryEntry() {
     <div className="editor-shell">
       <header className="topbar">
         <div className="content editor-top">
-          <button className="btn btn-text editor-back" onClick={close}><Icon name="back" /> Listo</button>
+          <button className="btn btn-text editor-back" onClick={close}><Icon name="back" /> {L.notes.done}</button>
           <div className="editor-title">
             <input className="title-input is-compact" value={title} placeholder={fmtDateLong(entry.day)} aria-label={HELP.EDITOR_TITLE_LABEL} title={HELP.EDITOR_TITLE_HINT}
               onChange={(e) => { const v = e.target.value; setTitle(v); titleRef.current = v.trim(); schedule(textRef.current); }}
@@ -67,18 +68,18 @@ export function DiaryEntry() {
               <span>·</span>
               <WordCount text={text} />
               <span>·</span>
-              <span aria-live="polite">{saved ? 'Guardado' : 'Guardando…'}</span>
+              <span aria-live="polite">{saved ? L.notes.saved : L.notes.saving}</span>
             </div>
           </div>
           <div className="editor-actions">
-            <button className="btn btn-icon" aria-label={reading ? 'Editar' : 'Leer'} aria-pressed={reading} onClick={() => { flush(); setReading(!reading); }}><Icon name={reading ? 'edit' : 'eye'} /></button>
+            <button className="btn btn-icon" aria-label={reading ? L.notes.edit : L.notes.read} aria-pressed={reading} onClick={() => { flush(); setReading(!reading); }}><Icon name={reading ? 'edit' : 'eye'} /></button>
             <button className="btn btn-icon" aria-label={HELP.DIARY_OPTIONS} onClick={() => setSheet('options')}><Icon name="more" /></button>
           </div>
         </div>
       </header>
       <div className="editor-body">
         {reading ? <ReadView text={text} /> : (
-          <TextEditor value={text} autoFocus placeholder="Escribe lo que quieras. Se guarda solo." onChange={(v) => { textRef.current = v; setText(v); schedule(v); }} />
+          <TextEditor value={text} autoFocus placeholder={L.notes.diaryPlaceholder} onChange={(v) => { textRef.current = v; setText(v); schedule(v); }} />
         )}
       </div>
       <Sheet open={sheet === 'options'} onClose={() => setSheet(null)} title={HELP.DIARY_OPTIONS}>
@@ -88,9 +89,9 @@ export function DiaryEntry() {
         </div>
         <p className="t-foot t-muted" style={{ marginTop: 12 }}>{HELP.EDITOR_TITLE_HINT}</p>
       </Sheet>
-      <Prompt open={sheet === 'tags'} onClose={() => setSheet(null)} title={T.DIARY_TAGS_PROMPT} initial={tagList.join(' ')} help="Separadas por espacios o comas." onSubmit={(v) => { const p = tags.parseTags(v); tags.setTags(db, 'diary', id, p); setTagList(p); bumpData(); }} />
-      <Confirm open={sheet === 'delete'} onClose={() => setSheet(null)} destructive title="¿Borrar esta entrada?" body={T.DIARY_DELETE_CONFIRM} confirmLabel="Borrar"
-        onConfirm={() => { diary.delete(db, id); bumpData(); announce('Entrada borrada.'); navigate('/diario'); }} />
+      <Prompt open={sheet === 'tags'} onClose={() => setSheet(null)} title={T.DIARY_TAGS_PROMPT} initial={tagList.join(' ')} help={L.notes.tagsHelp} onSubmit={(v) => { const p = tags.parseTags(v); tags.setTags(db, 'diary', id, p); setTagList(p); bumpData(); }} />
+      <Confirm open={sheet === 'delete'} onClose={() => setSheet(null)} destructive title={L.notes.deleteEntryTitle} body={T.DIARY_DELETE_CONFIRM} confirmLabel={L.notes.delete}
+        onConfirm={() => { diary.delete(db, id); bumpData(); announce(L.notes.entryDeleted); navigate('/diario'); }} />
     </div>
   );
 }

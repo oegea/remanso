@@ -113,9 +113,16 @@ export function forGoal(db: Database, goalId: Id, limit: number): EntrySummary[]
   return rows.map((r) => ({ id: r.id, created_at: r.created_at, day: r.day, title: r.title, preview: previewOf(r.head), words: 0 }));
 }
 
-/** Palabras con al menos un carácter alfanumérico (los marcadores «#», «-» no cuentan). */
+/**
+ * Palabras con al menos un carácter alfanumérico (los marcadores «#», «-» no cuentan). En
+ * chino y japonés, que no separan palabras con espacios, cada carácter cuenta como uno
+ * (así se cuentan los textos en esos idiomas: 字, 文字).
+ */
+const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
 export function wordCount(text: string): number {
-  return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  const cjk = text.match(CJK)?.length ?? 0;
+  const rest = text.replace(CJK, ' ');
+  return cjk + rest.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 }
 
 /** Primera línea no vacía, sin marcas Markdown, recortada. */

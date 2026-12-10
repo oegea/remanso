@@ -5,6 +5,7 @@
  */
 import sqlite3InitModule, { type Database as OoDatabase, type Sqlite3Static } from '@sqlite.org/sqlite-wasm';
 import { CURRENT_VERSION, MIGRATIONS } from './migrations';
+import { L, fmt } from '../i18n';
 
 let sqlite3Promise: Promise<Sqlite3Static> | null = null;
 
@@ -20,7 +21,7 @@ export type Bind = (string | number | null | Uint8Array)[] | Record<string, stri
 
 export class IncompatibleSchema extends Error {
   constructor(public found: number, public supported: number) {
-    super(`la base de datos es de una versión más reciente (${found}) que esta aplicación (${supported})`);
+    super(fmt(L.access.errDbTooNew, { found, supported }));
   }
 }
 
@@ -52,7 +53,7 @@ export class Database {
     );
     if (rc !== 0) {
       db.close();
-      throw new Error('no se pudo cargar la base de datos');
+      throw new Error(L.access.errDbLoad);
     }
     const d = new Database(s, db, onWrite);
     d.pragmas();
@@ -120,7 +121,7 @@ export class Database {
   /** `PRAGMA quick_check` + integridad de los índices de búsqueda. */
   check(): void {
     const r = this.scalar<string>('PRAGMA quick_check');
-    if (r !== 'ok') throw new Error(`base de datos dañada: ${r}`);
+    if (r !== 'ok') throw new Error(fmt(L.access.errDbCorrupt, { detail: String(r) }));
     this.db.exec("INSERT INTO diary_fts(diary_fts) VALUES ('integrity-check'); INSERT INTO notes_fts(notes_fts) VALUES ('integrity-check');");
   }
 

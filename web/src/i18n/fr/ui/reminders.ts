@@ -1,0 +1,22 @@
+/** Textes : reminders. */
+export const reminders = {
+  todayAt: 'aujourd’hui {time}',
+  dateAt: '{date} {time}',
+  shownTwice: 'affiché 2 fois',
+  closed: 'Clos.',
+  done: 'Fait',
+  optionsOf: 'Options de {title}',
+  new: 'Nouveau',
+  emptyHint: 'Ils sont vérifiés à l’ouverture de l’application et tant qu’elle reste ouverte. Un rappel déjà affiché deux fois t’invite à le revoir plutôt qu’à insister.',
+  next: 'Suivant',
+  whenHelp: 'demain 9:00 · lun 18:30 · 15/12 10:00 · +2h',
+  repeatHelp: 'Vide pour ne pas répéter.',
+  save: 'Enregistrer',
+  menu: ['Clore (fait)', 'Reporter jusqu’à…', 'Reprogrammer…', 'Changer la répétition…', 'Supprimer'],
+  delete: 'Supprimer',
+  notifNote: 'Sans serveur, Remanso ne peut prévenir que lorsqu’il est ouvert (ou installé et passé récemment en arrière-plan). Les rappels sont vérifiés à l’ouverture et rien n’est marqué comme manqué.',
+  notifAllow: 'Autoriser les notifications du navigateur',
+  notifGranted: 'Notifications du navigateur autorisées.',
+  reviewHint: 'Ce rappel a déjà été affiché deux fois. A-t-il encore du sens ? Tu peux le reprogrammer, changer sa répétition ou le clore.',
+  notifDenied: 'Notifications du navigateur bloquées dans les autorisations du site.',
+};

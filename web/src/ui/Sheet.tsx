@@ -2,8 +2,9 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { createPortal } from 'react-dom';
+import { L } from '../i18n';
 
-export function Sheet({ open, onClose, title, children, footer, closeLabel = 'Cerrar' }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; footer?: ReactNode; closeLabel?: string }) {
+export function Sheet({ open, onClose, title, children, footer, closeLabel }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; footer?: ReactNode; closeLabel?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   // `onClose` suele ser una función nueva en cada render; si el efecto dependiera de ella,
@@ -55,7 +56,7 @@ export function Sheet({ open, onClose, title, children, footer, closeLabel = 'Ce
           >
             <div className="sheet-head">
               <h2 id="sheet-title" className="t-lead" style={{ fontWeight: 600 }}>{title}</h2>
-              <button className="btn btn-text" onClick={onClose}>{closeLabel}</button>
+              <button className="btn btn-text" onClick={onClose}>{closeLabel ?? L.common.close}</button>
             </div>
             <div className="sheet-body">{children}</div>
             {footer && <div className="sheet-foot">{footer}</div>}
@@ -68,12 +69,12 @@ export function Sheet({ open, onClose, title, children, footer, closeLabel = 'Ce
 }
 
 /** Confirmación: pregunta, consecuencia, dos botones. Nunca para información. */
-export function Confirm({ open, onClose, onConfirm, title, body, confirmLabel = 'Sí', destructive = false }: { open: boolean; onClose: () => void; onConfirm: () => void; title: string; body?: string; confirmLabel?: string; destructive?: boolean }) {
+export function Confirm({ open, onClose, onConfirm, title, body, confirmLabel, destructive = false }: { open: boolean; onClose: () => void; onConfirm: () => void; title: string; body?: string; confirmLabel?: string; destructive?: boolean }) {
   return (
-    <Sheet open={open} onClose={onClose} title={title} closeLabel="Cancelar" footer={
+    <Sheet open={open} onClose={onClose} title={title} closeLabel={L.common.cancel} footer={
       <div className="row" style={{ justifyContent: 'flex-end' }}>
-        <button className="btn btn-secondary" onClick={onClose}>No</button>
-        <button className={`btn ${destructive ? 'btn-secondary btn-danger' : 'btn-primary'}`} onClick={() => { onConfirm(); onClose(); }}>{confirmLabel}</button>
+        <button className="btn btn-secondary" onClick={onClose}>{L.common.no}</button>
+        <button className={`btn ${destructive ? 'btn-secondary btn-danger' : 'btn-primary'}`} onClick={() => { onConfirm(); onClose(); }}>{confirmLabel ?? L.common.yes}</button>
       </div>
     }>
       {body && <p className="t-muted">{body}</p>}
@@ -82,7 +83,7 @@ export function Confirm({ open, onClose, onConfirm, title, body, confirmLabel = 
 }
 
 /** Pedir un texto corto en una hoja. */
-export function Prompt({ open, onClose, onSubmit, title, label, initial = '', placeholder, help, multiline = false, submitLabel = 'Aceptar', inputMode }: {
+export function Prompt({ open, onClose, onSubmit, title, label, initial = '', placeholder, help, multiline = false, submitLabel, inputMode }: {
   open: boolean; onClose: () => void; onSubmit: (v: string) => void; title: string; label?: string; initial?: string; placeholder?: string; help?: string; multiline?: boolean; submitLabel?: string; inputMode?: 'text' | 'numeric' | 'decimal';
 }) {
   const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
@@ -90,9 +91,9 @@ export function Prompt({ open, onClose, onSubmit, title, label, initial = '', pl
   useEffect(() => { if (open && ref.current) { ref.current.value = initial; } }, [open, initial]);
   const submit = () => { onSubmit(ref.current?.value ?? ''); onClose(); };
   return (
-    <Sheet open={open} onClose={onClose} title={title} closeLabel="Cancelar" footer={
+    <Sheet open={open} onClose={onClose} title={title} closeLabel={L.common.cancel} footer={
       <div className="row" style={{ justifyContent: 'flex-end' }}>
-        <button className="btn btn-primary" onClick={submit}>{submitLabel}</button>
+        <button className="btn btn-primary" onClick={submit}>{submitLabel ?? L.common.accept}</button>
       </div>
     }>
       <div className="field">
@@ -112,7 +113,7 @@ export function Prompt({ open, onClose, onSubmit, title, label, initial = '', pl
 /** Elegir una opción de una lista corta. */
 export function Choice({ open, onClose, onPick, title, options, help }: { open: boolean; onClose: () => void; onPick: (i: number) => void; title: string; options: readonly string[]; help?: string }) {
   return (
-    <Sheet open={open} onClose={onClose} title={title} closeLabel="Cancelar">
+    <Sheet open={open} onClose={onClose} title={title} closeLabel={L.common.cancel}>
       {help && <p className="t-muted" style={{ marginBottom: 12 }}>{help}</p>}
       <div className="list" role="listbox" aria-label={title}>
         {options.map((o, i) => (

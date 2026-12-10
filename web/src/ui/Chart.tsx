@@ -1,5 +1,7 @@
 /** Gráficas SVG mínimas: línea de tendencia + puntos crudos, barra, puntos de semana. */
 import type { DayValue } from '../domain/metrics';
+import { weekdaysInitial } from '../domain/dates';
+import { L } from '../i18n';
 
 export function TrendChart({ series, smooth, height = 120 }: { series: DayValue[]; smooth: DayValue[]; height?: number }) {
   const w = 320;
@@ -16,7 +18,7 @@ export function TrendChart({ series, smooth, height = 120 }: { series: DayValue[
   const y = (v: number) => height - 8 - ((v - min) / (max - min)) * (height - 16);
   const path = smooth.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.day).toFixed(1)},${y(p.value).toFixed(1)}`).join(' ');
   return (
-    <svg viewBox={`0 0 ${w} ${height}`} width="100%" height={height} role="img" aria-label="Gráfica de tendencia; los valores se describen en el texto" className="chart">
+    <svg viewBox={`0 0 ${w} ${height}`} width="100%" height={height} role="img" aria-label={L.goals.chartLabel} className="chart">
       {series.map((p, i) => <circle key={i} cx={x(p.day)} cy={y(p.value)} r={2.5} fill="var(--ink-3)" />)}
       {smooth.length > 1 && <path d={path} fill="none" stroke="var(--accent)" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="chart-line" />}
     </svg>
@@ -40,13 +42,13 @@ export function Sparkline({ values, width = 120, height = 28 }: { values: number
 }
 
 export function WeekDots({ days, labels = true }: { days: ('done' | 'not' | 'blank' | 'future')[]; labels?: boolean }) {
-  const L = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+  const initials = weekdaysInitial();
   return (
     <div className="dots" aria-hidden="true">
       {days.map((d, i) => (
         <span key={i} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
           <span className={`dot is-${d}`} />
-          {labels && <span className="t-foot t-faint" style={{ fontSize: 10 }}>{L[i]}</span>}
+          {labels && <span className="t-foot t-faint" style={{ fontSize: 10 }}>{initials[i]}</span>}
         </span>
       ))}
     </div>

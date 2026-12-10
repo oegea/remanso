@@ -5,6 +5,8 @@
  */
 import type { Database } from '../db/sqlite';
 import { nowTs, tsToDay } from './dates';
+import { L, T } from '../i18n';
+import { review as esReview } from '../i18n/es/ui/review';
 
 export type Id = number;
 
@@ -27,7 +29,7 @@ export interface Prompt {
   archived: boolean;
 }
 
-export function choices(p: Prompt): string[] {
+export function choices(p: Pick<Prompt, 'options'>): string[] {
   return (p.options ?? '').split('|').map((s) => s.trim()).filter((s) => s !== '');
 }
 
@@ -66,49 +68,130 @@ export interface Template {
   source_ref: string;
 }
 
-const TEMPLATES: Record<string, readonly Template[]> = {
+/** Estructura de cada conjunto (tipo y referencia al catálogo); el texto está en `L.review.questions`. */
+type Shape = { kind: PromptKind; source_ref: string; options?: string };
+const SHAPES: Record<string, readonly Shape[]> = {
   open: [
-    { text: '¿Qué es lo único que, si lo haces hoy, hará que el día valga la pena?', kind: 'free', options: null, source_ref: 'apertura_del_dia' },
-    { text: '¿Qué puede complicarse hoy y qué harás si pasa?', kind: 'free', options: null, source_ref: 'plan_si_entonces' },
+    { kind: 'free', source_ref: 'apertura_del_dia' },
+    { kind: 'free', source_ref: 'plan_si_entonces' },
   ],
   close: [
-    { text: '¿Qué pasó hoy que quieras recordar?', kind: 'free', options: null, source_ref: 'cierre_del_dia' },
-    { text: 'Una cosa que fue bien hoy, y qué hizo que fuera bien.', kind: 'free', options: null, source_ref: 'tres_cosas_buenas' },
-    { text: '¿Qué queda pendiente para mañana? Escríbelo con detalle (separa con «;» para crear tareas).', kind: 'free', options: null, source_ref: 'cierre_del_dia' },
+    { kind: 'free', source_ref: 'cierre_del_dia' },
+    { kind: 'free', source_ref: 'tres_cosas_buenas' },
+    { kind: 'free', source_ref: 'cierre_del_dia' },
   ],
   weekly: [
-    { text: 'Leyendo la semana, ¿qué se repite?', kind: 'free', options: null, source_ref: 'revision_semanal' },
-    { text: '¿Qué funcionó esta semana?', kind: 'free', options: null, source_ref: 'revision_semanal' },
-    { text: '¿Qué lo impidió, cuando no salió?', kind: 'free', options: null, source_ref: 'plan_afrontamiento' },
-    { text: '¿Qué cambio concreto pruebas la semana que viene?', kind: 'free', options: null, source_ref: 'revision_semanal' },
-    { text: 'Los cambios en tu entorno, ¿siguen en pie?', kind: 'choice', options: 'Sí|Algunos|No|No tengo', source_ref: 'entorno_checklist' },
-    { text: '¿Siguen mereciendo la pena tus objetivos activos?', kind: 'choice', options: 'Sí|Lo dudo|Alguno ya no', source_ref: 'revision_objetivo' },
+    { kind: 'free', source_ref: 'revision_semanal' },
+    { kind: 'free', source_ref: 'revision_semanal' },
+    { kind: 'free', source_ref: 'plan_afrontamiento' },
+    { kind: 'free', source_ref: 'revision_semanal' },
+    { kind: 'choice', source_ref: 'entorno_checklist' },
+    { kind: 'choice', source_ref: 'revision_objetivo' },
   ],
   goal_review: [
-    { text: 'Escribiste que te importaba porque: «{why}». ¿Sigue siendo así?', kind: 'choice', options: 'Sigue importando|Menos que antes|Ya no', source_ref: 'revision_objetivo' },
-    { text: 'Registros en las últimas cuatro semanas: {n}. ¿Quieres seguir registrándolo así?', kind: 'choice', options: 'Sí|Menos|Más|De otra forma', source_ref: 'registro_conducta' },
-    { text: '¿Tienes ahora el tiempo y la energía que esto pide?', kind: 'choice', options: 'Sí|A ratos|No', source_ref: 'revision_objetivo' },
-    { text: '¿Ha cambiado algo en tu rutina o tu entorno que afecte a esto?', kind: 'free', options: null, source_ref: 'senal_contexto' },
-    { text: 'Decisión', kind: 'choice', options: 'Mantener|Ajustar frecuencia|Pausar|Cerrar', source_ref: 'revision_objetivo' },
+    { kind: 'choice', source_ref: 'revision_objetivo' },
+    { kind: 'choice', source_ref: 'registro_conducta' },
+    { kind: 'choice', source_ref: 'revision_objetivo' },
+    { kind: 'free', source_ref: 'senal_contexto' },
+    { kind: 'choice', source_ref: 'revision_objetivo' },
   ],
   srbai: [
-    { text: '«{accion}» es algo que hago automáticamente.', kind: 'scale', options: '1|5', source_ref: 'automaticidad_srbai' },
-    { text: '«{accion}» es algo que hago sin tener que recordarlo.', kind: 'scale', options: '1|5', source_ref: 'automaticidad_srbai' },
-    { text: '«{accion}» es algo que hago sin pensar.', kind: 'scale', options: '1|5', source_ref: 'automaticidad_srbai' },
-    { text: '«{accion}» es algo que empiezo a hacer antes de darme cuenta.', kind: 'scale', options: '1|5', source_ref: 'automaticidad_srbai' },
+    { kind: 'scale', source_ref: 'automaticidad_srbai', options: '1|5' },
+    { kind: 'scale', source_ref: 'automaticidad_srbai', options: '1|5' },
+    { kind: 'scale', source_ref: 'automaticidad_srbai', options: '1|5' },
+    { kind: 'scale', source_ref: 'automaticidad_srbai', options: '1|5' },
   ],
 };
 
-/** Conjuntos por defecto (texto literal de interventions.md §d). */
-export function templates(schedule: string): readonly Template[] {
-  return TEMPLATES[schedule] ?? [];
+type Questions = typeof esReview.questions;
+type QText = { text: string; options: readonly string[] };
+const QKEY: Record<string, keyof Questions> = { open: 'open', close: 'close', weekly: 'weekly', goal_review: 'goalReview', srbai: 'srbai' };
+
+function questionsOf(qs: Questions, schedule: string): readonly QText[] {
+  const k = QKEY[schedule];
+  return k ? (qs[k] as readonly QText[]) : [];
 }
 
-export const SCHEDULES: readonly (readonly [string, string])[] = [
-  ['open', 'Apertura del día'],
-  ['close', 'Cierre del día'],
-  ['weekly', 'Revisión semanal'],
+function build(qs: Questions, schedule: string): Template[] {
+  const texts = questionsOf(qs, schedule);
+  return (SHAPES[schedule] ?? []).map((s, i) => ({
+    text: texts[i]?.text ?? '',
+    kind: s.kind,
+    options: s.options ?? (texts[i]?.options.length ? texts[i].options.join('|') : null),
+    source_ref: s.source_ref,
+  }));
+}
+
+/** Conjuntos por defecto (texto literal de interventions.md §d), en el idioma vigente. */
+export function templates(schedule: string): readonly Template[] {
+  return build(L.review.questions, schedule);
+}
+
+/** Los mismos conjuntos en español: es lo que se guarda en la base y la referencia para traducir. */
+function storedTemplates(schedule: string): readonly Template[] {
+  return build(esReview.questions, schedule);
+}
+
+const baseSchedule = (schedule: string) => (schedule.startsWith('srbai:') ? 'srbai' : schedule);
+
+/** Si `stored` es la plantilla española con un `{accion}` sustituido, devuelve la acción. */
+function matchTemplate(tpl: string, stored: string): { accion?: string } | null {
+  if (tpl === stored) return {};
+  const at = tpl.indexOf('{accion}');
+  if (at < 0) return null;
+  const pre = tpl.slice(0, at);
+  const post = tpl.slice(at + '{accion}'.length);
+  if (stored.length >= pre.length + post.length && stored.startsWith(pre) && stored.endsWith(post)) {
+    return { accion: stored.slice(pre.length, stored.length - post.length) };
+  }
+  return null;
+}
+
+/** Datos mínimos de una pregunta guardada para mostrarla traducida. */
+export type StoredPrompt = Pick<Prompt, 'text' | 'options' | 'schedule' | 'goal_id' | 'source_ref' | 'position'>;
+
+/**
+ * Pregunta incorporada sin editar: la plantilla del idioma vigente que le corresponde por su
+ * conjunto y posición, o `null` (pregunta propia, editada o de otra versión).
+ */
+function builtin(p: StoredPrompt): { tpl: Template; es: Template; vars: { accion?: string } } | null {
+  if (p.source_ref === 'usuario' || p.goal_id != null) return null;
+  const sched = baseSchedule(p.schedule);
+  const es = storedTemplates(sched)[p.position];
+  if (!es || es.source_ref !== p.source_ref) return null;
+  const vars = matchTemplate(es.text, p.text);
+  if (!vars) return null;
+  const tpl = templates(sched)[p.position];
+  return tpl ? { tpl, es, vars } : null;
+}
+
+/** Texto de una pregunta para mostrar: el del idioma vigente si es incorporada y no se editó. */
+export function displayText(p: StoredPrompt): string {
+  const b = builtin(p);
+  if (!b || !b.tpl.text) return p.text;
+  return b.vars.accion != null ? b.tpl.text.replace('{accion}', b.vars.accion) : b.tpl.text;
+}
+
+/** Opciones de una pregunta para mostrar (traducidas si son las incorporadas). */
+export function displayChoices(p: StoredPrompt): string[] {
+  const b = builtin(p);
+  if (b && b.tpl.options && (p.options ?? '') === (b.es.options ?? '')) return choices({ options: b.tpl.options });
+  return choices(p);
+}
+
+/** Nombre de cada conjunto; las etiquetas se leen al usarlas (el idioma puede cambiar). */
+const SCHEDULE_LABELS: [string, () => string][] = [
+  ['open', () => T.REVIEW_MENU_OPEN],
+  ['close', () => T.REVIEW_MENU_CLOSE],
+  ['weekly', () => T.REVIEW_MENU_WEEKLY],
 ];
+
+/** Nombre de cada conjunto; la etiqueta (índice 1) se lee al usarla: el idioma puede cambiar. */
+export const SCHEDULES: readonly (readonly [string, string])[] = SCHEDULE_LABELS.map(([k, label]) => {
+  const pair: [string, string] = [k, ''];
+  Object.defineProperty(pair, 1, { get: label, enumerable: true });
+  return pair;
+});
 
 /**
  * Instala el conjunto por defecto de un `schedule` si no hay ninguna pregunta
@@ -121,7 +204,7 @@ export function installSet(db: Database, schedule: string): number {
     return 0;
   }
   let n = 0;
-  templates(schedule).forEach((t, i) => {
+  storedTemplates(schedule).forEach((t, i) => {
     db.run(
       'INSERT INTO prompts(text, kind, options, schedule, source_ref, position, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)',
       [t.text, t.kind, t.options, schedule, t.source_ref, i, nowTs()],
@@ -194,7 +277,7 @@ export function ensureSrbai(db: Database, actionId: Id, actionName: string): Pro
   const sched = `srbai:${actionId}`;
   const existing = list(db, sched);
   if (existing.length > 0) return existing;
-  templates('srbai').forEach((t, i) => {
+  storedTemplates('srbai').forEach((t, i) => {
     db.run(
       "INSERT INTO prompts(text, kind, options, schedule, source_ref, position, created_at) VALUES (?1, 'scale', '1|5', ?2, ?3, ?4, ?5)",
       [t.text.replace('{accion}', actionName), sched, t.source_ref, i, nowTs()],

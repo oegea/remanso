@@ -4,6 +4,7 @@
  * evidencia apoya calmarse y dormir (música lenta, sonidos de naturaleza, ruido continuo);
  * para escribir sólo hay preferencia personal.
  */
+import { L, fmt } from '../i18n';
 
 export type Use = 'write' | 'calm' | 'sleep' | 'meditate';
 export type Family = 'noise' | 'rain' | 'nature';
@@ -14,37 +15,37 @@ export type SoundId =
 
 export interface Sound {
   id: SoundId;
-  name: string;
-  desc: string;
+  /** Nombre y descripción: se leen del idioma vigente (L.sounds.sounds). */
+  readonly name: string;
+  readonly desc: string;
   family: Family;
   uses: Use[];
 }
 
-export const USES: { key: Use; label: string }[] = [
-  { key: 'write', label: 'Escribir' },
-  { key: 'calm', label: 'Calmarse' },
-  { key: 'sleep', label: 'Dormir' },
-  { key: 'meditate', label: 'Meditar' },
-];
+const useOption = (key: Use) => ({ key, get label() { return L.sounds.uses[key]; } });
+export const USES: { key: Use; readonly label: string }[] = [useOption('write'), useOption('calm'), useOption('sleep'), useOption('meditate')];
 
-export const FAMILIES: { key: Family; label: string }[] = [
-  { key: 'rain', label: 'Lluvia' },
-  { key: 'nature', label: 'Naturaleza' },
-  { key: 'noise', label: 'Ruido continuo' },
-];
+const familyOption = (key: Family) => ({ key, get label() { return L.sounds.families[key]; } });
+export const FAMILIES: { key: Family; readonly label: string }[] = [familyOption('rain'), familyOption('nature'), familyOption('noise')];
+
+const snd = (id: SoundId, family: Family, uses: Use[]): Sound => ({
+  id, family, uses,
+  get name() { return L.sounds.sounds[id].name; },
+  get desc() { return L.sounds.sounds[id].desc; },
+});
 
 export const SOUNDS: Sound[] = [
-  { id: 'rain_soft', name: 'Lluvia suave', desc: 'Gotas finas y un fondo constante, como una tarde de lluvia tras la ventana.', family: 'rain', uses: ['write', 'calm', 'sleep', 'meditate'] },
-  { id: 'rain_heavy', name: 'Lluvia intensa', desc: 'Más densa y grave; tapa mejor los ruidos de alrededor.', family: 'rain', uses: ['calm', 'sleep'] },
-  { id: 'storm', name: 'Tormenta lejana', desc: 'Lluvia intensa con truenos de vez en cuando, lejos.', family: 'rain', uses: ['sleep', 'calm'] },
-  { id: 'waves', name: 'Olas', desc: 'Olas que llegan y se retiran, cada una un poco distinta.', family: 'nature', uses: ['calm', 'sleep', 'meditate'] },
-  { id: 'wind', name: 'Viento', desc: 'Viento que sube y baja despacio, sin ráfagas bruscas.', family: 'nature', uses: ['calm', 'sleep', 'meditate'] },
-  { id: 'stream', name: 'Arroyo', desc: 'Agua que corre entre piedras, viva pero regular.', family: 'nature', uses: ['write', 'calm', 'meditate'] },
-  { id: 'fire', name: 'Fuego de chimenea', desc: 'Un fondo grave y crepitar de leña, de tarde en tarde.', family: 'nature', uses: ['write', 'calm'] },
-  { id: 'brown', name: 'Ruido marrón', desc: 'Grave y redondo, como un avión lejano. El que menos cansa.', family: 'noise', uses: ['write', 'sleep'] },
-  { id: 'pink', name: 'Ruido rosa', desc: 'Equilibrado, parecido a una cascada lejana.', family: 'noise', uses: ['write', 'sleep'] },
-  { id: 'grey', name: 'Ruido gris', desc: 'Ajustado para sonar igual de fuerte en todas las frecuencias al oído.', family: 'noise', uses: ['write'] },
-  { id: 'white', name: 'Ruido blanco', desc: 'Todas las frecuencias por igual; más agudo y presente.', family: 'noise', uses: ['sleep'] },
+  snd('rain_soft', 'rain', ['write', 'calm', 'sleep', 'meditate']),
+  snd('rain_heavy', 'rain', ['calm', 'sleep']),
+  snd('storm', 'rain', ['sleep', 'calm']),
+  snd('waves', 'nature', ['calm', 'sleep', 'meditate']),
+  snd('wind', 'nature', ['calm', 'sleep', 'meditate']),
+  snd('stream', 'nature', ['write', 'calm', 'meditate']),
+  snd('fire', 'nature', ['write', 'calm']),
+  snd('brown', 'noise', ['write', 'sleep']),
+  snd('pink', 'noise', ['write', 'sleep']),
+  snd('grey', 'noise', ['write']),
+  snd('white', 'noise', ['sleep']),
 ];
 
 export function sound(id: SoundId): Sound {
@@ -64,8 +65,8 @@ export const TIMER_OPTIONS = [0, 30, 60, 90] as const;
 /** «28 min», «1 h 05 min», «menos de un minuto». */
 export function fmtRemaining(ms: number): string {
   const min = Math.ceil(ms / 60_000);
-  if (min <= 0) return 'menos de un minuto';
-  if (min < 60) return `${min} min`;
+  if (min <= 0) return L.sounds.remainingLessThanMinute;
+  if (min < 60) return fmt(L.sounds.remainingMinutes, { m: min });
   const h = Math.floor(min / 60), m = min % 60;
-  return m === 0 ? `${h} h` : `${h} h ${String(m).padStart(2, '0')} min`;
+  return m === 0 ? fmt(L.sounds.remainingHours, { h }) : fmt(L.sounds.remainingHoursMinutes, { h, m: String(m).padStart(2, '0') });
 }

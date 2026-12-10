@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { useLocation } from 'wouter';
 import { createPortal } from 'react-dom';
 import { session } from '../app/session';
@@ -12,12 +12,13 @@ import { SupportSheet } from './Support';
 import { BiometricCancelled, BiometricUnavailable, methodName } from '../crypto/biometric';
 import { announce } from '../ui/Live';
 import { T } from '../text/texts';
-import catalog from '../text/builtin.json';
+import { CATALOG as catalog, L, fmt, plural } from '../i18n';
+import { LanguagePicker } from '../ui/LanguagePicker';
 import { RestoreForm } from './FirstUse';
 import { storageEstimate } from '../db/store';
 import { WrongPassword } from '../crypto/container';
 import * as prompts from '../domain/prompts';
-import { WEEKDAYS } from '../domain/dates';
+import { weekdays } from '../domain/dates';
 import { bumpData } from '../app/useSession';
 import * as safety from '../domain/safety';
 import { Welcome } from './Welcome';
@@ -50,42 +51,44 @@ export function Settings() {
     <div className="screen">
       <Topbar title={T.SETTINGS} />
       <div className="content screen-body stack-lg">
-        <Group title="Aspecto">
+        <Group title={L.settings.appearance}>
           <Row label={T.SETTINGS_THEME}>
             <div className="row" role="radiogroup" aria-label={T.SETTINGS_THEME}>
               {(['system', 'light', 'dark'] as const).map((t) => (
                 <button key={t} className="chip" role="radio" aria-checked={prefs.theme === t} aria-pressed={prefs.theme === t} onClick={() => void session.setPrefs({ theme: t })}>
-                  {t === 'system' ? 'sistema' : t === 'light' ? T.SETTINGS_LIGHT : T.SETTINGS_DARK}
+                  {t === 'system' ? L.settings.themeSystem : t === 'light' ? T.SETTINGS_LIGHT : T.SETTINGS_DARK}
                 </button>
               ))}
             </div>
           </Row>
         </Group>
 
-        <Group title="Preguntas y revisiones">
+        <LanguageGroup />
+
+        <Group title={L.settings.reviews}>
           <p className="t-foot t-muted" style={{ padding: '12px 0 4px' }}>{HELP.SETTINGS_REVIEWS_INTRO}</p>
           {prompts.SCHEDULES.map(([sched, label]) => {
             const on = session.db ? prompts.setEnabled(session.db, sched) : false;
             return (
-              <Row key={sched} label={label + (sched === 'open' ? ' (experimental)' : '')}>
-                <button className="chip" aria-pressed={on} onClick={() => { if (!session.db) return; if (on) prompts.disableSet(session.db, sched); else prompts.installSet(session.db, sched); bumpData(); setTick((x) => x + 1); }}>{on ? 'sí' : 'no'}</button>
+              <Row key={sched} label={sched === 'open' ? fmt(L.settings.experimentalLabel, { label }) : label}>
+                <button className="chip" aria-pressed={on} onClick={() => { if (!session.db) return; if (on) prompts.disableSet(session.db, sched); else prompts.installSet(session.db, sched); bumpData(); setTick((x) => x + 1); }}>{on ? L.settings.on : L.settings.off}</button>
               </Row>
             );
           })}
           <Row label={T.SETTINGS_WEEKLY_DAY}>
             <select className="input" style={{ width: 'auto' }} aria-label={T.SETTINGS_WEEKLY_DAY} value={prefs.weeklyReviewDay} onChange={(e) => void session.setPrefs({ weeklyReviewDay: Number(e.target.value) })}>
-              {WEEKDAYS.map((d, i) => <option key={d} value={i}>{d}</option>)}
+              {weekdays().map((d, i) => <option key={d} value={i}>{d}</option>)}
             </select>
           </Row>
           <ActionRow label={HELP.SETTINGS_GO_REVIEW} onClick={() => navigate('/revision')} />
         </Group>
 
-        <Group title="Seguridad">
-          <Row label={T.SETTINGS_LOCK} help="Al bloquearse, la clave se olvida y hay que escribir la contraseña." wrap>
+        <Group title={L.settings.security}>
+          <Row label={T.SETTINGS_LOCK} help={L.settings.lockHelp} wrap>
             <div className="row">
               {[0, 5, 10, 30].map((m) => (
                 <button key={m} className="chip" aria-pressed={prefs.lockAfterMinutes === m} onClick={() => void session.setPrefs({ lockAfterMinutes: m })}>
-                  {m === 0 ? T.SETTINGS_NEVER : `${m} ${T.SETTINGS_MINUTES}`}
+                  {m === 0 ? T.SETTINGS_NEVER : plural(m, L.settings.lockMinutes)}
                 </button>
               ))}
             </div>
@@ -97,20 +100,20 @@ export function Settings() {
           </Row>
           <BiometricRow onEnable={() => setSheet('biometric')} />
           <ActionRow label={T.SETTINGS_CHANGE_PW} onClick={() => setSheet('password')} />
-          <ActionRow label="Bloquear ahora" onClick={() => void session.lock('manual')} icon="lock" />
+          <ActionRow label={L.settings.lockNow} onClick={() => void session.lock('manual')} icon="lock" />
         </Group>
 
-        <Group title="Datos">
-          <p className="t-foot t-muted" style={{ padding: '12px 0 4px' }}>Todo vive en este navegador, cifrado{estimate ? ` (${(estimate.usage / 1024 / 1024).toFixed(1)} MB usados)` : ''}. Guarda copias fuera del dispositivo con regularidad.</p>
-          <ActionRow label={T.SETTINGS_BACKUP} help="Descarga un archivo .remanso cifrado con tu contraseña." onClick={() => void backup()} icon="download" />
-          <ActionRow label="Restaurar una copia" help="Sustituye los datos de este dispositivo por los de un archivo .remanso." onClick={() => setSheet('restore')} icon="upload" />
-          <ActionRow label={T.SETTINGS_EXPORT} help="Markdown y JSON legibles por cualquier programa. Sin cifrar." onClick={() => setSheet('export')} />
+        <Group title={L.settings.data}>
+          <p className="t-foot t-muted" style={{ padding: '12px 0 4px' }}>{estimate ? fmt(L.settings.dataIntroUsage, { mb: (estimate.usage / 1024 / 1024).toFixed(1) }) : L.settings.dataIntro}</p>
+          <ActionRow label={T.SETTINGS_BACKUP} help={L.settings.backupHelp} onClick={() => void backup()} icon="download" />
+          <ActionRow label={L.settings.restoreCopy} help={L.settings.restoreHelp} onClick={() => setSheet('restore')} icon="upload" />
+          <ActionRow label={T.SETTINGS_EXPORT} help={L.settings.exportHelp} onClick={() => setSheet('export')} />
           <ActionRow label={T.SETTINGS_CHECK} onClick={() => { try { session.db?.check(); announce(T.CHECK_OK); } catch (e) { announce(String(e)); } }} />
-          <ActionRow label="Borrar todos los datos de este dispositivo" onClick={() => setSheet('wipe')} danger />
+          <ActionRow label={L.settings.wipe} onClick={() => setSheet('wipe')} danger />
         </Group>
 
-        <Group title="Técnicas y avisos">
-          <ActionRow label={T.SETTINGS_TECHNIQUES} help="Qué hace cada técnica, de dónde viene y qué calidad tiene su evidencia." onClick={() => setSheet('techniques')} />
+        <Group title={L.settings.techniquesAndNotices}>
+          <ActionRow label={T.SETTINGS_TECHNIQUES} help={L.settings.techniquesHelp} onClick={() => setSheet('techniques')} />
           <Row label={T.SUPERVISED_LABEL} help={supervised ? T.SUPERVISED_ON_NOTE : T.SUPERVISED_HELP}>
             <button className="chip" aria-pressed={supervised} onClick={() => { if (!session.db) return; if (supervised) { safety.setSupervised(session.db, false); bumpData(); setTick((x) => x + 1); } else { setAgree(false); setSheet('supervised'); } }}>{supervised ? T.SETTINGS_YES : T.SETTINGS_NO}</button>
           </Row>
@@ -122,12 +125,12 @@ export function Settings() {
       <ChangePassword open={sheet === 'password'} onClose={() => setSheet(null)} />
       <BiometricEnroll open={sheet === 'biometric'} onClose={() => setSheet(null)} />
       <SupportSheet open={sheet === 'support'} onClose={() => setSheet(null)} />
-      <Sheet open={sheet === 'restore'} onClose={() => setSheet(null)} title="Restaurar" closeLabel="Cancelar">
-        <RestoreForm blob={null} setBlob={() => {}} onBack={() => setSheet(null)} onDone={() => { setSheet(null); announce('Copia restaurada.'); }} />
+      <Sheet open={sheet === 'restore'} onClose={() => setSheet(null)} title={L.access.restore} closeLabel={L.common.cancel}>
+        <RestoreForm blob={null} setBlob={() => {}} onBack={() => setSheet(null)} onDone={() => { setSheet(null); announce(L.access.restored); }} />
       </Sheet>
       <ExportSheet open={sheet === 'export'} onClose={() => setSheet(null)} />
-      <Confirm open={sheet === 'wipe'} onClose={() => setSheet(null)} destructive title="¿Borrar todos los datos de este dispositivo?" body="No se puede deshacer. Si no tienes una copia de seguridad, se perderá todo." confirmLabel="Borrar" onConfirm={() => void session.wipe()} />
-      <Sheet open={sheet === 'supervised'} onClose={() => setSheet(null)} title={T.SUPERVISED_CONFIRM_TITLE} closeLabel="Cancelar" footer={<button className="btn btn-primary btn-block" disabled={!agree} onClick={() => { if (session.db) { safety.setSupervised(session.db, true); bumpData(); setTick((x) => x + 1); } setSheet(null); }}>{T.SUPERVISED_CONFIRM_BTN}</button>}>
+      <Confirm open={sheet === 'wipe'} onClose={() => setSheet(null)} destructive title={L.settings.wipeTitle} body={L.settings.wipeBody} confirmLabel={L.settings.wipeConfirm} onConfirm={() => void session.wipe()} />
+      <Sheet open={sheet === 'supervised'} onClose={() => setSheet(null)} title={T.SUPERVISED_CONFIRM_TITLE} closeLabel={L.common.cancel} footer={<button className="btn btn-primary btn-block" disabled={!agree} onClick={() => { if (session.db) { safety.setSupervised(session.db, true); bumpData(); setTick((x) => x + 1); } setSheet(null); }}>{T.SUPERVISED_CONFIRM_BTN}</button>}>
         <div className="stack">
           <div className="notice"><p>{T.SUPERVISED_CONFIRM_BODY}</p></div>
           <label className="row check" style={{ alignItems: 'flex-start' }}>
@@ -138,23 +141,23 @@ export function Settings() {
       </Sheet>
       <Sheet open={sheet === 'about'} onClose={() => setSheet(null)} title={T.SETTINGS_ABOUT}>
         <div className="stack t-muted">
-          <p><strong className="t-lead" style={{ color: 'var(--ink)' }}>Remanso</strong> · versión web {ABOUT.version}</p>
-          <p>Remanso es un cuaderno personal que nació de leer con calma lo que la ciencia publicada sabe sobre cómo cambiamos: cada técnica cita los estudios de los que procede y dice cuánta confianza merece (puedes verlos en «Técnicas y su evidencia»). No hay nada que vender ni nadie que quiera que vuelvas: tus actos y tu atención son tuyos.</p>
-          <p>No hay servidores, cuentas ni telemetría. Todo se guarda en este dispositivo, cifrado con tu contraseña (Argon2id para derivar la clave y AES-256-GCM para los datos, con las primitivas del propio navegador; la base es SQLite en WebAssembly, la misma que en la versión de terminal). Nadie puede leerlo, ni siquiera quien lo escribió. Por eso, si olvidas la contraseña, no hay forma de recuperar nada: descarga copias de seguridad con regularidad.</p>
-          <p>Remanso se ofrece como un regalo al mundo, libre y gratis, desde la convicción de que compartir con generosidad es de lo más valioso que podemos hacer unos por otros. Si te sirve, lo mejor que puedes hacer con él es pasarlo. Es software libre con licencia {ABOUT.licence}: puedes leer el código, cambiarlo y redistribuirlo, y así seguirá siendo. Código y última versión: <a href={ABOUT.sourceUrl} target="_blank" rel="noopener noreferrer">{ABOUT.sourceUrl.replace('https://', '')}</a>.</p>
-          <p>La idea y el desarrollo son de <a href={ABOUT.website} target="_blank" rel="noopener noreferrer">{ABOUT.author}</a>, pero Remanso no existiría sin las investigadoras e investigadores que estudiaron la conducta humana con rigor y publicaron lo que aprendieron. Si te ha servido o quieres contactar por cualquier motivo: <a href={`mailto:${ABOUT.contact}`}>{ABOUT.contact}</a>.</p>
+          <p><strong className="t-lead" style={{ color: 'var(--ink)' }}>Remanso</strong> · {fmt(L.settings.aboutVersion, { version: ABOUT.version })}</p>
+          <p>{L.settings.aboutOrigin}</p>
+          <p>{L.settings.aboutPrivacy}</p>
+          <p>{rich(fmt(L.settings.aboutGift, { licence: ABOUT.licence }), { source: <a href={ABOUT.sourceUrl} target="_blank" rel="noopener noreferrer">{ABOUT.sourceUrl.replace('https://', '')}</a> })}</p>
+          <p>{rich(L.settings.aboutAuthor, { author: <a href={ABOUT.website} target="_blank" rel="noopener noreferrer">{ABOUT.author}</a>, contact: <a href={`mailto:${ABOUT.contact}`}>{ABOUT.contact}</a> })}</p>
           <div className="notice stack">{HEALTH_NOTICE.map((p) => <p key={p}>{p}</p>)}</div>
-          <button className="btn btn-secondary btn-block" onClick={() => { setSheet(null); setShowWelcome(true); }}>Ver la presentación de nuevo</button>
+          <button className="btn btn-secondary btn-block" onClick={() => { setSheet(null); setShowWelcome(true); }}>{L.settings.seeWelcomeAgain}</button>
         </div>
       </Sheet>
       {/* Portal: `.page` lleva will-change y convertiría el overlay fijo en relativo a la página. */}
       {showWelcome && createPortal(
-        <div className="welcome-overlay" role="dialog" aria-modal="true" aria-label="Presentación">
+        <div className="welcome-overlay" role="dialog" aria-modal="true" aria-label={L.settings.welcomeLabel}>
           <div className="row" style={{ width: '100%', maxWidth: 420, justifyContent: 'space-between' }}>
             <div className="row" style={{ gap: 8 }}><WaveMark className="t-faint" /><span className="t-lead" style={{ fontWeight: 600 }}>{T.APP_NAME}</span></div>
-            <button className="btn btn-text" onClick={() => setShowWelcome(false)}>Cerrar</button>
+            <button className="btn btn-text" onClick={() => setShowWelcome(false)}>{L.common.close}</button>
           </div>
-          <Welcome onDone={() => setShowWelcome(false)} doneLabel="Cerrar" extraStep={{ title: 'Una nota de salud', body: HEALTH_NOTICE }} />
+          <Welcome onDone={() => setShowWelcome(false)} doneLabel={L.common.close} extraStep={{ title: L.settings.healthNoteTitle, body: HEALTH_NOTICE }} />
         </div>,
         document.body,
       )}
@@ -167,13 +170,13 @@ export function Settings() {
       <Sheet open={sheet === 'techniques'} onClose={() => { setSheet(null); setTech(null); }} title={tech ? tech.nombre : T.SETTINGS_TECHNIQUES}>
         {tech ? (
           <div className="stack t-muted">
-            <p><span className="chip is-on">Confianza {tech.confianza.toLowerCase()}</span>{tech.experimental && <span className="chip" style={{ marginLeft: 8 }}>experimental</span>}</p>
+            <p><span className="chip is-on">{fmt(L.settings.confidence, { level: tech.confianza.toLowerCase() })}</span>{tech.experimental && <span className="chip" style={{ marginLeft: 8 }}>{L.settings.experimental}</span>}</p>
             <p style={{ color: 'var(--ink)' }}>{tech.explicacion}</p>
             <p className="t-foot" style={{ fontWeight: 600 }}>{HELP.EVIDENCE_HEAD}</p>
             <ul className="stack" style={{ gap: 4 }}>{tech.evidencia.map((e) => <li key={e}>· {e}</li>)}</ul>
             {tech.limites && <><p className="t-foot" style={{ fontWeight: 600 }}>{HELP.LIMITS_HEAD}</p><p>{tech.limites}</p></>}
             <p className="t-foot">{HELP.CONFIDENCE_LEGEND}</p>
-            <button className="btn btn-text" style={{ alignSelf: 'flex-start', paddingLeft: 0 }} onClick={() => setTech(null)}>Ver todas las técnicas</button>
+            <button className="btn btn-text" style={{ alignSelf: 'flex-start', paddingLeft: 0 }} onClick={() => setTech(null)}>{L.settings.seeAllTechniques}</button>
           </div>
         ) : (
           <div className="stack">
@@ -183,7 +186,7 @@ export function Settings() {
               <button key={t.clave} className="list-item" onClick={() => setTech(t)}>
                 <span className="grow">
                   <span>{t.nombre}</span>
-                  <span className="meta" style={{ display: 'block' }}>{t.finalidad} · confianza {t.confianza.toLowerCase()}{t.experimental ? ' · experimental' : ''}</span>
+                  <span className="meta" style={{ display: 'block' }}>{fmt(t.experimental ? L.settings.techniqueMetaExperimental : L.settings.techniqueMeta, { purpose: t.finalidad, level: t.confianza.toLowerCase() })}</span>
                 </span>
                 <Icon name="forward" className="t-faint" />
               </button>
@@ -269,10 +272,10 @@ function ChangePassword({ open, onClose }: { open: boolean; onClose: () => void 
   // Cerrar la hoja a medias equivale a quitar el atajo: la clave retenida no se queda en memoria.
   const close = () => { if (rewrap) void drop(); else onClose(); };
   return (
-    <Sheet open={open} onClose={close} title={rewrap ? HELP.BIO_REWRAP_TITLE.replace('{m}', mn) : T.SETTINGS_CHANGE_PW} closeLabel={rewrap ? HELP.BIO_DROP : 'Cancelar'} footer={
+    <Sheet open={open} onClose={close} title={rewrap ? HELP.BIO_REWRAP_TITLE.replace('{m}', mn) : T.SETTINGS_CHANGE_PW} closeLabel={rewrap ? HELP.BIO_DROP : L.common.cancel} footer={
       rewrap
         ? <div className="row" style={{ justifyContent: 'flex-end' }}><button className="btn btn-secondary" disabled={busy} onClick={() => void drop()}>{HELP.BIO_DROP}</button><button className="btn btn-primary" disabled={busy} onClick={() => void keep()}>{busy ? HELP.BIO_PREPARING : HELP.BIO_KEEP}</button></div>
-        : <button className="btn btn-primary btn-block" disabled={busy} onClick={() => void submit()}>{busy ? T.LOCK_DERIVING : 'Cambiar'}</button>
+        : <button className="btn btn-primary btn-block" disabled={busy} onClick={() => void submit()}>{busy ? T.LOCK_DERIVING : L.settings.change}</button>
     }>
       {rewrap ? (
         <div className="stack"><p className="t-muted">{HELP.BIO_REWRAP_BODY}</p>{error && <span className="error" role="alert">{error}</span>}</div>
@@ -332,9 +335,9 @@ function BiometricEnroll({ open, onClose }: { open: boolean; onClose: () => void
     finally { setBusy(false); }
   };
   return (
-    <Sheet open={open} onClose={close} title={HELP.BIO_ROW.replace('{m}', mn)} closeLabel="Cancelar" footer={
+    <Sheet open={open} onClose={close} title={HELP.BIO_ROW.replace('{m}', mn)} closeLabel={L.common.cancel} footer={
       step === 'password'
-        ? <button className="btn btn-primary btn-block" disabled={busy || !pw} onClick={() => void check()}>{busy ? T.LOCK_DERIVING : 'Continuar'}</button>
+        ? <button className="btn btn-primary btn-block" disabled={busy || !pw} onClick={() => void check()}>{busy ? T.LOCK_DERIVING : L.settings.continue}</button>
         : <button className="btn btn-primary btn-block" disabled={busy} onClick={() => void link()}>{busy ? HELP.BIO_PREPARING : HELP.BIO_LINK.replace('{m}', mn)}</button>
     }>
       <div className="stack">
@@ -358,15 +361,31 @@ function ExportSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
     onClose();
   };
   return (
-    <Sheet open={open} onClose={onClose} title={T.SETTINGS_EXPORT} closeLabel="Cancelar" footer={
+    <Sheet open={open} onClose={onClose} title={T.SETTINGS_EXPORT} closeLabel={L.common.cancel} footer={
       step === 0
-        ? <button className="btn btn-secondary btn-block" onClick={() => setStep(1)}>Entiendo, continuar</button>
-        : <button className="btn btn-primary btn-block" onClick={go}>Descargar en claro</button>
+        ? <button className="btn btn-secondary btn-block" onClick={() => setStep(1)}>{L.settings.exportUnderstood}</button>
+        : <button className="btn btn-primary btn-block" onClick={go}>{L.settings.exportDownload}</button>
     }>
       <div className="notice is-warn stack">
         <p>{T.EXPORT_CONFIRM}</p>
-        {step === 1 && <p>El archivo zip contendrá todo tu diario y tus notas legibles por cualquiera que lo abra. Guárdalo en un lugar seguro o bórralo después de usarlo.</p>}
+        {step === 1 && <p>{L.settings.exportWarning}</p>}
       </div>
     </Sheet>
   );
+}
+
+/** Idioma: automático (el del dispositivo) o uno elegido. Los nombres, cada uno en su idioma. */
+function LanguageGroup() {
+  return (
+    <Group title={HELP.SETTINGS_LANGUAGE}>
+      <Row label={HELP.SETTINGS_LANGUAGE} help={HELP.SETTINGS_LANGUAGE_HELP} wrap>
+        <LanguagePicker />
+      </Row>
+    </Group>
+  );
+}
+
+/** Mensaje con huecos para elementos ({source}, {contact}…): la frase se traduce entera. */
+function rich(s: string, parts: Record<string, ReactNode>): ReactNode[] {
+  return s.split(/\{(\w+)\}/).map((x, i) => <Fragment key={i}>{i % 2 ? (parts[x] ?? `{${x}}`) : x}</Fragment>);
 }

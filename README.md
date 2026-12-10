@@ -1,5 +1,9 @@
 # Remanso
 
+> **La aplicación es la versión web (`web/`).** La versión de terminal en Rust (raíz del
+> repositorio: `src/`, `Cargo.toml`) está **obsoleta**: queda como referencia, sin
+> mantenimiento ni paridad con la web (ADR-027).
+
 Diario, cuadernos, tareas, objetivos y cambio conductual en un terminal.
 Personal, completamente offline, cifrado, pensado para un ordenador antiguo
 dedicado (Acer Aspire One con antiX Linux, consola de 80×24).

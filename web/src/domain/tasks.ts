@@ -4,6 +4,7 @@
  */
 import type { Database } from '../db/sqlite';
 import { addDays, nowTs, today } from './dates';
+import { L, fmt } from '../i18n';
 import { type Rule, nextAfter, parse as parseRule, toStorage } from './recurrence';
 
 export type Id = number;
@@ -158,7 +159,7 @@ export function dropTask(db: Database, id: Id, closingNote: string): void {
     db.run(
       `UPDATE tasks SET status = 'dropped', completed_at = ?2, updated_at = ?2,
        notes = CASE WHEN notes = '' THEN ?3 ELSE notes || char(10) || char(10) || ?3 END WHERE id = ?1`,
-      [id, now, `Cerrada: ${closingNote.trim()}`],
+      [id, now, fmt(L.tasks.closedNote, { note: closingNote.trim() })],
     );
   }
 }

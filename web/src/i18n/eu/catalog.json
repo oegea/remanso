@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "nota": "Tekniken katalogo deklaratiboa. Jatorria eta mugak: docs/research/interventions.md eta evidence-matrix.md. Zifrak irakurritako iturrietatik bakarrik datoz.",
+  "tecnicas": [
+    {
+      "clave": "registro_conducta",
+      "nombre": "Ekintzaren erregistroa",
+      "experimental": false,
+      "confianza": "Altua",
+      "finalidad": "Ekintza egin den idaztea, unean bertan, keinu batekin.",
+      "explicacion": "Gaur proposatu zenuen ekintza egin duzun idaztea da, ukitu bakar batekin. Gutxi dirudi, baina gehien aztertutakoen artean dago: jokabide bat erregistratze hutsak errazago egiten du errepikatzea. Remanson ekintza bakoitzaren eguneko marka da, segidarik eta puntuaziorik gabe.",
+      "evidencia": [
+        "Harkin et al., 2016 (d+ = 0,40; jokabidea erregistratzeak jokabidea aldatzen du)",
+        "Michie et al., 2009"
+      ],
+      "limites": "Eragin txiki-ertaina; ia beti lagundutako esku-hartzeetan neurtua."
+    },
+    {
+      "clave": "meta_proceso",
+      "nombre": "Jokabide-helburu zehatza",
+      "experimental": false,
+      "confianza": "Altua",
+      "finalidad": "Helburua jokabide zehatz gisa formulatzea, asteko maiztasunarekin.",
+      "explicacion": "Emaitza baten ordez («bost kilo galtzea»), helburua egiten duzun eta zure esku dagoen zerbait gisa formulatzen da («ordu erdiz oinez ibiltzea, astean hiru aldiz»). Helburu zehatzek eta asteko maiztasuna dutenek hobeto funtzionatzen dute lausoek edo «egunero» eskatzen dutenek baino. Horrela eskatzen dizu Remansok helburu baten ekintzak definitzeko.",
+      "evidencia": [
+        "Locke & Latham, 2002",
+        "Epton et al., 2017 (d = 0,34)"
+      ],
+      "limites": "Helburu zailek lorgarritzat jotzen badira bakarrik laguntzen dute; inoiz ez «egunero» lehenespenez."
+    },
+    {
+      "clave": "senal_contexto",
+      "nombre": "Testuinguruko seinalea",
+      "experimental": false,
+      "confianza": "Altua",
+      "finalidad": "Ekintza une, leku edo aurreko ekintza egonkor bati lotzea.",
+      "explicacion": "Ohitura bat sortzen da ekintza bat beti seinale beraren atzetik doanean: une bat, leku bat edo dagoeneko egiten duzun zerbait («gosaldu ondoren»). Han errepikatuz, ekintza berez ateratzen da azkenean. Asteak edo hilabeteak behar ditu eta asko aldatzen da pertsona batetik bestera; egun bat saltatzeak ez du desegiten. Horregatik, Remanson ekintza bakoitzak bere seinalea izan dezake.",
+      "evidencia": [
+        "Lally et al., 2010",
+        "Wood & Neal, 2016",
+        "Gardner et al., 2012"
+      ],
+      "limites": "Automatizazioak asteak edo hilabeteak behar ditu eta asko aldatzen da; egun bat saltatzeak ez du desegiten."
+    },
+    {
+      "clave": "plan_si_entonces",
+      "nombre": "Baldin–orduan plana",
+      "experimental": false,
+      "confianza": "Altua",
+      "finalidad": "Jokabide baten hasiera seinale zehatz baten esku uztea.",
+      "explicacion": "Baldin–orduan plan bat honelako esaldi bat da: «Baldin [egoera zehatza], orduan [ekintza zehatza]»: «Baldin 19:00etan etxera iristen banaiz, orduan kirol-oinetakoak jantziko ditut». Zerbait noiz eta non egingo duzun aldez aurretik erabakitzeak abiatzea egoeraren esku uzten du, ez uneko gogoaren esku. Ikerketan babes handiena duten tekniketako bat da. Gaizki funtzionatzen du egoera lausoa bada («ahal dudanean»). Remanson helburu bakoitzaren Planak fitxan idazten dira, eta 7 eta 14 egunera balio izan duen galdetzen zaizu.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (d = 0,65)",
+        "Sheeran, Listrom & Gollwitzer, 2025",
+        "Milkman et al., 2011 (data eta ordua)"
+      ],
+      "limites": "Huts egiten du egoera lausoa bada («ahal dudanean»); ez du betetzea egiaztatzen."
+    },
+    {
+      "clave": "automaticidad_srbai",
+      "nombre": "Automatikotasunaren egiaztapena (SRBAI)",
+      "experimental": false,
+      "confianza": "Ertaina",
+      "finalidad": "Ekintza bat ohitura bihurtzen ari den neurtzea, jarraian igarotako egunak zenbatu gabe.",
+      "explicacion": "Lau galdera labur ekintza bat berez ateratzen hasi den jakiteko, pentsatu beharrik gabe. Neurketa bat da, ez diploma bat: Remansok ez du inoiz adierazten zerbait «dagoeneko ohitura bat» denik. Berrikuspena ataletik erantzuten da, aurreko aldiarekin alderatu nahi duzunean.",
+      "evidencia": [
+        "Gardner et al., 2012 (4 item, α ≥ 0,80)"
+      ],
+      "limites": "Neurketa bat da, ez atalase bat: aplikazioak ez du adierazten «dagoeneko ohitura bat» denik."
+    },
+    {
+      "clave": "revision_semanal",
+      "nombre": "Asteko berrikuspena",
+      "experimental": true,
+      "confianza": "Ertaina",
+      "finalidad": "Astea aurrekoarekin alderatzea eta aldaketa txiki bat erabakitzea.",
+      "explicacion": "Astean behin, gertatutakoa aurreko astearekin alderatzea eta aldaketa txiki bat erabakitzea. Zure iraganarekin alderatzeak helburuarekin alderatzeak bezain ondo funtzionatzen du, eta ez da gehiago behar. Ez dago helburu pertsonalen asteko berrikuspenei buruzko saiakuntzarik; horregatik markatzen dugu esperimental gisa.",
+      "evidencia": [
+        "Harkin et al., 2016 (norberaren iraganarekin alderatzea)",
+        "Wrosch, Scheier & Miller, 2013"
+      ],
+      "limites": "Ez dago helburu pertsonalen asteko berrikuspenari buruzko saiakuntzarik: esperimentala."
+    },
+    {
+      "clave": "nuevo_comienzo",
+      "nombre": "Absentzia baten ondoren berriro hastea",
+      "experimental": true,
+      "confianza": "Ertaina",
+      "finalidad": "Errieta gabe itzultzea; denbora-mugarri bati lotzea ≥ 14 eguneko absentziaren ondoren bakarrik.",
+      "explicacion": "Aplikazioa egun batzuetan ireki gabe egon ondoren, Remansok egiteko dagoena erakusten dizu errietarik gabe, eta berriro hartzeko, berriro planifikatzeko edo ixteko aukera ematen dizu. Azterlan batzuek iradokitzen dute data seinalatuek (astelehen bat, hilabete berri bat) berriro hasten laguntzen dutela, baina ebidentzia ahula da eta «berrabiarazte» batek kalte egin diezaioke ondo zihoanari; horregatik absentzia luze baten ondoren bakarrik iradokitzen da.",
+      "evidencia": [
+        "Dai, Milkman & Riis, 2014 (korrelaziozkoa)",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "Ebidentzia korrelaziozkoa; «berrabiarazte» batek kalte egiten du errendimendu onaren ondoren."
+    },
+    {
+      "clave": "revision_objetivo",
+      "nombre": "Helburuaren berrikuspena",
+      "experimental": false,
+      "confianza": "Ertaina",
+      "finalidad": "Mantendu, doitu, pausatu edo itxi, epaiketarik gabe.",
+      "explicacion": "Noizean behin, helburu bat mantendu, doitu, pausatu edo itxi erabakitzea. Jada egokitzen ez den helburu bat uztea ez da amore ematea: badago ebidentziarik garaiz askatzeak ongizatea zaintzen duela. Remansok berrikuspena eskaintzen du; erabakia beti da zurea.",
+      "evidencia": [
+        "Kwasnicka et al., 2016",
+        "Wrosch et al., 2003"
+      ],
+      "limites": "Ez du uztea gomendatzen; ixtea pertsonaren erabakia da."
+    },
+    {
+      "clave": "entorno_checklist",
+      "nombre": "Inguruneko aldaketak",
+      "experimental": false,
+      "confianza": "Altua",
+      "finalidad": "Egoera aldez aurretik aldatzea unean bertan eustea baino hobea da.",
+      "explicacion": "Bulkada agertu aurretik egoera aldatzeak (mugikorra beste gela batean uztea, hartu nahi ez duzuna etxean ez edukitzea) hobeto funtzionatzen du unean bertan eustea baino. Bulkaden moduluaren prestaketan zure ingurunean egin dituzun aldaketak idatz ditzakezu, eta Remansok gogorarazi egiten dizkizu eredua berrikustean.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016",
+        "Carter & Tiffany, 1999 (seinaleekiko erreaktibitatea, d = 0,92)"
+      ],
+      "limites": "Pertsonak bere ingurunean alda dezakeenaren araberakoa da."
+    },
+    {
+      "clave": "pausa_stop",
+      "nombre": "STOP etenaldia",
+      "experimental": false,
+      "confianza": "Ertaina",
+      "finalidad": "Automatismoa haustea bulkada baten lehen segundoetan.",
+      "explicacion": "Lau urrats bulkada baten lehen segundoetarako: gelditu, urrats bat atzera egin, zer sentitzen duzun eta non nabaritu, eta gero bakarrik erabaki. Terapia dialektiko-konduktualaren trebetasunetatik dator; autolaguntza isolatu gisa hasierako babesa du, ez saiakuntzak. Remanson episodio bakoitzaren lehen urratsa da.",
+      "evidencia": [
+        "Valentine et al., 2015 (berrikuspena; hasierako babesa)",
+        "Linehan et al., 2015"
+      ],
+      "limites": "Ez dago saiakuntzarik autolaguntza isolatu gisa.",
+      "pasos": [
+        "Gelditu.",
+        "Urrats bat atzera.",
+        "Zer nabaritzen duzu, non nabaritzen duzu?",
+        "Gero erabakiko duzu."
+      ]
+    },
+    {
+      "clave": "surfear_impulso",
+      "nombre": "Bulkadaren gainean surf egitea",
+      "experimental": false,
+      "confianza": "Ertaina",
+      "finalidad": "Bulkadari behatzea, hari jarraitu gabe eta hura zapaldu gabe.",
+      "explicacion": "Bulkadari olatu bat balitz bezala begiratzea, hari men egin gabe eta baztertzen saiatu gabe: non nabaritzen duzun, zer forma duen, nola igotzen eta jaisten den. Saiakuntza batean, praktikatu zutenek gutxiago kontsumitu zuten, premia jaitsi ez arren. Hori da garrantzitsuena: kontua ez da desagertzea, automatikoan ez jokatzea baizik.",
+      "evidencia": [
+        "Bowen & Marlatt, 2009 (ausazko saiakuntza kontrolatua, N = 123: kontsumo txikiagoa, premia jaitsi gabe)",
+        "Tapper, 2018"
+      ],
+      "limites": "Baliteke intentsitatea ez jaistea; praktika laburrak (gertaera kaltegarriak meditazio luzean, Farias et al., 2020).",
+      "pasos": [
+        "Nabaritu bulkada. Ez duzu harekin ezer egin beharrik.",
+        "Gorputzeko zein lekutan nabaritzen duzu? Zer forma du: presioa, beroa, egonezina?",
+        "Hartu arnasa eta begiratu olatu bati bezala: igo eta jaitsi daiteke. Zure lana begiratzea da, ez men egitea.",
+        "Baliteke ez jaistea. Entrenatzen duzuna automatikoan ez jokatzea da."
+      ]
+    },
+    {
+      "clave": "respiracion_lenta",
+      "nombre": "Arnasketa motela",
+      "experimental": false,
+      "confianza": "Ertaina",
+      "finalidad": "Aktibazio fisiologikoa minutu batzuez murriztea.",
+      "explicacion": "Ohi baino polikiago arnasa hartzea, lau segundo inguru arnasa hartzean eta sei botatzean, hiru-bost minutuz. Gorputzaren aktibazioa modu neurgarrian murrizten du; frogatu ez dena da berez jokabide bat aldatzen duenik. Remanson zirkulu batek markatzen dizu erritmoa. Zorabiatzen bazara, hartu arnasa normal berriro.",
+      "evidencia": [
+        "Laborde et al., 2022 (arnasketa motelari buruzko metaanalisia, k = 223)"
+      ],
+      "limites": "Eragin fisiologikoa; autolaguntzako saiakuntza konduktualik gabe.",
+      "pasos": [
+        "Lau segundo barrura, sei kanpora.",
+        "Errepikatu hiru-bost minutuz, behartu gabe.",
+        "Zorabiatzen bazara, hartu arnasa normal."
+      ]
+    },
+    {
+      "clave": "distraccion_concreta",
+      "nombre": "Lekuz aldatu edo beste zerbait egin",
+      "experimental": false,
+      "confianza": "Ertaina",
+      "finalidad": "Egoeratik ateratzea, aldez aurretik aukeratutako alternatiba batekin.",
+      "explicacion": "Egoeratik atera eta aldez aurretik aukeratutako beste zerbait egitea: aurpegia garbitu, balkoira atera, norbaiti deitu. Askoz hobeto funtzionatzen du alternatiba bulkada iritsi aurretik erabakita badago; horregatik prestatzen da lasai, eta gero bide gisa eskaintzen da.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016 (egoeraren aldaketa)"
+      ],
+      "limites": "Hobeto funtzionatzen du aldez aurretik prestatutako alternatiba zehatzekin."
+    },
+    {
+      "clave": "espera_activa",
+      "nombre": "Itxaronaldi aktiboa, berrebaluazioarekin eta etorkizuneko irudiarekin",
+      "experimental": false,
+      "confianza": "Ertaina",
+      "finalidad": "Bulkadaren eta ekintzaren artean edukidun denbora jartzea.",
+      "explicacion": "Bulkadaren eta ekintzaren artean denbora jartzea, baina edukiarekin: ordubete barru edo datorren astean nola egongo zaren pentsatzea, edo gertatzen denaren beste irakurketa bat bilatzea. Ondorioetan pentsatzeak eta etorkizuna irudikatzeak desira murrizten dute azterlanetan. Ez dago denbora optimorik; hamar minutu konbentzio bat da, eta baliteke desira ez jaistea.",
+      "evidencia": [
+        "Kober et al., 2010 (ondorioetan pentsatzeak craving-a murrizten du)",
+        "Colton et al., 2024 (g = 0,55 etorkizuna irudikatzea)",
+        "Lundahl & Greenwald, 2016 (desirak altua jarraitzen du 30 minutura)"
+      ],
+      "limites": "Ez dago itxaronaldiaren zifra optimorik; 10 min konbentzio praktiko bat da; baliteke desira ez jaistea.",
+      "pasos": [
+        "Orain egiten badut, nola egongo naiz ordubete barru? Eta datorren astean?",
+        "Gertatzen ari denaren beste irakurketarik ba al dago?"
+      ]
+    },
+    {
+      "clave": "respuesta_competidora",
+      "nombre": "Erantzun lehiakidea",
+      "experimental": false,
+      "confianza": "Altua",
+      "finalidad": "Ohitura motor bat keinu bateraezin batez ordeztea.",
+      "explicacion": "Gorputzeko ohituretarako (azazkalak jatea, larruazala edo ilea ukitzea): keinua beste keinu bateraezin batez ordeztea, ukabila itxi edo eskuak segundo batzuez estutzea, adibidez. Babes ona du mota horretako ohituretarako; ez du balio jokabide konplexuagoetarako.",
+      "evidencia": [
+        "Bate et al., 2011 (d = 0,80)",
+        "Moritz et al., 2023 (N = 334, d ≈ 0,5)"
+      ],
+      "limites": "Ohitura motorretarako (azazkalak, larruazala, ilea); ez jokabide konplexuetarako."
+    },
+    {
+      "clave": "pantalla_desliz",
+      "nombre": "Irristada baten ondoren",
+      "experimental": false,
+      "confianza": "Ertaina",
+      "finalidad": "Errurik gabe erregistratzea eta hurrengo aldirako seinale bat ateratzea.",
+      "explicacion": "Saihestu nahi zenuena egin zenuela markatzen duzunean agertzen dena. Irristada bat datu bat da: zer zegoen aurretik, zer egin dezakezun desberdin hurrengoan eta, errua nabaritzen baduzu, hura askatzeko esaldi bat. Erruak ez du laguntzen berriro hasten; gertatutakoari begiratzeak, bai.",
+      "evidencia": [
+        "Witkiewitz & Marlatt, 2004",
+        "Sirois, Kitner & Hirsch, 2015",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "Autoerrukiak ebidentzia korrelaziozkoa du; idazkerak, berriz, oinarri sendoa du."
+    },
+    {
+      "clave": "cierre_del_dia",
+      "nombre": "Egunaren itxiera",
+      "experimental": false,
+      "confianza": "Ertaina",
+      "finalidad": "Eguneko gertaerak, funtzionatu zuen gauza bat eta egitekoak idatziz.",
+      "explicacion": "Galdera batzuk eguna amaitzean: zer gertatu den, zerk funtzionatu duen eta zer geratzen den egiteko, idatziz. Egitekoak idatzita uzteak lehenago loak hartzen lagundu zuen saiakuntza txiki batean. Ezarpenetan aktibatzen da eta Berrikuspena ataletik erantzuten da, guztiari erantzun beharrik gabe.",
+      "evidencia": [
+        "Scullin et al., 2018 (egitekoen zerrenda: loaren latentzia 15,8 vs 25,1 min, d = 0,63)",
+        "Seligman et al., 2005"
+      ],
+      "limites": "Saiakuntza txiki bakarra loan duen eraginerako."
+    },
+    {
+      "clave": "apertura_del_dia",
+      "nombre": "Egunaren irekiera",
+      "experimental": true,
+      "confianza": "Baxua",
+      "finalidad": "Lehentasun bat aukeratzea eta oztopo bat aurreikustea.",
+      "explicacion": "Eguna hastean, lehentasun bat aukeratzea eta oztopo bat aurreikustea. Baldin–orduan planen logikan oinarritzen da, baina ez dago «goizeko asmoei» buruzko saiakuntza zuzenik; horregatik da esperimentala.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (baldin–orduan osagaiagatik)"
+      ],
+      "limites": "Ez dago «goizeko asmoen» saiakuntza zuzenik."
+    },
+    {
+      "clave": "tres_cosas_buenas",
+      "nombre": "Ondo joan den gauza bat",
+      "experimental": false,
+      "confianza": "Baxua",
+      "finalidad": "Ondo joan den zerbait eta zerk egin zuen posible deskribatzea.",
+      "explicacion": "Ondo joan den zerbait eta zerk egin zuen posible deskribatzea. Eraginak txikiak dira, eta gakoa deskribatzean dago, ez aztertzean. Egunaren itxieraren parte da.",
+      "evidencia": [
+        "Seligman et al., 2005",
+        "Cregg & Cheavens, 2021 (eragin txikiak)"
+      ],
+      "limites": "Eragin txikiak; deskribatu, ez aztertu (Lyubomirsky et al., 2006)."
+    },
+    {
+      "clave": "escritura_expresiva",
+      "nombre": "Zerbait zailari buruz idaztea",
+      "experimental": true,
+      "confianza": "Baxua",
+      "finalidad": "15–20 minutuz idaztea pisua duen zerbaiti buruz, hiruzpalau aldiz.",
+      "explicacion": "15 edo 20 minutuz idaztea, hiruzpalau aldiz, pisua duen zerbaiti buruz. Epe luzera lagun dezake; berehala, ordea, ondoeza handitu ohi da. Ez da trauma larrietarako laguntzarik gabe. Remanson zuk aukeratzen duzun egunerokoko sarrera mota bat da.",
+      "evidencia": [
+        "Smyth, 1998 (d = 0,47; berehalako ondoeza d = 0,84)",
+        "Frattaroli, 2006 (r = 0,075)"
+      ],
+      "limites": "Epe laburrean ondoeza handitu dezake; ez traumetarako laguntzarik gabe."
+    },
+    {
+      "clave": "revision_aplazamientos",
+      "nombre": "Hainbat aldiz atzeratutako zeregina",
+      "experimental": false,
+      "confianza": "Ertaina",
+      "finalidad": "Zeregin bat zerk egiten duen zaila errurik gabe berrikustea.",
+      "explicacion": "Zeregin bat hiru aldiz atzeratu denean, Remansok minutu bat eskaintzen du zerk egiten duen zaila begiratzeko, errurik gabe: handiegia da?, gaizki definituta dago?, jada ez da garrantzitsua? Atzeratzeak zereginari buruz zerbait esan ohi du, ez zuri buruz. Hiruko atalasea diseinu-erabaki bat da.",
+      "evidencia": [
+        "Steel, 2007",
+        "Sirois & Pychyl, 2013",
+        "Wohl, Pychyl & Bennett, 2010"
+      ],
+      "limites": "Hiru atzerapeneko atalasea diseinu-erabaki bat da, ez literaturako zifra bat."
+    },
+    {
+      "clave": "diario_sueno",
+      "nombre": "Lo-egunerokoa eta erregulartasuna",
+      "experimental": false,
+      "confianza": "Altua",
+      "finalidad": "Oheratzeko eta jaikitzeko orduak erregistratzea; erregulartasunari begiratzea.",
+      "explicacion": "Zer ordutan oheratzen eta jaikitzen zaren idaztea eta erregulartasunari begiratzea, dirudiena baino garrantzitsuagoa baita. Lo-puntuaziorik eta faserik gabe: hori ezin du honelako aplikazio batek neurtu.",
+      "evidencia": [
+        "Carney et al., 2012 (Consensus Sleep Diary)",
+        "Phillips et al., 2017",
+        "Windred et al., 2024"
+      ],
+      "limites": "Lo-puntuaziorik eta faserik gabe; loaren murrizketa klinikoa da."
+    },
+    {
+      "clave": "recordatorio_accionable",
+      "nombre": "Oroigarria seinale gisa",
+      "experimental": false,
+      "confianza": "Ertaina",
+      "finalidad": "Asteko abisuak, pertsonak aukeratuak, planaren testu literalarekin.",
+      "explicacion": "Abisuek hobeto funtzionatzen dute gutxi direnean, zuk aukeratuak direnean eta zer egin zehatz esaten dutenean (zure planaren testu literala). Eguneko abisu batek ez du astekoak baino hobeto funtzionatzen, eta eragina asteetan higatzen da. Horregatik, Remansok ez du abisu bera bi aldiz baino gehiago errepikatzen.",
+      "evidencia": [
+        "Thakkar et al., 2016 (OR 2,11)",
+        "Pop-Eleches et al., 2011 (astekoa egunerokoa baino hobea)",
+        "Klasnja et al., 2019 (eragina gutxitu egiten da)"
+      ],
+      "limites": "Ohitzea asteetan; abisu bera ez da bi aldiz baino gehiago errepikatzen."
+    }
+  ]
+}

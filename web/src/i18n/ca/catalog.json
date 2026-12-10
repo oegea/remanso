@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "nota": "Catàleg declaratiu de tècniques. Procedència i límits a docs/research/interventions.md i evidence-matrix.md. Les xifres només provenen de fonts llegides.",
+  "tecnicas": [
+    {
+      "clave": "registro_conducta",
+      "nombre": "Registre de l'acció",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Anotar si s'ha fet l'acció, en el moment, amb un gest.",
+      "explicacion": "Consisteix a anotar, amb un sol toc, si avui has fet l'acció que t'havies proposat. Sembla poca cosa, però és de les tècniques més ben estudiades: el simple fet de registrar una conducta fa més probable que es repeteixi. A Remanso és la marca diària de cada acció, sense ratxes ni puntuacions.",
+      "evidencia": [
+        "Harkin et al., 2016 (d+ = 0,40; registrar la conducta canvia la conducta)",
+        "Michie et al., 2009"
+      ],
+      "limites": "Efecte petit o moderat; mesurat gairebé sempre en intervencions acompanyades."
+    },
+    {
+      "clave": "meta_proceso",
+      "nombre": "Meta específica de conducta",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Formular la meta com una conducta concreta amb freqüència setmanal.",
+      "explicacion": "En lloc d'un resultat («perdre cinc quilos»), la meta es formula com una cosa que fas i que depèn de tu («caminar mitja hora, tres vegades per setmana»). Les metes concretes i amb freqüència setmanal funcionen millor que les vagues o les que exigeixen «cada dia». És la manera com Remanso et demana que defineixis les accions d'un objectiu.",
+      "evidencia": [
+        "Locke & Latham, 2002",
+        "Epton et al., 2017 (d = 0,34)"
+      ],
+      "limites": "Les metes difícils només ajuden si es creuen assolibles; mai «cada dia» per defecte."
+    },
+    {
+      "clave": "senal_contexto",
+      "nombre": "Senyal de context",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Associar l'acció a un moment, un lloc o una acció prèvia estable.",
+      "explicacion": "Un hàbit es forma quan una acció va sempre darrere del mateix senyal: un moment, un lloc o alguna cosa que ja fas («després d'esmorzar»). Si la repeteixes allà, l'acció acaba sortint sola. Triga setmanes o mesos i varia molt d'una persona a una altra; saltar-se un dia no el desfà. Per això cada acció a Remanso pot portar el seu senyal.",
+      "evidencia": [
+        "Lally et al., 2010",
+        "Wood & Neal, 2016",
+        "Gardner et al., 2012"
+      ],
+      "limites": "L'automatització triga setmanes o mesos i varia molt; saltar-se un dia no la desfà."
+    },
+    {
+      "clave": "plan_si_entonces",
+      "nombre": "Pla si–aleshores",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Delegar l'inici d'una conducta en un senyal concret.",
+      "explicacion": "Un pla si–aleshores (intenció d'implementació) és una frase del tipus «Si [situació concreta], aleshores [acció concreta]»: «Si arribo a casa a les 19:00, aleshores em poso les vambes». Decidir per endavant quan i on faràs una cosa deixa l'arrencada en mans de la situació, no de les ganes del moment. És una de les tècniques amb més suport a la recerca. Funciona malament si la situació és vaga («quan pugui»). A Remanso s'escriuen a la pestanya Plans de cada objectiu, i al cap de 7 i de 14 dies se't pregunta si t'ha servit.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (d = 0,65)",
+        "Sheeran, Listrom & Gollwitzer, 2025",
+        "Milkman et al., 2011 (data i hora)"
+      ],
+      "limites": "Falla si la situació és vaga («quan pugui»); no comprova el compliment."
+    },
+    {
+      "clave": "automaticidad_srbai",
+      "nombre": "Comprovació d'automaticitat (SRBAI)",
+      "experimental": false,
+      "confianza": "Mitjana",
+      "finalidad": "Mesurar si una acció es converteix en hàbit sense comptar dies seguits.",
+      "explicacion": "Quatre preguntes breus per saber si una acció comença a sortir sola, sense haver-hi de pensar. És una mesura, no un diploma: Remanso no declara mai que una cosa «ja és un hàbit». Es respon des de Revisió quan la vulguis comparar amb la vegada anterior.",
+      "evidencia": [
+        "Gardner et al., 2012 (4 ítems, α ≥ 0,80)"
+      ],
+      "limites": "És una mesura, no un llindar: l'aplicació no declara «ja és un hàbit»."
+    },
+    {
+      "clave": "revision_semanal",
+      "nombre": "Revisió setmanal",
+      "experimental": true,
+      "confianza": "Mitjana",
+      "finalidad": "Mirar la setmana davant de l'anterior i decidir un canvi petit.",
+      "explicacion": "Un cop per setmana, mirar què ha passat en comparació amb la setmana anterior i decidir un canvi petit. Comparar-te amb el teu propi passat funciona tan bé com comparar-te amb la meta, i no cal res més. No hi ha assajos sobre revisions setmanals de metes personals, així que la marquem com a experimental.",
+      "evidencia": [
+        "Harkin et al., 2016 (comparar-se amb el propi passat)",
+        "Wrosch, Scheier & Miller, 2013"
+      ],
+      "limites": "Sense assajos de revisió setmanal de metes personals: experimental."
+    },
+    {
+      "clave": "nuevo_comienzo",
+      "nombre": "Reprendre després d'una absència",
+      "experimental": true,
+      "confianza": "Mitjana",
+      "finalidad": "Tornar sense retrets; ancorar-se a una fita temporal només després de ≥ 14 dies.",
+      "explicacion": "Després d'uns dies sense obrir l'aplicació, Remanso et mostra el que hi ha pendent sense retrets i et deixa reprendre, tornar a planificar o tancar. Alguns estudis suggereixen que les dates assenyalades (un dilluns, un mes nou) ajuden a tornar a començar, però l'evidència és feble i un «reinici» pot perjudicar qui anava bé; per això només se suggereix després d'una absència llarga.",
+      "evidencia": [
+        "Dai, Milkman & Riis, 2014 (correlacional)",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "Evidència correlacional; un «reinici» perjudica després d'un bon rendiment."
+    },
+    {
+      "clave": "revision_objetivo",
+      "nombre": "Revisió d'objectiu",
+      "experimental": false,
+      "confianza": "Mitjana",
+      "finalidad": "Mantenir, ajustar, posar en pausa o tancar sense judicis.",
+      "explicacion": "De tant en tant, decidir si un objectiu es manté, s'ajusta, es posa en pausa o es tanca. Deixar una meta que ja no encaixa no és rendir-se: hi ha evidència que desvincular-se'n a temps protegeix el benestar. Remanso ofereix la revisió; la decisió és sempre teva.",
+      "evidencia": [
+        "Kwasnicka et al., 2016",
+        "Wrosch et al., 2003"
+      ],
+      "limites": "No aconsella abandonar; tancar és decisió de la persona."
+    },
+    {
+      "clave": "entorno_checklist",
+      "nombre": "Canvis a l'entorn",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Canviar la situació abans funciona millor que resistir en el moment.",
+      "explicacion": "Canviar la situació abans que aparegui l'impuls (deixar el mòbil en una altra habitació, no tenir a casa el que no vols prendre) funciona millor que resistir en el moment. A la preparació del mòdul d'impulsos pots anotar quins canvis has fet al teu entorn, i Remanso te'ls recorda quan revises el patró.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016",
+        "Carter & Tiffany, 1999 (reactivitat als senyals, d = 0,92)"
+      ],
+      "limites": "Depèn del que la persona pugui canviar del seu entorn."
+    },
+    {
+      "clave": "pausa_stop",
+      "nombre": "Pausa STOP",
+      "experimental": false,
+      "confianza": "Mitjana",
+      "finalidad": "Trencar l'automatisme en els primers segons d'un impuls.",
+      "explicacion": "Quatre passos per als primers segons d'un impuls: aturar-se, fer un pas enrere, notar què sents i on, i només després decidir. Ve de les habilitats de la teràpia dialecticoconductual; com a autoajuda aïllada té un suport preliminar, no assajos. És el primer pas de cada episodi a Remanso.",
+      "evidencia": [
+        "Valentine et al., 2015 (revisió; suport preliminar)",
+        "Linehan et al., 2015"
+      ],
+      "limites": "Sense assajos com a autoajuda aïllada.",
+      "pasos": [
+        "Atura't.",
+        "Un pas enrere.",
+        "Què notes, on ho notes?",
+        "Després decideixes."
+      ]
+    },
+    {
+      "clave": "surfear_impulso",
+      "nombre": "Surfejar l'impuls",
+      "experimental": false,
+      "confianza": "Mitjana",
+      "finalidad": "Observar l'impuls sense actuar ni suprimir-lo.",
+      "explicacion": "Observar l'impuls com si fos una onada, sense obeir-lo i sense intentar apartar-lo: on el notes, quina forma té, com puja i baixa. En un assaig, els qui ho van practicar van consumir menys tot i que la urgència no baixés. Això és el que importa: no es tracta que desaparegui, sinó de no actuar en automàtic.",
+      "evidencia": [
+        "Bowen & Marlatt, 2009 (ECA N = 123: menys consum sense que baixés la urgència)",
+        "Tapper, 2018"
+      ],
+      "limites": "Pot ser que la intensitat no baixi; pràctiques breus (esdeveniments adversos en meditació llarga, Farias et al., 2020).",
+      "pasos": [
+        "Nota l'impuls. No n'has de fer res.",
+        "On el notes, al cos? Quina forma té: pressió, calor, neguit?",
+        "Respira i mira'l com una onada: pot pujar i baixar. La teva feina és mirar-lo, no obeir-lo.",
+        "Pot ser que no baixi. El que entrenes és no actuar en automàtic."
+      ]
+    },
+    {
+      "clave": "respiracion_lenta",
+      "nombre": "Respiració lenta",
+      "experimental": false,
+      "confianza": "Mitjana",
+      "finalidad": "Reduir l'activació fisiològica durant uns minuts.",
+      "explicacion": "Respirar més a poc a poc del que és habitual, uns quatre segons en inspirar i sis en espirar, durant tres a cinc minuts. Redueix l'activació del cos de manera mesurable; el que no està demostrat és que canviï una conducta per si sola. A Remanso, un cercle et marca el ritme. Si et mareges, torna a respirar amb normalitat.",
+      "evidencia": [
+        "Laborde et al., 2022 (metanàlisi k = 223 sobre respiració lenta)"
+      ],
+      "limites": "Efecte fisiològic; sense assajos conductuals d'autoajuda.",
+      "pasos": [
+        "Quatre segons cap endins, sis cap enfora.",
+        "Repeteix-ho durant tres a cinc minuts, sense forçar.",
+        "Si et mareges, respira amb normalitat."
+      ]
+    },
+    {
+      "clave": "distraccion_concreta",
+      "nombre": "Canviar de lloc o fer una altra cosa",
+      "experimental": false,
+      "confianza": "Mitjana",
+      "finalidad": "Sortir de la situació amb una alternativa triada per endavant.",
+      "explicacion": "Sortir de la situació i fer una altra cosa triada per endavant: rentar-te la cara, sortir al balcó, trucar a algú. Funciona molt millor si l'alternativa està decidida abans que arribi l'impuls; per això es prepara amb calma i després s'ofereix com una via.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016 (modificació de la situació)"
+      ],
+      "limites": "Funciona millor amb alternatives concretes preparades abans."
+    },
+    {
+      "clave": "espera_activa",
+      "nombre": "Espera activa amb reavaluació i imatge futura",
+      "experimental": false,
+      "confianza": "Mitjana",
+      "finalidad": "Posar temps amb contingut entre l'impuls i l'acció.",
+      "explicacion": "Posar temps entre l'impuls i l'acció, però amb contingut: pensar com estaràs d'aquí a una hora o la setmana que ve, o buscar una altra lectura del que passa. Pensar en les conseqüències i imaginar el futur redueixen el desig en els estudis. No hi ha un temps òptim; deu minuts és una convenció, i el desig pot no baixar.",
+      "evidencia": [
+        "Kober et al., 2010 (pensar en les conseqüències redueix el craving)",
+        "Colton et al., 2024 (g = 0,55 imaginar el futur)",
+        "Lundahl & Greenwald, 2016 (el desig continua alt als 30 min)"
+      ],
+      "limites": "No hi ha una xifra òptima d'espera; 10 min és una convenció pràctica; el desig pot no baixar.",
+      "pasos": [
+        "Si ho faig ara, com estaré d'aquí a una hora? I la setmana que ve?",
+        "Quina altra lectura es pot fer del que està passant?"
+      ]
+    },
+    {
+      "clave": "respuesta_competidora",
+      "nombre": "Resposta incompatible",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Substituir un hàbit motor per un gest incompatible.",
+      "explicacion": "Per a hàbits del cos (mossegar-se les ungles, tocar-se la pell o els cabells): substituir el gest per un altre d'incompatible, com tancar el puny o prémer les mans durant uns segons. Té un bon suport per a aquest tipus d'hàbits; no serveix per a conductes més complexes.",
+      "evidencia": [
+        "Bate et al., 2011 (d = 0,80)",
+        "Moritz et al., 2023 (N = 334, d ≈ 0,5)"
+      ],
+      "limites": "Per a hàbits motors (ungles, pell, cabells); no per a conductes complexes."
+    },
+    {
+      "clave": "pantalla_desliz",
+      "nombre": "Després d'una relliscada",
+      "experimental": false,
+      "confianza": "Mitjana",
+      "finalidad": "Registrar sense culpa i extreure'n un senyal per a la propera vegada.",
+      "explicacion": "El que apareix quan marques que sí que has fet el que volies evitar. Una relliscada és una dada: què hi havia abans, què pots fer diferent la propera vegada i, si sents culpa, una frase per deixar-la anar. La culpa no ajuda a reprendre; mirar què ha passat, sí.",
+      "evidencia": [
+        "Witkiewitz & Marlatt, 2004",
+        "Sirois, Kitner & Hirsch, 2015",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "L'autocompassió té evidència correlacional; la redacció sí que està ben fonamentada."
+    },
+    {
+      "clave": "cierre_del_dia",
+      "nombre": "Tancament del dia",
+      "experimental": false,
+      "confianza": "Mitjana",
+      "finalidad": "Fets del dia, una cosa que ha funcionat i pendents per escrit.",
+      "explicacion": "Unes preguntes en acabar el dia: què ha passat, què ha funcionat i què queda pendent, per escrit. Deixar els pendents anotats va ajudar a adormir-se abans en un assaig petit. S'activa a Configuració i es respon des de Revisió, sense cap obligació de contestar-ho tot.",
+      "evidencia": [
+        "Scullin et al., 2018 (llista de pendents: latència de son 15,8 vs 25,1 min, d = 0,63)",
+        "Seligman et al., 2005"
+      ],
+      "limites": "Un sol assaig petit per a l'efecte en el son."
+    },
+    {
+      "clave": "apertura_del_dia",
+      "nombre": "Obertura del dia",
+      "experimental": true,
+      "confianza": "Baixa",
+      "finalidad": "Triar una prioritat i anticipar un obstacle.",
+      "explicacion": "En començar el dia, triar una prioritat i anticipar un obstacle. Es basa en la lògica dels plans si–aleshores, però no hi ha assajos directes sobre «intencions matinals»; per això és experimental.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (pel component si–aleshores)"
+      ],
+      "limites": "Sense assajos directes d'«intencions matinals»."
+    },
+    {
+      "clave": "tres_cosas_buenas",
+      "nombre": "Una cosa que ha anat bé",
+      "experimental": false,
+      "confianza": "Baixa",
+      "finalidad": "Descriure una cosa que ha anat bé i què l'ha fet possible.",
+      "explicacion": "Descriure una cosa que ha anat bé i què l'ha fet possible. Els efectes són petits, i la clau és descriure, no analitzar. Forma part del tancament del dia.",
+      "evidencia": [
+        "Seligman et al., 2005",
+        "Cregg & Cheavens, 2021 (efectes petits)"
+      ],
+      "limites": "Efectes petits; descriure, no analitzar (Lyubomirsky et al., 2006)."
+    },
+    {
+      "clave": "escritura_expresiva",
+      "nombre": "Escriure sobre una cosa difícil",
+      "experimental": true,
+      "confianza": "Baixa",
+      "finalidad": "Escriure 15–20 minuts sobre una cosa que pesa, tres o quatre vegades.",
+      "explicacion": "Escriure 15 o 20 minuts, tres o quatre vegades, sobre una cosa que pesa. A llarg termini pot ajudar; just després sol augmentar el malestar. No és per a traumes greus sense acompanyament. A Remanso és un tipus d'entrada del diari que tries tu.",
+      "evidencia": [
+        "Smyth, 1998 (d = 0,47; malestar immediat d = 0,84)",
+        "Frattaroli, 2006 (r = 0,075)"
+      ],
+      "limites": "Pot augmentar el malestar a curt termini; no per a traumes sense acompanyament."
+    },
+    {
+      "clave": "revision_aplazamientos",
+      "nombre": "Tasca ajornada diverses vegades",
+      "experimental": false,
+      "confianza": "Mitjana",
+      "finalidad": "Revisar sense culpa què fa difícil una tasca.",
+      "explicacion": "Quan una tasca s'ha ajornat tres vegades, Remanso t'ofereix un minut per mirar què la fa difícil, sense culpa: és massa gran?, està mal definida?, ja no importa? Ajornar sol dir alguna cosa de la tasca, no de tu. El llindar de tres és una decisió de disseny.",
+      "evidencia": [
+        "Steel, 2007",
+        "Sirois & Pychyl, 2013",
+        "Wohl, Pychyl & Bennett, 2010"
+      ],
+      "limites": "El llindar de tres ajornaments és una decisió de disseny, no una xifra de la literatura."
+    },
+    {
+      "clave": "diario_sueno",
+      "nombre": "Diari de son i regularitat",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Registrar les hores d'anar a dormir i de llevar-se; mirar la regularitat.",
+      "explicacion": "Anotar a quina hora te'n vas a dormir i et lleves i mirar la regularitat, que importa més del que sembla. Sense puntuacions de son ni fases: això no ho pot mesurar una aplicació com aquesta.",
+      "evidencia": [
+        "Carney et al., 2012 (Consensus Sleep Diary)",
+        "Phillips et al., 2017",
+        "Windred et al., 2024"
+      ],
+      "limites": "Sense puntuacions de son ni fases; la restricció de son és clínica."
+    },
+    {
+      "clave": "recordatorio_accionable",
+      "nombre": "Recordatori com a senyal",
+      "experimental": false,
+      "confianza": "Mitjana",
+      "finalidad": "Avisos setmanals, triats per la persona, amb el text literal del pla.",
+      "explicacion": "Els avisos funcionen millor quan són pocs, triats per tu i diuen exactament què has de fer (el text literal del teu pla). Un avís diari no funciona millor que un de setmanal, i l'efecte es desgasta en qüestió de setmanes. Per això Remanso no repeteix un mateix avís més de dues vegades.",
+      "evidencia": [
+        "Thakkar et al., 2016 (OR 2,11)",
+        "Pop-Eleches et al., 2011 (setmanal millor que diari)",
+        "Klasnja et al., 2019 (l'efecte decau)"
+      ],
+      "limites": "Habituació en setmanes; un mateix avís no es repeteix més de dues vegades."
+    }
+  ]
+}

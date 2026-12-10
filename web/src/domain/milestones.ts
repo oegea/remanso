@@ -6,6 +6,7 @@
  */
 import type { Database } from '../db/sqlite';
 import { nowTs } from './dates';
+import { L } from '../i18n';
 import * as actions from './actions';
 import * as metrics from './metrics';
 import { currentLevel } from './analysis/trend';
@@ -38,18 +39,7 @@ export function parseMilestoneKind(s: string): MilestoneKind {
 }
 
 export function milestoneKindLabel(k: MilestoneKind): string {
-  switch (k) {
-    case 'metric_value':
-      return 'una métrica llega a un valor';
-    case 'action_count':
-      return 'una acción acumula N veces';
-    case 'sustain_weeks':
-      return 'mantener una acción N semanas';
-    case 'date':
-      return 'llegar a una fecha';
-    case 'manual':
-      return 'fase o criterio que marco yo';
-  }
+  return L.goals.milestoneKind[k];
 }
 
 export type MilestoneStatus = 'pending' | 'reached' | 'dropped';

@@ -1,8 +1,10 @@
 /**
  * Métricas genéricas y mediciones (nota F §12). Portado de src/domain/metrics.rs.
  */
+import { words } from '../i18n/input';
 import type { Database } from '../db/sqlite';
 import { addDays, nowTs, parseDay, parseTimeInput, today } from './dates';
+import { L, fmt, num as fmtNum } from '../i18n';
 
 export type Id = number;
 
@@ -34,22 +36,7 @@ export function parseMetricKind(s: string): MetricKind {
 }
 
 export function metricKindLabel(k: MetricKind): string {
-  switch (k) {
-    case 'number':
-      return 'número con unidad (72,4 kg; 5 km)';
-    case 'yes_no':
-      return 'sí / no';
-    case 'scale':
-      return 'escala (0–10, 1–5)';
-    case 'duration':
-      return 'duración en minutos';
-    case 'count':
-      return 'cantidad entera (páginas, sesiones)';
-    case 'time':
-      return 'hora del día (23:15)';
-    case 'text':
-      return 'texto breve';
-  }
+  return L.goals.metricKind[k];
 }
 
 export const isNumeric = (k: MetricKind): boolean => k !== 'text';
@@ -72,18 +59,7 @@ export function parseDirection(s: string): Direction {
 }
 
 export function directionLabel(d: Direction): string {
-  switch (d) {
-    case 'up':
-      return 'subir';
-    case 'down':
-      return 'bajar';
-    case 'maintain':
-      return 'mantener alrededor de un valor';
-    case 'range':
-      return 'mantenerse en un intervalo';
-    case 'observe':
-      return 'sólo observar';
-  }
+  return L.goals.direction[d];
 }
 
 export type Frequency = 'daily' | 'weekly' | 'adhoc';
@@ -101,14 +77,7 @@ export function parseFrequency(s: string): Frequency {
 }
 
 export function frequencyLabel(f: Frequency): string {
-  switch (f) {
-    case 'daily':
-      return 'diaria';
-    case 'weekly':
-      return 'semanal';
-    case 'adhoc':
-      return 'cuando quiera';
-  }
+  return L.goals.frequency[f];
 }
 
 export interface Metric {
@@ -273,21 +242,9 @@ export function parseValue(kind: MetricKind, input: string, scaleMin: number, sc
     case 'text':
       return { value: null, text: t };
     case 'yes_no':
-      switch (t.toLowerCase()) {
-        case 's':
-        case 'si':
-        case 'sí':
-        case '1':
-        case 'y':
-        case 'hecho':
-          return num(1);
-        case 'n':
-        case 'no':
-        case '0':
-          return num(0);
-        default:
-          return undefined;
-      }
+      if (words('yes').includes(t.toLowerCase())) return num(1);
+      if (words('no').includes(t.toLowerCase())) return num(0);
+      return undefined;
     case 'time': {
       const hm = parseTimeInput(t);
       if (!hm) return undefined;
@@ -295,12 +252,16 @@ export function parseValue(kind: MetricKind, input: string, scaleMin: number, sc
     }
     case 'duration': {
       // «45», «1:30», «1h30», «90 min»
-      const s = t.toLowerCase().replace(' min', '').replace('min', '');
-      const sep = s.includes(':') ? ':' : s.includes('h') ? 'h' : null;
+      let s = t.toLowerCase();
+      // Las unidades más largas primero: «minuts» antes que «min».
+      for (const u of [...words('minutes')].sort((x, y) => y.length - x.length)) s = s.split(u).join('');
+      s = s.trim();
+      const hourMark = [...words('hours')].sort((x, y) => y.length - x.length).find((h) => s.includes(h));
+      const sep = s.includes(':') ? ':' : hourMark ?? null;
       if (sep) {
         const i = s.indexOf(sep);
         const hs = s.slice(0, i).trim();
-        const ms = s.slice(i + 1).trim();
+        const ms = s.slice(i + sep.length).trim();
         const h = parseFloatStrict(hs);
         if (h === undefined) return undefined;
         const m = ms === '' ? 0 : parseFloatStrict(ms);
@@ -340,19 +301,19 @@ export function formatValue(kind: MetricKind, value: number | null, text: string
   const v = value;
   switch (kind) {
     case 'yes_no':
-      return v >= 0.5 ? 'sí' : 'no';
+      return v >= 0.5 ? L.goals.yes : L.goals.no;
     case 'time': {
       const t = Math.trunc(v);
       return `${pad2(Math.trunc(t / 60) % 24)}:${pad2(t % 60)}`;
     }
     case 'duration': {
       const m = Math.round(v);
-      return m >= 60 ? `${Math.trunc(m / 60)}h ${pad2(m % 60)}min` : `${m} min`;
+      return m >= 60 ? fmt(L.goals.durationHM, { h: Math.trunc(m / 60), m: pad2(m % 60) }) : fmt(L.goals.durationM, { m });
     }
     case 'count':
       return `${Math.trunc(v)}${unit === '' ? '' : ` ${unit}`}`;
     default: {
-      const s = Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.trunc(v)) : v.toFixed(1).replace('.', ',');
+      const s = Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.trunc(v)) : fmtNum(v);
       return unit === '' ? s : `${s} ${unit}`;
     }
   }

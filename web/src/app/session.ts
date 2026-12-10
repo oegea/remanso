@@ -8,7 +8,8 @@ import * as store from '../db/store';
 import { deriveKeyOffThread, deriveRawOffThread } from '../crypto/kdf';
 import * as bio from '../crypto/biometric';
 import { clearFailures, lockedUntil, noteFailure, TooManyTries } from './lockout';
-import { importKey, newKdfParams, open as openContainer, readHeader, seal, WrongPassword, type KdfParams } from '../crypto/container';
+import { BadFile, importKey, newKdfParams, open as openContainer, readHeader, seal, WrongPassword, type KdfParams } from '../crypto/container';
+import { L, T } from '../i18n';
 
 export type Phase = 'loading' | 'first-use' | 'locked' | 'unlocked';
 
@@ -27,6 +28,16 @@ export interface SessionState {
 /** El atajo biométrico ya no abre los datos (la contraseña cambió desde otro sitio): se ha borrado. */
 export class BiometricStale extends Error {
   constructor() { super('el atajo biométrico ya no sirve'); this.name = 'BiometricStale'; }
+}
+
+/**
+ * Texto de un error para enseñarlo en la interfaz, en el idioma vigente. Los errores
+ * conocidos se traducen; los demás se muestran como antes (`String(e)`).
+ */
+export function errorText(e: unknown): string {
+  if (e instanceof WrongPassword) return T.LOCK_WRONG;
+  if (e instanceof BadFile) return { notRemanso: L.access.errNotRemanso, damaged: L.access.errDamaged, unsupported: L.access.errUnsupported }[e.reason];
+  return String(e);
 }
 
 type Listener = () => void;
@@ -166,9 +177,9 @@ class Session {
    * puede hacerse desde un toque de la persona, sin la espera de Argon2 por medio.
    */
   async holdPassword(password: string): Promise<void> {
-    if (!this.params) throw new Error('sesión cerrada');
+    if (!this.params) throw new Error(L.access.errSessionClosed);
     const blob = await store.loadBlob();
-    if (!blob) throw new Error('no hay datos');
+    if (!blob) throw new Error(L.access.errNoData);
     const raw = await deriveRawOffThread(password, this.params);
     try { await openContainer(blob, await importKey(raw.slice())); } // WrongPassword si no coincide
     catch (e) { raw.fill(0); throw e; }
@@ -182,7 +193,7 @@ class Session {
    * se pueda reintentar tras una cancelación.
    */
   async enrollBiometric(): Promise<void> {
-    if (!this.heldRaw) throw new Error('hace falta la contraseña');
+    if (!this.heldRaw) throw new Error(L.access.errNeedPassword);
     const e = await bio.enroll(this.heldRaw.slice(), await store.biometricUserId()); // borra la copia siempre
     await store.saveBiometric(e);
     this.dropHeld();
@@ -281,7 +292,7 @@ class Session {
   async backupBlob(): Promise<Uint8Array> {
     await this.flush(true);
     const b = await store.loadBlob();
-    if (!b) throw new Error('no hay datos');
+    if (!b) throw new Error(L.access.errNoData);
     return b;
   }
 
@@ -306,10 +317,10 @@ class Session {
   }
 
   async changePassword(current: string, next: string): Promise<'ok' | 'rewrap'> {
-    if (!this.params || !this.db) throw new Error('sesión cerrada');
+    if (!this.params || !this.db) throw new Error(L.access.errSessionClosed);
     // Comprobar la actual rederivando y descifrando lo guardado.
     const blob = await store.loadBlob();
-    if (!blob) throw new Error('no hay datos');
+    if (!blob) throw new Error(L.access.errNoData);
     const curKey = await deriveKeyOffThread(current, this.params);
     await openContainer(blob, curKey); // WrongPassword si no coincide
     const params = newKdfParams();

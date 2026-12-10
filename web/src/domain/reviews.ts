@@ -69,6 +69,19 @@ export interface PastAnswer { question: string; text: string; value: number | nu
 export interface PastReview { id: Id; kind: string; day: string; completed_at: number; goal_name: string | null; answers: PastAnswer[]; }
 
 /**
+ * Respuestas de una sesión. La pregunta se muestra en el idioma vigente si es una de las
+ * incorporadas sin editar (se guardan en español; ver `prompts.displayText`).
+ */
+function answersOf(db: Database, reviewId: Id): PastAnswer[] {
+  return db.all<prompts.StoredPrompt & { answer: string; value: number | null }>(
+    `SELECT p.text AS text, p.options AS options, p.schedule AS schedule, p.goal_id AS goal_id, p.source_ref AS source_ref,
+       p.position AS position, a.text AS answer, a.value AS value
+     FROM prompt_answers a JOIN prompts p ON p.id = a.prompt_id WHERE a.review_id = ?1 ORDER BY a.id`,
+    [reviewId],
+  ).map((r) => ({ question: prompts.displayText(r), text: r.answer, value: r.value }));
+}
+
+/**
  * Sesiones terminadas que dejaron alguna respuesta, de la más reciente a la más antigua,
  * para que quien las escribió pueda releerlas (las de objetivo no guardan respuestas:
  * su decisión queda en el propio objetivo).
@@ -82,10 +95,7 @@ export function history(db: Database, limit = 60): PastReview[] {
   );
   return rows.map((r) => ({
     ...r,
-    answers: db.all<PastAnswer>(
-      'SELECT p.text AS question, a.text AS text, a.value AS value FROM prompt_answers a JOIN prompts p ON p.id = a.prompt_id WHERE a.review_id = ?1 ORDER BY a.id',
-      [r.id],
-    ),
+    answers: answersOf(db, r.id),
   }));
 }
 
@@ -98,10 +108,7 @@ export function doneToday(db: Database, kind: string, today: string): boolean {
 export function todayAnswers(db: Database, kind: string, today: string): PastAnswer[] {
   const id = db.scalar<number>('SELECT id FROM reviews WHERE kind = ?1 AND day = ?2 AND completed_at IS NOT NULL ORDER BY completed_at DESC LIMIT 1', [kind, today]);
   if (id == null) return [];
-  return db.all<PastAnswer>(
-    'SELECT p.text AS question, a.text AS text, a.value AS value FROM prompt_answers a JOIN prompts p ON p.id = a.prompt_id WHERE a.review_id = ?1 ORDER BY a.id',
-    [id],
-  );
+  return answersOf(db, id);
 }
 
 /** «Ahora no» en Hoy: se recuerda sólo para ese día. */

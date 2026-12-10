@@ -40,6 +40,7 @@ const paths: Record<string, string> = {
   next: 'M5 4l10 8-10 8V4zM19 5v14',
   pause: 'M8 5v14M16 5v14',
   play: 'M8 5v14l11-7L8 5Z',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3.5 9h17M3.5 15h17M12 3c-2.4 2.6-3.6 5.6-3.6 9s1.2 6.4 3.6 9c2.4-2.6 3.6-5.6 3.6-9S14.4 5.6 12 3Z',
 };
 
 export type IconName = keyof typeof paths;

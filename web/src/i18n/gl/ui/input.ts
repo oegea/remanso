@@ -1,0 +1,20 @@
+/** Palabras que se entenden ao escribir nun campo libre (en minúsculas). */
+export const input = {
+  never: ['non', 'nunca', '-'],
+  daily: ['diario', 'diaria', 'cada día', 'cada dia', 'todos os días', 'todos os dias'],
+  workdays: ['laborables', 'días laborables', 'dias laborables', 'entre semana'],
+  weekend: ['fin de semana', 'fins de semana'],
+  weekly: ['semanal', 'cada semana'],
+  biweekly: ['quincenal', 'cada dúas semanas', 'cada duas semanas'],
+  monthly: ['mensual', 'cada mes'],
+  unitDays: ['día', 'días', 'dia', 'dias'],
+  unitWeeks: ['semana', 'semanas'],
+  unitMonths: ['mes', 'meses'],
+  dayOfMonth: ['día', 'dia'],
+  perWeek: ['semana', '/s'],
+  yes: ['s', 'si', 'sí', '1', 'feito', 'feita'],
+  no: ['n', 'non', '0'],
+  minutes: ['min'],
+  hours: ['h'],
+  vague: ['cando poida', 'algún día', 'algun dia', 'cando teña tempo', 'cando tena tempo', 'se me apetece', 'se me peta', 'cando me lembre', 'xa verei'],
+};

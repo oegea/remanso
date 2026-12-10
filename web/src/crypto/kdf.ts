@@ -1,4 +1,5 @@
 import { importKey, type KdfParams } from './container';
+import { L } from '../i18n';
 
 let worker: Worker | null = null;
 let seq = 0;
@@ -13,7 +14,7 @@ function getWorker(): Worker {
       pending.delete(e.data.id);
       // El buffer llega transferido: se usa tal cual para que el borrado posterior lo alcance.
       if (e.data.key) p.resolve(e.data.key);
-      else p.reject(new Error(e.data.error ?? 'error al derivar la clave'));
+      else p.reject(new Error(e.data.error ?? L.access.errDerive));
     };
   }
   return worker;

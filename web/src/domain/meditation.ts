@@ -24,6 +24,7 @@ import type { Database } from '../db/sqlite';
 import { rng } from '../audio/synth';
 import { isVoiceName, type VoiceId, type VoiceName } from '../audio/voice';
 import DURATIONS_JSON from '../audio/voice-durations.json';
+import { L } from '../i18n';
 
 export type PhaseKind = 'intention' | 'deep_breaths' | 'settle' | 'scan' | 'sounds' | 'posture' | 'weight' | 'breath_body' | 'breath' | 'closing_breaths' | 'open_eyes';
 
@@ -89,35 +90,38 @@ export interface Phase {
 /** Diez minutos como mínimo: con menos no hay sitio para la voz y para practicar en silencio. */
 export const DURATIONS = [10, 15, 20] as const;
 
-/** Una frase de un guion: cuál es, qué pide y lo que se ve en pantalla cuando toca. */
-export interface Line { id: VoiceId; role: Role; text: string }
-type L = [VoiceId, Role, string];
-const lines = (list: L[]): Line[] => list.map(([id, role, text]) => ({ id, role, text }));
+/**
+ * Una frase de un guion: cuál es, qué pide y lo que se ve en pantalla cuando toca. El texto
+ * en pantalla se lee del idioma vigente al pedirlo (la voz sigue en español: hace de subtítulo).
+ */
+export interface Line { id: VoiceId; role: Role; readonly text: string }
+type Spec = [VoiceId, Role];
+const lines = (list: Spec[], texts: () => Record<string, string>): Line[] => list.map(([id, role]) => ({ id, role, get text() { return texts()[id]; } }));
 
 const INTENTIONS: Line[] = lines([
-  ['intention_1', 'reflection', 'Piensa en alguien a quien le deseas que le vaya bien hoy. Quédate un momento con ese deseo.'],
-  ['intention_2', 'reflection', 'Recuerda algo pequeño y bueno de estos días: una conversación, un rato de sol, un plato que te gustó.'],
-  ['intention_3', 'reflection', 'Deséate a ti mismo tranquilidad para este rato, sin exigirte nada.'],
-  ['intention_4', 'reflection', 'Piensa en algo que agradeces hoy, por pequeño que sea, y déjalo estar un momento.'],
-  ['intention_5', 'reflection', 'Desea que las personas con las que te cruzarás hoy estén bien. Sin más.'],
-  ['intention_6', 'reflection', 'Date permiso para no hacer nada útil durante estos minutos.'],
-  ['intention_7', 'reflection', 'Recuerda por qué te sientas hoy. Querer un rato de calma ya es suficiente.'],
-  ['intention_8', 'reflection', 'Durante estos minutos no hay nada que resolver ni que conseguir. Sólo toca estar.'],
-]);
+  ['intention_1', 'reflection'],
+  ['intention_2', 'reflection'],
+  ['intention_3', 'reflection'],
+  ['intention_4', 'reflection'],
+  ['intention_5', 'reflection'],
+  ['intention_6', 'reflection'],
+  ['intention_7', 'reflection'],
+  ['intention_8', 'reflection'],
+], () => L.meditate.intentions);
 
 const REMINDERS: Line[] = lines([
-  ['reminder_1', 'focus', 'Si notas que la mente se ha ido, no pasa nada. Vuelve a la respiración, con suavidad.'],
-  ['reminder_2', 'focus', 'Los pensamientos vienen y van. No hace falta apartarlos ni seguirlos; míralos pasar.'],
-  ['reminder_3', 'focus', 'No intentes dejar la mente en blanco. Sólo observa, y vuelve al aire.'],
-  ['reminder_4', 'focus', 'Si aparece una sensación, un ruido o una idea, déjala estar y vuelve.'],
-  ['reminder_5', 'focus', 'Cada vez que vuelves es la práctica. Volver no es fallar.'],
-  ['reminder_6', 'focus', 'Relaja la cara, los hombros, las manos. Y sigue con la respiración.'],
-  ['reminder_7', 'focus', 'Si notas sueño o pesadez, endereza un poco la espalda y aviva la atención.'],
-  ['reminder_8', 'focus', 'Si notas prisa o inquietud, afloja los hombros y deja que la atención se pose más blanda.'],
-  ['reminder_9', 'focus', 'De vez en cuando, vigila de reojo si sigues con tu apoyo. Si no, vuelve.'],
-  ['reminder_10', 'focus', 'La atención se posa, no se aprieta. Si fuerzas, suelta un poco.'],
-  ['reminder_11', 'focus', 'Deja que esta respiración sea la primera.'],
-]);
+  ['reminder_1', 'focus'],
+  ['reminder_2', 'focus'],
+  ['reminder_3', 'focus'],
+  ['reminder_4', 'focus'],
+  ['reminder_5', 'focus'],
+  ['reminder_6', 'focus'],
+  ['reminder_7', 'focus'],
+  ['reminder_8', 'focus'],
+  ['reminder_9', 'focus'],
+  ['reminder_10', 'focus'],
+  ['reminder_11', 'focus'],
+], () => L.meditate.reminders);
 
 /** Recordatorios que hablan de la respiración: sólo valen cuando el apoyo es la respiración. */
 const BREATH_ONLY: ReadonlySet<VoiceId> = new Set<VoiceId>(['reminder_1', 'reminder_2', 'reminder_3', 'reminder_4', 'reminder_6', 'reminder_11']);
@@ -128,61 +132,68 @@ const FAREWELLS: VoiceId[] = ['farewell', 'farewell_2', 'farewell_3'];
  * Variantes de la parte de cuerpo. Cada una es un guion: su explicación y sus indicaciones,
  * cada frase con su papel. Los recorridos (zonas, puntos de la postura) van siempre enteros.
  */
-interface BodyVariant { kind: PhaseKind; title: string; eyesClosed: boolean; script: Line[] }
+interface BodyVariant { kind: PhaseKind; readonly title: string; eyesClosed: boolean; script: Line[] }
+type BodyKind = keyof typeof L.meditate.bodies;
+const body = (kind: BodyKind, script: Spec[]): BodyVariant => ({
+  kind, eyesClosed: true, script: lines(script, () => L.meditate.bodies[kind].lines),
+  get title() { return L.meditate.bodies[kind].title; },
+});
 const BODIES: BodyVariant[] = [
-  { kind: 'settle', title: 'Asentarse', eyesClosed: true, script: lines([
-    ['settle', 'explain', 'Cierra los ojos. Respira con normalidad y nota el cuerpo sentado: el peso en el asiento, los pies en el suelo, las manos donde estén.'],
-    ['settle_feet', 'place', 'Los pies en el suelo.'],
-    ['scan_2', 'place', 'Las piernas: dónde apoyan y dónde no.'],
-    ['scan_3', 'place', 'La cadera y la espalda, sin corregir nada.'],
-    ['settle_hands', 'place', 'Las manos, donde descansen.'],
-    ['scan_5', 'place', 'Los hombros y el cuello.'],
-    ['scan_6', 'place', 'La cara. Y el cuerpo entero, sentado, respirando.'],
-  ]) },
-  { kind: 'scan', title: 'Un recorrido por el cuerpo', eyesClosed: true, script: lines([
-    ['scan', 'explain', 'Cierra los ojos y respira con normalidad. Vamos a recorrer el cuerpo despacio, de los pies a la cara, sólo notando lo que hay.'],
-    ['scan_1', 'place', 'Lleva la atención a los pies: su peso, el contacto con el suelo o el calzado.'],
-    ['scan_2', 'place', 'Sube a las piernas. Nota dónde apoyan y dónde no.'],
-    ['scan_3', 'place', 'La cadera sobre el asiento, la espalda. Nota el apoyo sin corregir nada.'],
-    ['scan_4', 'place', 'Las manos, donde descansen. Su temperatura, su peso.'],
-    ['scan_5', 'place', 'Los hombros y el cuello. Si hay tensión, sólo obsérvala.'],
-    ['scan_6', 'place', 'La cara: la frente, los ojos, la mandíbula. Deja que se aflojen si quieren.'],
-  ]) },
-  { kind: 'sounds', title: 'Los sonidos', eyesClosed: true, script: lines([
-    ['sounds', 'practice', 'Cierra los ojos. Deja que lleguen los sonidos de alrededor, cercanos y lejanos, sin ir a buscarlos ni ponerles nombre.'],
-    ['sounds_step', 'practice', 'Los sonidos aparecen y desaparecen solos.'],
-  ]) },
-  { kind: 'posture', title: 'La postura, punto por punto', eyesClosed: true, script: lines([
-    ['posture', 'explain', 'Cierra los ojos. Vamos a colocar la postura de abajo arriba, ajustando lo mínimo, para que el cuerpo pueda quedarse quieto sin esfuerzo.'],
-    ['posture_1', 'adjust', 'Los pies y el asiento.'],
-    ['posture_2', 'adjust', 'La espalda: recta, sin rigidez.'],
-    ['posture_3', 'adjust', 'Las manos, donde estén cómodas.'],
-    ['posture_4', 'adjust', 'Los hombros, lejos de las orejas.'],
-    ['posture_5', 'adjust', 'La cabeza y la cara.'],
-  ]) },
-  { kind: 'weight', title: 'El peso y el apoyo', eyesClosed: true, script: lines([
-    ['weight', 'explain', 'Cierra los ojos. Nota sólo el peso del cuerpo y lo que lo sostiene, como una montaña que no hace nada por mantenerse en pie.'],
-    ['weight_support', 'practice', 'Dónde apoya el cuerpo.'],
-    ['weight_still', 'practice', 'La quietud que da ese peso.'],
-  ]) },
-  { kind: 'breath_body', title: 'La respiración en todo el cuerpo', eyesClosed: true, script: lines([
-    ['breath_body', 'practice', 'Cierra los ojos. Siente cómo el cuerpo entero se mueve con el aire, en un vaivén muy pequeño, sin respirar más hondo.'],
-    ['breath_body_step', 'practice', 'El cuerpo se ensancha un poco al entrar el aire y se afloja al salir.'],
-  ]) },
+  body('settle', [
+    ['settle', 'explain'],
+    ['settle_feet', 'place'],
+    ['scan_2', 'place'],
+    ['scan_3', 'place'],
+    ['settle_hands', 'place'],
+    ['scan_5', 'place'],
+    ['scan_6', 'place'],
+  ]),
+  body('scan', [
+    ['scan', 'explain'],
+    ['scan_1', 'place'],
+    ['scan_2', 'place'],
+    ['scan_3', 'place'],
+    ['scan_4', 'place'],
+    ['scan_5', 'place'],
+    ['scan_6', 'place'],
+  ]),
+  body('sounds', [
+    ['sounds', 'practice'],
+    ['sounds_step', 'practice'],
+  ]),
+  body('posture', [
+    ['posture', 'explain'],
+    ['posture_1', 'adjust'],
+    ['posture_2', 'adjust'],
+    ['posture_3', 'adjust'],
+    ['posture_4', 'adjust'],
+    ['posture_5', 'adjust'],
+  ]),
+  body('weight', [
+    ['weight', 'explain'],
+    ['weight_support', 'practice'],
+    ['weight_still', 'practice'],
+  ]),
+  body('breath_body', [
+    ['breath_body', 'practice'],
+    ['breath_body_step', 'practice'],
+  ]),
 ];
 
 /** Variantes del apoyo de la parte principal. Tras su frase, y tras cada recordatorio, se practica. */
-interface FocusVariant { voice: VoiceId; cue: string; eyesClosed: boolean; /** El apoyo es la respiración. */ breath: boolean }
+interface FocusVariant { voice: VoiceId; readonly cue: string; eyesClosed: boolean; /** El apoyo es la respiración. */ breath: boolean }
+type FocusId = keyof typeof L.meditate.focuses;
+const focusOf = (voice: FocusId & VoiceId, eyesClosed: boolean, breath: boolean): FocusVariant => ({ voice, eyesClosed, breath, get cue() { return L.meditate.focuses[voice]; } });
 const FOCUSES: FocusVariant[] = [
-  { voice: 'breath_nose', eyesClosed: true, breath: true, cue: 'Lleva ahora la atención al aire que entra y sale por la nariz. Fresco al entrar, templado al salir. Ese es tu punto de apoyo.' },
-  { voice: 'breath_belly', eyesClosed: true, breath: true, cue: 'Lleva ahora la atención al vientre, que sube al coger aire y baja al soltarlo. Sin cambiar el ritmo. Ese es tu punto de apoyo.' },
-  { voice: 'breath_count', eyesClosed: true, breath: true, cue: 'Lleva ahora la atención a la respiración y cuenta cada espiración: uno, dos… hasta diez, y vuelve a empezar. Si te pierdes, empieza en uno, sin más.' },
-  { voice: 'breath_cycle', eyesClosed: true, breath: true, cue: 'Sigue cada ciclo entero: el aire entra, una pausa breve, sale, otra pausa. Sin cambiar el ritmo. Ese es tu punto de apoyo.' },
-  { voice: 'breath_count_in', eyesClosed: true, breath: true, cue: 'Cuenta al empezar a coger aire, hacia atrás: diez, nueve… hasta uno, y vuelve a diez. Si te pierdes, empieza otra vez en diez.' },
-  { voice: 'gaze', eyesClosed: false, breath: false, cue: 'Ojos entreabiertos, la mirada posada en un punto quieto delante de ti, un poco por debajo de la altura de los ojos. Cuando la atención se vaya, vuelve a él.' },
-  { voice: 'mind', eyesClosed: true, breath: false, cue: 'Deja que los pensamientos aparezcan y pasen, como nubes en un cielo que no se mueve. No los sigas ni los apartes: míralos llegar y míralos irse.' },
+  focusOf('breath_nose', true, true),
+  focusOf('breath_belly', true, true),
+  focusOf('breath_count', true, true),
+  focusOf('breath_cycle', true, true),
+  focusOf('breath_count_in', true, true),
+  focusOf('gaze', false, false),
+  focusOf('mind', true, false),
 ];
-const focusScript = (f: FocusVariant, reminders: Line[]): Line[] => [{ id: f.voice, role: 'focus', text: f.cue }, ...reminders];
+const focusScript = (f: FocusVariant, reminders: Line[]): Line[] => [{ id: f.voice, role: 'focus', get text() { return f.cue; } }, ...reminders];
 
 function pick<T>(r: () => number, list: readonly T[]): T { return list[Math.floor(r() * list.length)]; }
 function shuffle<T>(r: () => number, list: readonly T[]): T[] { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -307,12 +318,12 @@ export function makePlan(minutes: number, seed = Date.now(), voice = true): Phas
   const steps = (from: number, to: number, origin: number): Step[] => practice.slice(from, to).map((l, i) => ({ at: at[from + i] - origin, text: l.text, voice: l.id, role: l.role }));
 
   const phases: Phase[] = [];
-  phases.push({ kind: 'intention', title: 'Para empezar', seconds: opening, cue: intent.text, voice: intent.id, role: intent.role, voiceAt, steps: [], eyesClosed: false });
-  phases.push({ kind: 'deep_breaths', title: 'Tres respiraciones profundas', seconds: deepLead + CIRCLE_S, lead: deepLead, cue: 'Cuando aparezca el círculo, coge aire despacio mientras crece y suéltalo mientras se encoge. Tres veces.', voice: 'deep_breaths', role: 'announce', steps: [], eyesClosed: false });
+  phases.push({ kind: 'intention', title: L.meditate.phaseIntention, seconds: opening, cue: intent.text, voice: intent.id, role: intent.role, voiceAt, steps: [], eyesClosed: false });
+  phases.push({ kind: 'deep_breaths', title: L.meditate.phaseDeepBreaths, seconds: deepLead + CIRCLE_S, lead: deepLead, cue: L.meditate.cueDeepBreaths, voice: 'deep_breaths', role: 'announce', steps: [], eyesClosed: false });
   phases.push({ kind: body.kind, title: body.title, seconds: bodySeconds, cue: body.script[0].text, voice: body.script[0].id, role: body.script[0].role, steps: steps(1, split, 0), eyesClosed: body.eyesClosed });
-  phases.push({ kind: 'breath', title: focus.voice === 'gaze' ? 'Un punto a la vista' : focus.voice === 'mind' ? 'Mirar la mente' : 'La respiración', seconds: main - bodySeconds, cue: focus.cue, voice: focus.voice, role: 'focus', steps: steps(split + 1, practice.length, bodySeconds), eyesClosed: focus.eyesClosed });
-  phases.push({ kind: 'open_eyes', title: 'Para terminar', seconds: open, cue: 'Abre los ojos despacio. Mira alrededor. Cuando estés, tres respiraciones más siguiendo el círculo.', voice: 'closing', role: 'announce', steps: [], eyesClosed: false });
-  phases.push({ kind: 'closing_breaths', title: 'Tres respiraciones', seconds: CIRCLE_S, cue: 'Coge aire mientras el círculo crece y suéltalo mientras se encoge. Tres veces.', steps: [], eyesClosed: false, endVoice: pick(r, FAREWELLS) });
+  phases.push({ kind: 'breath', title: focus.voice === 'gaze' ? L.meditate.phaseGaze : focus.voice === 'mind' ? L.meditate.phaseMind : L.meditate.phaseBreath, seconds: main - bodySeconds, cue: focus.cue, voice: focus.voice, role: 'focus', steps: steps(split + 1, practice.length, bodySeconds), eyesClosed: focus.eyesClosed });
+  phases.push({ kind: 'open_eyes', title: L.meditate.phaseOpenEyes, seconds: open, cue: L.meditate.cueOpenEyes, voice: 'closing', role: 'announce', steps: [], eyesClosed: false });
+  phases.push({ kind: 'closing_breaths', title: L.meditate.phaseClosingBreaths, seconds: CIRCLE_S, cue: L.meditate.cueClosingBreaths, steps: [], eyesClosed: false, endVoice: pick(r, FAREWELLS) });
   return phases;
 }
 
@@ -395,14 +406,17 @@ export function setPrefs(db: Database, p: Partial<Prefs>): Prefs {
   return next;
 }
 
-export const FEELINGS: { value: number; label: string }[] = [
-  { value: 2, label: 'Más en calma' },
-  { value: 1, label: 'Algo más tranquilo' },
-  { value: 0, label: 'Igual' },
-  { value: -1, label: 'Algo inquieto' },
-  { value: -2, label: 'Peor que antes' },
+type FeelingKey = keyof typeof L.meditate.feelings;
+/** El número es lo que se guarda en la base; la etiqueta se lee del idioma vigente. */
+const feeling = (value: number, key: FeelingKey): { value: number; readonly label: string } => ({ value, get label() { return L.meditate.feelings[key]; } });
+export const FEELINGS: { value: number; readonly label: string }[] = [
+  feeling(2, 'calmer'),
+  feeling(1, 'calmish'),
+  feeling(0, 'same'),
+  feeling(-1, 'restless'),
+  feeling(-2, 'worse'),
 ];
 
 export function feelingLabel(v: number | null): string {
-  return FEELINGS.find((f) => f.value === v)?.label ?? 'Sin indicar';
+  return FEELINGS.find((f) => f.value === v)?.label ?? L.meditate.feelingNone;
 }

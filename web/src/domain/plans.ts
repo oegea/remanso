@@ -2,8 +2,10 @@
  * Planes «si–entonces» (intenciones de implementación) con revisión de utilidad
  * y recordatorios de refuerzo a 7 y 14 días (interventions.md §b.6).
  */
+import { words } from '../i18n/input';
 import type { Database } from '../db/sqlite';
 import { nowTs, parseDay, tsToDay } from './dates';
+import { L, fmt } from '../i18n';
 
 export type Id = number;
 
@@ -62,11 +64,10 @@ function map(r: Row): Plan {
 }
 
 /** Frases vagas que desactivan el efecto del plan (lista cerrada, spec §b.6). */
-const VAGUE = ['cuando pueda', 'algún día', 'algun dia', 'cuando tenga tiempo', 'si me apetece', 'cuando me acuerde', 'ya veré', 'ya vere'];
 
 export function isVague(situation: string): boolean {
   const s = situation.trim().toLowerCase();
-  return s === '' || VAGUE.some((v) => s.includes(v));
+  return s === '' || words('vague').some((v) => s.includes(v));
 }
 
 /** Crea el plan y, si se pide, los recordatorios de refuerzo a 7 y 14 días. */
@@ -82,7 +83,7 @@ export function create(db: Database, goalId: Id | null, actionId: Id | null, sit
       // Mismo INSERT que reminders.create (max_shows = 2), con referencia al plan.
       db.insert(
         'INSERT INTO reminders(title, due_at, repeat, ref_kind, ref_id, max_shows, created_at) VALUES (?1, ?2, NULL, ?3, ?4, 2, ?5)',
-        [`Plan: si ${situation.trim()} → ${response.trim()}`, at, 'plan', id, now],
+        [fmt(L.goals.planReminder, { situation: situation.trim(), response: response.trim() }), at, 'plan', id, now],
       );
     }
   }
@@ -131,12 +132,13 @@ export function delete_(db: Database, id: Id): void {
 export { delete_ as delete };
 
 export type Helpful = 'yes' | 'partly' | 'no' | 'not_used';
-export const HELPFUL: readonly (readonly [Helpful, string])[] = [
-  ['yes', 'Sí, me sirvió'],
-  ['partly', 'En parte'],
-  ['no', 'No'],
-  ['not_used', 'No se dio la situación'],
-];
+/** [clave, etiqueta]; la etiqueta se lee al usarla (el idioma puede cambiar). */
+function helpful(k: Helpful): readonly [Helpful, string] {
+  const pair = [k, ''] as [Helpful, string];
+  Object.defineProperty(pair, 1, { get: () => L.goals.helpful[k], enumerable: true });
+  return pair;
+}
+export const HELPFUL: readonly (readonly [Helpful, string])[] = [helpful('yes'), helpful('partly'), helpful('no'), helpful('not_used')];
 
 /**
  * Registra «¿Te sirvió este plan?». Devuelve `true` si conviene ofrecer archivarlo

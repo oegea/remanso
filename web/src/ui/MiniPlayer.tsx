@@ -10,6 +10,7 @@ import { sound, fmtRemaining } from '../audio/catalog';
 import { track, fmtSeconds } from '../audio/tracks';
 import { Icon } from './Icon';
 import { HELP } from '../text/help';
+import { L, fmt } from '../i18n';
 
 export function MiniPlayer({ raised }: { raised: boolean }) {
   const p = usePlayer();
@@ -37,7 +38,7 @@ export function MiniPlayer({ raised }: { raised: boolean }) {
         <Icon name="sound" className="t-muted" size={18} />
         <span className="grow" style={{ minWidth: 0 }}>
           <span className="ellipsis" style={{ display: 'block', fontWeight: 600 }}>{name}</span>
-          <span className="t-foot t-muted ellipsis num" style={{ display: 'block' }}>{p.status === 'paused' ? `${HELP.SOUNDS_PAUSED} · ${time}` : `${time}${remaining ? ` · ${HELP.SOUNDS_ENDS.replace('{t}', remaining)}` : ''}`}</span>
+          <span className="t-foot t-muted ellipsis num" style={{ display: 'block' }}>{p.status === 'paused' ? fmt(L.sounds.miniPaused, { time }) : remaining ? fmt(L.sounds.miniEnds, { time, t: remaining }) : time}</span>
         </span>
       </Link>
       <div className="mini-controls">

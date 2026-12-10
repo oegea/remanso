@@ -197,8 +197,14 @@ test.describe.serial('recorrido completo', () => {
     await page.getByRole('button', { name: 'Volver' }).last().click();
     await expect(page.getByText('hecha hoy', { exact: true }).first()).toBeVisible();
 
+    // Impulsos: entrar al recorrido y salir sin hacer nada no deja ningún episodio.
+    await go(page, 'Impulsos'); await page.getByRole('link', { name: 'Empezar ahora' }).click();
+    await page.getByRole('button', { name: 'Leer 20 minutos' }).click();
+    await page.getByRole('button', { name: 'Guardar y salir' }).click();
+    await expect(page.getByText(/Todavía no hay episodios/)).toBeVisible();
+
     // Impulso: recorrido completo.
-    await go(page, 'Impulso');
+    await go(page, 'Impulsos'); await page.getByRole('link', { name: 'Empezar ahora' }).click();
     await page.getByRole('button', { name: 'Leer 20 minutos' }).click();
     await expect(page.getByText('Para.')).toBeVisible();
     await page.getByRole('button', { name: 'Continuar' }).click();
@@ -218,7 +224,7 @@ test.describe.serial('recorrido completo', () => {
     await page.getByRole('button', { name: 'Volver' }).last().click();
 
     // Impulso: vía «respirar» con guía animada; desliz con daño → aviso en hoja (no en toast).
-    await go(page, 'Impulso');
+    await go(page, 'Impulsos'); await page.getByRole('link', { name: 'Empezar ahora' }).click();
     await page.getByRole('button', { name: 'Leer 20 minutos' }).click();
     await page.getByRole('button', { name: 'Continuar' }).click();
     await page.getByRole('button', { name: 'Omitir' }).click();
@@ -244,7 +250,7 @@ test.describe.serial('recorrido completo', () => {
     await deriv.getByRole('button', { name: 'Entendido' }).click();
     await page.getByRole('button', { name: /Un impulso no me hace peor persona/ }).click();
     await page.getByRole('button', { name: 'Terminar' }).click();
-    await page.getByRole('link', { name: 'Ver episodios anteriores' }).click();
+    await page.getByRole('button', { name: 'Volver' }).last().click();
     await expect(page.getByRole('heading', { name: 'Episodios de impulso' })).toBeVisible();
     await expect(page.locator('.list-item .episode')).toHaveCount(2);
     await page.locator('.list-item .episode').first().click();
@@ -339,7 +345,7 @@ test.describe.serial('recorrido completo', () => {
     await expect(page.getByRole('dialog')).toContainText('Comprar sellos; Llamar a Ana');
     await shot('18b-sesion-anterior');
     await page.getByRole('button', { name: 'Cerrar', exact: true }).click();
-    await go(page, 'Impulso'); await shot('19-impulso');
+    await go(page, 'Impulsos'); await shot('19-impulsos'); await page.getByRole('link', { name: 'Empezar ahora' }).click(); await shot('19-impulso');
     await page.getByRole('button', { name: 'Leer 20 minutos' }).click();
     await page.getByRole('button', { name: 'Continuar' }).click();
     await page.getByRole('button', { name: 'Omitir' }).click();
@@ -347,7 +353,8 @@ test.describe.serial('recorrido completo', () => {
     await page.getByRole('button', { name: /Respirar/ }).click(); await shot('19a-respirar-intro');
     await page.getByRole('button', { name: 'Empezar' }).click(); await shot('19b-respirar');
     await page.keyboard.press('Escape');
-    await go(page, 'Revisión'); await page.getByRole('button', { name: /Episodios y patrón de impulsos/ }).click(); await expect(page.getByRole('heading', { name: /Patrón de episodios/ })).toBeVisible(); await shot('19c-episodios');
+    // «Guardar y salir» vuelve a la portada de Impulsos, con el patrón y la lista.
+    await expect(page.getByRole('heading', { name: /Patrón de episodios/ })).toBeVisible(); await shot('19c-episodios');
     await page.getByRole('listitem').first().click(); await shot('19d-episodio');
     await page.keyboard.press('Escape');
     // Sonidos: tocar uno lo pone a sonar y aparece el minirreproductor; parar lo quita.

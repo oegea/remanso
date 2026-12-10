@@ -4,7 +4,8 @@
  * aquí devolvemos niveles normalizados y estados; la interfaz dibuja (SVG) o
  * usa los glifos de texto.
  */
-import { addDays, MONTHS_SHORT, parseDay, weekStart } from '../dates';
+import { addDays, fmtDateCompact, weekStart } from '../dates';
+import { L, fmt, num } from '../../i18n';
 
 /** Normaliza `values` a 0..1 tomando los últimos `width` valores. */
 function normalise(values: readonly number[], width: number): number[] {
@@ -31,7 +32,7 @@ export function sparklineText(values: readonly number[], width: number, glyphs: 
     .join('');
 }
 
-const fmtNum = (v: number) => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.trunc(v)) : v.toFixed(1).replace('.', ','));
+const fmtNum = (v: number) => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.trunc(v)) : num(v));
 
 export interface ProgressBar {
   /** Fracción 0..1 (recortada). */
@@ -49,11 +50,11 @@ export interface ProgressBar {
 export function progressBar(current: number, target: number, width: number, unit: string): ProgressBar {
   const ratio = target <= 0 ? 0 : Math.min(1, Math.max(0, current / target));
   const filled = Math.round(ratio * width);
-  const u = unit === '' ? '' : ` ${unit}`;
+  const q = (v: number) => (unit === '' ? fmtNum(v) : `${fmtNum(v)} ${unit}`);
   let text: string;
-  if (ratio >= 1) text = `${fmtNum(current)}${u} de ${fmtNum(target)}${u}`;
-  else if (ratio < 0.5) text = `llevas ${fmtNum(current)}${u} de ${fmtNum(target)}${u}`;
-  else text = `faltan ${fmtNum(target - current)}${u} de ${fmtNum(target)}${u}`;
+  if (ratio >= 1) text = fmt(L.goals.progressOf, { current: q(current), target: q(target) });
+  else if (ratio < 0.5) text = fmt(L.goals.progressSoFar, { current: q(current), target: q(target) });
+  else text = fmt(L.goals.progressLeft, { left: q(target - current), target: q(target) });
   return { ratio, filled, text };
 }
 
@@ -84,8 +85,7 @@ export function activityRows(done: ReadonlySet<string>, notDone: ReadonlySet<str
       const d = addDays(ws, i);
       days.push(d > today ? 'future' : done.has(d) ? 'done' : notDone.has(d) ? 'not' : 'blank');
     }
-    const wd = parseDay(ws)!;
-    rows.push({ label: `${wd.getDate()} ${MONTHS_SHORT[wd.getMonth()]}`, weekStart: ws, days });
+    rows.push({ label: fmtDateCompact(ws, ws), weekStart: ws, days });
   }
   return rows;
 }

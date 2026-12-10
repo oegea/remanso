@@ -8,6 +8,8 @@
  * tres pasadas: entre medio segundo y dos por intento), no este contador.
  */
 
+import { L, fmt } from '../i18n';
+
 export const FREE_TRIES = 3;
 export const MAX_WAIT_S = 300;
 const KEY = 'remanso.intentos';
@@ -63,7 +65,7 @@ export function clearFailures(): void {
 /** «27 s», «2 min», «2 min 5 s». */
 export function fmtWait(ms: number): string {
   const s = Math.max(1, Math.ceil(ms / 1000));
-  if (s < 60) return `${s} s`;
+  if (s < 60) return fmt(L.access.waitSeconds, { s });
   const m = Math.floor(s / 60), r = s % 60;
-  return r ? `${m} min ${r} s` : `${m} min`;
+  return r ? fmt(L.access.waitMinutesSeconds, { m, s: r }) : fmt(L.access.waitMinutes, { m });
 }

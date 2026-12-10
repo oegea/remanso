@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "nota": "Declarative catalogue of techniques. Sources and limits in docs/research/interventions.md and evidence-matrix.md. Figures come only from sources that were read.",
+  "tecnicas": [
+    {
+      "clave": "registro_conducta",
+      "nombre": "Recording the action",
+      "experimental": false,
+      "confianza": "High",
+      "finalidad": "Noting whether you did the action, at the time, with one gesture.",
+      "explicacion": "It means noting, with a single tap, whether you did the action you set yourself today. It seems like a small thing, but it’s one of the best-studied techniques: simply recording a behaviour makes it more likely to be repeated. In Remanso it’s the daily mark on each action, with no streaks or scores.",
+      "evidencia": [
+        "Harkin et al., 2016 (d+ = 0.40; recording a behaviour changes the behaviour)",
+        "Michie et al., 2009"
+      ],
+      "limites": "Small-to-moderate effect; almost always measured in supported interventions."
+    },
+    {
+      "clave": "meta_proceso",
+      "nombre": "Specific behavioural goal",
+      "experimental": false,
+      "confianza": "High",
+      "finalidad": "Framing the goal as a specific behaviour with a weekly frequency.",
+      "explicacion": "Instead of an outcome (“lose five kilos”), the goal is framed as something you do and that is up to you (“walk for half an hour, three times a week”). Specific goals with a weekly frequency work better than vague ones or ones that demand “every day”. It’s how Remanso asks you to define a goal’s actions.",
+      "evidencia": [
+        "Locke & Latham, 2002",
+        "Epton et al., 2017 (d = 0.34)"
+      ],
+      "limites": "Difficult goals only help if they are believed to be achievable; never “every day” by default."
+    },
+    {
+      "clave": "senal_contexto",
+      "nombre": "Context cue",
+      "experimental": false,
+      "confianza": "High",
+      "finalidad": "Linking the action to a stable moment, place or preceding action.",
+      "explicacion": "A habit forms when an action always follows the same cue: a moment, a place or something you already do (“after breakfast”). By repeating it there, the action ends up happening on its own. It takes weeks or months and varies a lot from person to person; skipping a day doesn’t undo it. That’s why each action in Remanso can have its own cue.",
+      "evidencia": [
+        "Lally et al., 2010",
+        "Wood & Neal, 2016",
+        "Gardner et al., 2012"
+      ],
+      "limites": "Automaticity takes weeks or months and varies a lot; skipping a day doesn’t undo it."
+    },
+    {
+      "clave": "plan_si_entonces",
+      "nombre": "If–then plan",
+      "experimental": false,
+      "confianza": "High",
+      "finalidad": "Handing the start of a behaviour over to a specific cue.",
+      "explicacion": "An if–then plan (implementation intention) is a sentence like “If [specific situation], then [specific action]”: “If I get home at 19:00, then I put on my trainers”. Deciding in advance when and where you’ll do something leaves getting started up to the situation, not to how you feel in the moment. It’s one of the techniques with the most research support. It works poorly if the situation is vague (“when I can”). In Remanso you write them in each goal’s Plans tab, and after 7 and 14 days you’re asked whether it helped.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (d = 0.65)",
+        "Sheeran, Listrom & Gollwitzer, 2025",
+        "Milkman et al., 2011 (date and time)"
+      ],
+      "limites": "It fails if the situation is vague (“when I can”); it doesn’t check whether you followed through."
+    },
+    {
+      "clave": "automaticidad_srbai",
+      "nombre": "Automaticity check (SRBAI)",
+      "experimental": false,
+      "confianza": "Moderate",
+      "finalidad": "Measuring whether an action is becoming a habit without counting consecutive days.",
+      "explicacion": "Four short questions to find out whether an action is starting to happen on its own, without having to think about it. It’s a measure, not a certificate: Remanso never declares that something “is now a habit”. You answer it from Review whenever you want to compare it with the previous time.",
+      "evidencia": [
+        "Gardner et al., 2012 (4 items, α ≥ 0.80)"
+      ],
+      "limites": "It’s a measure, not a threshold: the app doesn’t declare “it’s now a habit”."
+    },
+    {
+      "clave": "revision_semanal",
+      "nombre": "Weekly review",
+      "experimental": true,
+      "confianza": "Moderate",
+      "finalidad": "Looking at the week against the previous one and deciding on a small change.",
+      "explicacion": "Once a week, looking at what happened against the previous week and deciding on a small change. Comparing with your own past works as well as comparing with the goal, and nothing more is needed. There are no trials of weekly reviews of personal goals, so we mark it as experimental.",
+      "evidencia": [
+        "Harkin et al., 2016 (comparing with one’s own past)",
+        "Wrosch, Scheier & Miller, 2013"
+      ],
+      "limites": "No trials of weekly reviews of personal goals: experimental."
+    },
+    {
+      "clave": "nuevo_comienzo",
+      "nombre": "Picking up again after a break",
+      "experimental": true,
+      "confianza": "Moderate",
+      "finalidad": "Coming back without reproach; anchoring to a temporal landmark only after ≥ 14 days.",
+      "explicacion": "After a few days without opening the app, Remanso shows you what’s pending without reproach and lets you pick things up again, replan or close them. Some studies suggest that landmark dates (a Monday, a new month) help people make a fresh start, but the evidence is weak and a “reset” can harm someone who was doing well; that’s why it’s only suggested after a long break.",
+      "evidencia": [
+        "Dai, Milkman & Riis, 2014 (correlational)",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "Correlational evidence; a “reset” is harmful after good performance."
+    },
+    {
+      "clave": "revision_objetivo",
+      "nombre": "Goal review",
+      "experimental": false,
+      "confianza": "Moderate",
+      "finalidad": "Keeping, adjusting, pausing or closing, without judgement.",
+      "explicacion": "Every so often, deciding whether a goal is kept, adjusted, paused or closed. Letting go of a goal that no longer fits isn’t giving up: there is evidence that disengaging in time protects well-being. Remanso offers the review; the decision is always yours.",
+      "evidencia": [
+        "Kwasnicka et al., 2016",
+        "Wrosch et al., 2003"
+      ],
+      "limites": "It doesn’t advise giving up; closing is the person’s decision."
+    },
+    {
+      "clave": "entorno_checklist",
+      "nombre": "Changes to your surroundings",
+      "experimental": false,
+      "confianza": "High",
+      "finalidad": "Changing the situation beforehand beats resisting in the moment.",
+      "explicacion": "Changing the situation before the urge appears (leaving your phone in another room, not keeping at home what you don’t want to have) works better than resisting in the moment. When preparing the urges module you can note what changes you’ve made to your surroundings, and Remanso reminds you of them when you review the pattern.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016",
+        "Carter & Tiffany, 1999 (cue reactivity, d = 0.92)"
+      ],
+      "limites": "It depends on what the person is able to change in their surroundings."
+    },
+    {
+      "clave": "pausa_stop",
+      "nombre": "STOP pause",
+      "experimental": false,
+      "confianza": "Moderate",
+      "finalidad": "Breaking autopilot in the first few seconds of an urge.",
+      "explicacion": "Four steps for the first few seconds of an urge: stop, take a step back, notice what you feel and where, and only then decide. It comes from the skills of dialectical behaviour therapy; as stand-alone self-help it has preliminary support, not trials. It’s the first step of every episode in Remanso.",
+      "evidencia": [
+        "Valentine et al., 2015 (review; preliminary support)",
+        "Linehan et al., 2015"
+      ],
+      "limites": "No trials as stand-alone self-help.",
+      "pasos": [
+        "Stop.",
+        "Take a step back.",
+        "What do you notice, and where do you notice it?",
+        "Then you decide."
+      ]
+    },
+    {
+      "clave": "surfear_impulso",
+      "nombre": "Urge surfing",
+      "experimental": false,
+      "confianza": "Moderate",
+      "finalidad": "Observing the urge without acting on it or suppressing it.",
+      "explicacion": "Observing the urge as if it were a wave, without obeying it and without trying to push it away: where you feel it, what shape it has, how it rises and falls. In one trial, those who practised it used less even though the urge didn’t go down. That’s what matters: it isn’t about making it disappear, but about not acting on autopilot.",
+      "evidencia": [
+        "Bowen & Marlatt, 2009 (RCT N = 123: less use without the urge going down)",
+        "Tapper, 2018"
+      ],
+      "limites": "The intensity may not go down; brief practices (adverse events in long meditation, Farias et al., 2020).",
+      "pasos": [
+        "Notice the urge. You don’t have to do anything with it.",
+        "Where do you feel it in your body? What shape does it have: pressure, heat, restlessness?",
+        "Breathe and watch it like a wave: it may rise and fall. Your job is to watch it, not obey it.",
+        "It may not go down. What you’re training is not acting on autopilot."
+      ]
+    },
+    {
+      "clave": "respiracion_lenta",
+      "nombre": "Slow breathing",
+      "experimental": false,
+      "confianza": "Moderate",
+      "finalidad": "Reducing physiological arousal for a few minutes.",
+      "explicacion": "Breathing more slowly than usual, about four seconds in and six out, for three to five minutes. It measurably reduces the body’s arousal; what hasn’t been shown is that it changes a behaviour on its own. In Remanso a circle sets the pace. If you feel dizzy, go back to breathing normally.",
+      "evidencia": [
+        "Laborde et al., 2022 (meta-analysis, k = 223, on slow breathing)"
+      ],
+      "limites": "Physiological effect; no behavioural self-help trials.",
+      "pasos": [
+        "Four seconds in, six out.",
+        "Repeat for three to five minutes, without forcing it.",
+        "If you feel dizzy, breathe normally."
+      ]
+    },
+    {
+      "clave": "distraccion_concreta",
+      "nombre": "Change place or do something else",
+      "experimental": false,
+      "confianza": "Moderate",
+      "finalidad": "Leaving the situation with an alternative chosen in advance.",
+      "explicacion": "Leaving the situation and doing something else chosen in advance: washing your face, stepping out onto the balcony, calling someone. It works much better if the alternative is decided before the urge arrives; that’s why it’s prepared calmly and then offered as a path.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016 (situation modification)"
+      ],
+      "limites": "Works better with specific alternatives prepared beforehand."
+    },
+    {
+      "clave": "espera_activa",
+      "nombre": "Active waiting with reappraisal and future self",
+      "experimental": false,
+      "confianza": "Moderate",
+      "finalidad": "Putting time with some content between the urge and the action.",
+      "explicacion": "Putting time between the urge and the action, but with some content: thinking about how you’ll feel in an hour or next week, or looking for another way of reading what’s happening. In studies, thinking about the consequences and imagining the future reduce craving. There’s no optimal length of time; ten minutes is a convention, and the craving may not go down.",
+      "evidencia": [
+        "Kober et al., 2010 (thinking about consequences reduces craving)",
+        "Colton et al., 2024 (g = 0.55 imagining the future)",
+        "Lundahl & Greenwald, 2016 (craving still high at 30 min)"
+      ],
+      "limites": "There’s no optimal waiting time; 10 min is a practical convention; the craving may not go down.",
+      "pasos": [
+        "If I do it now, how will I feel in an hour? And next week?",
+        "What other way is there of reading what’s happening?"
+      ]
+    },
+    {
+      "clave": "respuesta_competidora",
+      "nombre": "Competing response",
+      "experimental": false,
+      "confianza": "High",
+      "finalidad": "Replacing a motor habit with an incompatible movement.",
+      "explicacion": "For body-focused habits (biting your nails, picking your skin or pulling your hair): replacing the movement with an incompatible one, such as making a fist or pressing your hands together for a few seconds. It has good support for that kind of habit; it doesn’t work for more complex behaviours.",
+      "evidencia": [
+        "Bate et al., 2011 (d = 0.80)",
+        "Moritz et al., 2023 (N = 334, d ≈ 0.5)"
+      ],
+      "limites": "For motor habits (nails, skin, hair); not for complex behaviours."
+    },
+    {
+      "clave": "pantalla_desliz",
+      "nombre": "After a lapse",
+      "experimental": false,
+      "confianza": "Moderate",
+      "finalidad": "Recording without guilt and drawing out a cue for next time.",
+      "explicacion": "What appears when you mark that you did do what you wanted to avoid. A lapse is information: what came before, what you can do differently next time and, if you feel guilty, a sentence to let it go. Guilt doesn’t help you get back on track; looking at what happened does.",
+      "evidencia": [
+        "Witkiewitz & Marlatt, 2004",
+        "Sirois, Kitner & Hirsch, 2015",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "Self-compassion has correlational evidence; the wording itself is well grounded."
+    },
+    {
+      "clave": "cierre_del_dia",
+      "nombre": "End of the day",
+      "experimental": false,
+      "confianza": "Moderate",
+      "finalidad": "The day’s events, one thing that worked and what’s pending, in writing.",
+      "explicacion": "A few questions at the end of the day: what happened, what worked and what’s still pending, in writing. Writing down what’s pending helped people fall asleep sooner in one small trial. You turn it on in Settings and answer it from Review, with no obligation to answer everything.",
+      "evidencia": [
+        "Scullin et al., 2018 (to-do list: sleep latency 15.8 vs 25.1 min, d = 0.63)",
+        "Seligman et al., 2005"
+      ],
+      "limites": "A single small trial for the effect on sleep."
+    },
+    {
+      "clave": "apertura_del_dia",
+      "nombre": "Start of the day",
+      "experimental": true,
+      "confianza": "Low",
+      "finalidad": "Choosing a priority and anticipating an obstacle.",
+      "explicacion": "At the start of the day, choosing a priority and anticipating an obstacle. It rests on the logic of if–then plans, but there are no direct trials of “morning intentions”; that’s why it’s experimental.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (for the if–then component)"
+      ],
+      "limites": "No direct trials of “morning intentions”."
+    },
+    {
+      "clave": "tres_cosas_buenas",
+      "nombre": "One thing that went well",
+      "experimental": false,
+      "confianza": "Low",
+      "finalidad": "Describing something that went well and what made it possible.",
+      "explicacion": "Describing something that went well and what made it possible. The effects are small, and the key is to describe, not analyse. It’s part of the end of the day.",
+      "evidencia": [
+        "Seligman et al., 2005",
+        "Cregg & Cheavens, 2021 (small effects)"
+      ],
+      "limites": "Small effects; describe, don’t analyse (Lyubomirsky et al., 2006)."
+    },
+    {
+      "clave": "escritura_expresiva",
+      "nombre": "Writing about something difficult",
+      "experimental": true,
+      "confianza": "Low",
+      "finalidad": "Writing for 15–20 minutes about something weighing on you, three or four times.",
+      "explicacion": "Writing for 15 or 20 minutes, three or four times, about something that weighs on you. In the long run it may help; straight afterwards it usually increases distress. It isn’t for serious trauma without support. In Remanso it’s a kind of diary entry that you choose.",
+      "evidencia": [
+        "Smyth, 1998 (d = 0.47; immediate distress d = 0.84)",
+        "Frattaroli, 2006 (r = 0.075)"
+      ],
+      "limites": "It can increase distress in the short term; not for trauma without support."
+    },
+    {
+      "clave": "revision_aplazamientos",
+      "nombre": "Task postponed several times",
+      "experimental": false,
+      "confianza": "Moderate",
+      "finalidad": "Looking, without guilt, at what makes a task difficult.",
+      "explicacion": "When a task has been postponed three times, Remanso offers you a minute to look at what makes it difficult, without guilt: is it too big? Is it poorly defined? Does it no longer matter? Postponing usually says something about the task, not about you. The threshold of three is a design decision.",
+      "evidencia": [
+        "Steel, 2007",
+        "Sirois & Pychyl, 2013",
+        "Wohl, Pychyl & Bennett, 2010"
+      ],
+      "limites": "The threshold of three postponements is a design decision, not a figure from the literature."
+    },
+    {
+      "clave": "diario_sueno",
+      "nombre": "Sleep diary and regularity",
+      "experimental": false,
+      "confianza": "High",
+      "finalidad": "Recording when you go to bed and get up; looking at regularity.",
+      "explicacion": "Noting what time you go to bed and get up and looking at regularity, which matters more than it seems. No sleep scores or stages: an app like this can’t measure those.",
+      "evidencia": [
+        "Carney et al., 2012 (Consensus Sleep Diary)",
+        "Phillips et al., 2017",
+        "Windred et al., 2024"
+      ],
+      "limites": "No sleep scores or stages; sleep restriction is a clinical technique."
+    },
+    {
+      "clave": "recordatorio_accionable",
+      "nombre": "Reminder as a cue",
+      "experimental": false,
+      "confianza": "Moderate",
+      "finalidad": "Weekly reminders, chosen by the person, with the exact wording of the plan.",
+      "explicacion": "Reminders work best when they are few, chosen by you and say exactly what to do (the exact wording of your plan). A daily reminder doesn’t work better than a weekly one, and the effect wears off within weeks. That’s why Remanso doesn’t repeat the same reminder more than twice.",
+      "evidencia": [
+        "Thakkar et al., 2016 (OR 2.11)",
+        "Pop-Eleches et al., 2011 (weekly better than daily)",
+        "Klasnja et al., 2019 (the effect decays)"
+      ],
+      "limites": "Habituation within weeks; the same reminder isn’t repeated more than twice."
+    }
+  ]
+}

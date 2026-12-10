@@ -16,7 +16,7 @@ navegador (IndexedDB) y se pueden descargar y restaurar como un archivo `.remans
 | Sin conexión | `vite-plugin-pwa` sirve la propia aplicación; `vercel.json` añade CSP estricta (`connect-src 'self'`) | Imposible enviar datos fuera aunque hubiera un error |
 
 Decisiones de diseño: `DESIGN.md`. Reglas conductuales y de seguridad: las mismas de
-`../docs/research/` (los textos se generan de `../src/text.rs` con `../tools/port_texts.py`).
+`../docs/research/`. Los textos viven en `src/text/` y se editan aquí (la versión de terminal está obsoleta, ADR-027).
 
 ## Desarrollo
 

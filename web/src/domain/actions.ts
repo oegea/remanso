@@ -6,6 +6,8 @@
  */
 import type { Database } from '../db/sqlite';
 import { addDays, nowTs, weekStart, weekdayIndex } from './dates';
+import { L, plural } from '../i18n';
+import { words } from '../i18n/input';
 import { describe as ruleDescribe, parseHuman as ruleParseHuman, weekdays as ruleWeekdays } from './recurrence';
 
 export type Id = number;
@@ -49,8 +51,10 @@ function toStorage(s: Schedule): string {
 function parseHuman(s: string): Schedule | null {
   const t = s.trim().toLowerCase();
   if (t === '') return null;
-  const m = /^(\d+)\D/.exec(t);
-  if (m && (t.includes('semana') || t.includes('/s'))) {
+  // «3 veces por semana», «3/s», «3 times a week», «週3回».
+  // La cifra va delante («cada 2 semanas» no es esto), salvo en japonés y chino.
+  const m = /^(\d+)\D/.exec(t) ?? (/[\u3040-\u30ff\u3400-\u9fff]/.test(t) ? /(\d+)/.exec(t) : null);
+  if (m && words('perWeek').some((w) => t.includes(w))) {
     const n = Number(m[1]);
     return n >= 1 && n <= 7 ? { kind: 'per_week', n } : null;
   }
@@ -71,11 +75,11 @@ function parseHuman(s: string): Schedule | null {
 function describe(s: Schedule): string {
   switch (s.kind) {
     case 'daily':
-      return 'cada día';
+      return L.tasks.recur.daily;
     case 'weekdays':
       return ruleDescribe(ruleWeekdays(s.days));
     case 'per_week':
-      return s.n === 1 ? '1 vez por semana' : `${s.n} veces por semana`;
+      return plural(s.n, L.goals.timesPerWeek);
   }
 }
 

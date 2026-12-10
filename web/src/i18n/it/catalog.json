@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "nota": "Catalogo dichiarativo delle tecniche. Provenienza e limiti in docs/research/interventions.md ed evidence-matrix.md. Le cifre provengono solo da fonti lette.",
+  "tecnicas": [
+    {
+      "clave": "registro_conducta",
+      "nombre": "Registrazione dell'azione",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Annotare se l'azione è stata fatta, sul momento, con un gesto.",
+      "explicacion": "Consiste nell'annotare, con un solo tocco, se oggi hai fatto l'azione che ti eri proposto. Sembra poca cosa, ma è tra le tecniche meglio studiate: il semplice fatto di registrare un comportamento rende più probabile che si ripeta. In Remanso è il segno quotidiano di ogni azione, senza serie di giorni consecutivi né punteggi.",
+      "evidencia": [
+        "Harkin et al., 2016 (d+ = 0,40; registrare il comportamento cambia il comportamento)",
+        "Michie et al., 2009"
+      ],
+      "limites": "Effetto piccolo-moderato; misurato quasi sempre in interventi con supporto."
+    },
+    {
+      "clave": "meta_proceso",
+      "nombre": "Obiettivo comportamentale specifico",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Formulare l'obiettivo come comportamento concreto con frequenza settimanale.",
+      "explicacion": "Invece di un risultato («perdere cinque chili»), l'obiettivo si formula come qualcosa che fai e che dipende da te («camminare mezz'ora, tre volte a settimana»). Gli obiettivi concreti e con frequenza settimanale funzionano meglio di quelli vaghi o di quelli che pretendono «tutti i giorni». È il modo in cui Remanso ti chiede di definire le azioni di un obiettivo.",
+      "evidencia": [
+        "Locke & Latham, 2002",
+        "Epton et al., 2017 (d = 0,34)"
+      ],
+      "limites": "Gli obiettivi difficili aiutano solo se li si ritiene raggiungibili; mai «tutti i giorni» come impostazione predefinita."
+    },
+    {
+      "clave": "senal_contexto",
+      "nombre": "Segnale di contesto",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Associare l'azione a un momento, a un luogo o a un'azione precedente stabile.",
+      "explicacion": "Un'abitudine si forma quando un'azione segue sempre lo stesso segnale: un momento, un luogo o qualcosa che fai già («dopo colazione»). Ripetendola lì, l'azione finisce per venire da sé. Ci vogliono settimane o mesi e varia molto da una persona all'altra; saltare un giorno non la cancella. Per questo ogni azione in Remanso può avere il suo segnale.",
+      "evidencia": [
+        "Lally et al., 2010",
+        "Wood & Neal, 2016",
+        "Gardner et al., 2012"
+      ],
+      "limites": "L'automatizzazione richiede settimane o mesi e varia molto; saltare un giorno non la cancella."
+    },
+    {
+      "clave": "plan_si_entonces",
+      "nombre": "Piano se–allora",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Affidare l'avvio di un comportamento a un segnale concreto.",
+      "explicacion": "Un piano se–allora (in letteratura, «intenzione di implementazione») è una frase del tipo «Se [situazione concreta], allora [azione concreta]»: «Se arrivo a casa alle 19:00, allora mi metto le scarpe da ginnastica». Decidere in anticipo quando e dove farai qualcosa lascia l'avvio nelle mani della situazione, non della voglia del momento. È una delle tecniche con più sostegno nella ricerca. Funziona male se la situazione è vaga («quando posso»). In Remanso si scrivono nella scheda Piani di ogni obiettivo, e dopo 7 e 14 giorni ti viene chiesto se è servito.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (d = 0,65)",
+        "Sheeran, Listrom & Gollwitzer, 2025",
+        "Milkman et al., 2011 (data e ora)"
+      ],
+      "limites": "Fallisce se la situazione è vaga («quando posso»); non verifica se viene rispettato."
+    },
+    {
+      "clave": "automaticidad_srbai",
+      "nombre": "Verifica dell'automaticità (SRBAI)",
+      "experimental": false,
+      "confianza": "Media",
+      "finalidad": "Misurare se un'azione diventa abitudine senza contare i giorni di fila.",
+      "explicacion": "Quattro brevi domande per capire se un'azione comincia a venire da sé, senza doverci pensare. È una misura, non un diploma: Remanso non dichiara mai che qualcosa «è ormai un'abitudine». Si risponde da Revisione quando vuoi confrontarla con la volta precedente.",
+      "evidencia": [
+        "Gardner et al., 2012 (4 item, α ≥ 0,80)"
+      ],
+      "limites": "È una misura, non una soglia: l'app non dichiara «è ormai un'abitudine»."
+    },
+    {
+      "clave": "revision_semanal",
+      "nombre": "Revisione settimanale",
+      "experimental": true,
+      "confianza": "Media",
+      "finalidad": "Guardare la settimana rispetto alla precedente e decidere un piccolo cambiamento.",
+      "explicacion": "Una volta a settimana, guardare ciò che è successo rispetto alla settimana precedente e decidere un piccolo cambiamento. Confrontarsi con il proprio passato funziona bene quanto confrontarsi con l'obiettivo, e non serve altro. Non ci sono studi clinici sulle revisioni settimanali di obiettivi personali, per questo la segnaliamo come sperimentale.",
+      "evidencia": [
+        "Harkin et al., 2016 (confronto con il proprio passato)",
+        "Wrosch, Scheier & Miller, 2013"
+      ],
+      "limites": "Nessuno studio clinico sulla revisione settimanale di obiettivi personali: sperimentale."
+    },
+    {
+      "clave": "nuevo_comienzo",
+      "nombre": "Riprendere dopo un'assenza",
+      "experimental": true,
+      "confianza": "Media",
+      "finalidad": "Tornare senza rimproveri; agganciarsi a una data simbolica solo dopo ≥ 14 giorni.",
+      "explicacion": "Dopo qualche giorno senza aprire l'applicazione, Remanso ti mostra ciò che è in sospeso senza rimproveri e ti lascia riprendere, ripianificare o chiudere. Alcuni studi suggeriscono che le date simboliche (un lunedì, un nuovo mese) aiutino a ricominciare, ma l'evidenza è debole e un «nuovo inizio» può danneggiare chi stava andando bene; per questo viene suggerito solo dopo un'assenza lunga.",
+      "evidencia": [
+        "Dai, Milkman & Riis, 2014 (correlazionale)",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "Evidenza correlazionale; un «nuovo inizio» danneggia dopo un buon rendimento."
+    },
+    {
+      "clave": "revision_objetivo",
+      "nombre": "Revisione dell'obiettivo",
+      "experimental": false,
+      "confianza": "Media",
+      "finalidad": "Mantenere, regolare, mettere in pausa o chiudere senza giudizi.",
+      "explicacion": "Di tanto in tanto, decidere se un obiettivo si mantiene, si regola, si mette in pausa o si chiude. Lasciare un obiettivo che non va più bene non è arrendersi: ci sono evidenze che staccarsene al momento giusto protegga il benessere. Remanso offre la revisione; la decisione è sempre tua.",
+      "evidencia": [
+        "Kwasnicka et al., 2016",
+        "Wrosch et al., 2003"
+      ],
+      "limites": "Non consiglia di abbandonare; chiudere è una decisione della persona."
+    },
+    {
+      "clave": "entorno_checklist",
+      "nombre": "Cambiamenti nell'ambiente",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Cambiare la situazione prima funziona meglio che resistere sul momento.",
+      "explicacion": "Cambiare la situazione prima che arrivi l'impulso (lasciare il telefono in un'altra stanza, non tenere in casa ciò che non vuoi consumare) funziona meglio che resistere sul momento. Nella preparazione del modulo degli impulsi puoi annotare quali cambiamenti hai fatto nel tuo ambiente, e Remanso te li ricorda quando rivedi l'andamento.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016",
+        "Carter & Tiffany, 1999 (reattività ai segnali, d = 0,92)"
+      ],
+      "limites": "Dipende da ciò che la persona può cambiare nel proprio ambiente."
+    },
+    {
+      "clave": "pausa_stop",
+      "nombre": "Pausa STOP",
+      "experimental": false,
+      "confianza": "Media",
+      "finalidad": "Interrompere l'automatismo nei primi secondi di un impulso.",
+      "explicacion": "Quattro passi per i primi secondi di un impulso: fermarsi, fare un passo indietro, notare che cosa senti e dove, e solo dopo decidere. Viene dalle abilità della terapia dialettico-comportamentale; come auto-aiuto da solo c'è un sostegno preliminare, non studi clinici. È il primo passo di ogni episodio in Remanso.",
+      "evidencia": [
+        "Valentine et al., 2015 (revisione; sostegno preliminare)",
+        "Linehan et al., 2015"
+      ],
+      "limites": "Nessuno studio clinico come auto-aiuto da solo.",
+      "pasos": [
+        "Fermati.",
+        "Un passo indietro.",
+        "Che cosa noti, dove lo senti?",
+        "Poi decidi."
+      ]
+    },
+    {
+      "clave": "surfear_impulso",
+      "nombre": "Cavalcare l'onda dell'impulso",
+      "experimental": false,
+      "confianza": "Media",
+      "finalidad": "Osservare l'impulso senza agire e senza sopprimerlo.",
+      "explicacion": "Osservare l'impulso come se fosse un'onda (in inglese «urge surfing»), senza obbedirgli e senza cercare di scacciarlo: dove lo senti, che forma ha, come sale e scende. In uno studio clinico, chi l'ha praticato ha consumato meno anche se la spinta non calava. È questo che conta: non si tratta di farlo sparire, ma di non agire in automatico.",
+      "evidencia": [
+        "Bowen & Marlatt, 2009 (RCT N = 123: meno consumo senza che la spinta calasse)",
+        "Tapper, 2018"
+      ],
+      "limites": "L'intensità potrebbe non calare; pratiche brevi (eventi avversi nella meditazione lunga, Farias et al., 2020).",
+      "pasos": [
+        "Nota l'impulso. Non devi farci niente.",
+        "Dove lo senti nel corpo? Che forma ha: pressione, calore, inquietudine?",
+        "Respira e guardalo come un'onda: può salire e scendere. Il tuo compito è guardarlo, non obbedirgli.",
+        "Potrebbe non calare. Ciò che alleni è non agire in automatico."
+      ]
+    },
+    {
+      "clave": "respiracion_lenta",
+      "nombre": "Respirazione lenta",
+      "experimental": false,
+      "confianza": "Media",
+      "finalidad": "Ridurre l'attivazione fisiologica per qualche minuto.",
+      "explicacion": "Respirare più lentamente del solito, circa quattro secondi inspirando e sei espirando, per tre-cinque minuti. Riduce l'attivazione del corpo in modo misurabile; ciò che non è dimostrato è che cambi un comportamento da sola. In Remanso un cerchio ti dà il ritmo. Se ti gira la testa, torna a respirare normalmente.",
+      "evidencia": [
+        "Laborde et al., 2022 (metanalisi k = 223 sulla respirazione lenta)"
+      ],
+      "limites": "Effetto fisiologico; nessuno studio comportamentale di auto-aiuto.",
+      "pasos": [
+        "Quattro secondi dentro, sei fuori.",
+        "Ripeti per tre-cinque minuti, senza forzare.",
+        "Se ti gira la testa, respira normalmente."
+      ]
+    },
+    {
+      "clave": "distraccion_concreta",
+      "nombre": "Cambiare posto o fare altro",
+      "experimental": false,
+      "confianza": "Media",
+      "finalidad": "Uscire dalla situazione con un'alternativa scelta in anticipo.",
+      "explicacion": "Uscire dalla situazione e fare un'altra cosa scelta in anticipo: lavarti la faccia, uscire sul balcone, chiamare qualcuno. Funziona molto meglio se l'alternativa è decisa prima che arrivi l'impulso; per questo si prepara con calma e poi viene offerta come una via.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016 (modifica della situazione)"
+      ],
+      "limites": "Funziona meglio con alternative concrete preparate prima."
+    },
+    {
+      "clave": "espera_activa",
+      "nombre": "Attesa attiva con rivalutazione e immagine futura",
+      "experimental": false,
+      "confianza": "Media",
+      "finalidad": "Mettere tempo, con un contenuto, tra l'impulso e l'azione.",
+      "explicacion": "Mettere tempo tra l'impulso e l'azione, ma con un contenuto: pensare a come starai tra un'ora o la settimana prossima, o cercare un'altra lettura di ciò che succede. Pensare alle conseguenze e immaginare il futuro riducono il desiderio negli studi. Non esiste un tempo ottimale; dieci minuti sono una convenzione, e il desiderio può non calare.",
+      "evidencia": [
+        "Kober et al., 2010 (pensare alle conseguenze riduce il craving)",
+        "Colton et al., 2024 (g = 0,55 immaginare il futuro)",
+        "Lundahl & Greenwald, 2016 (il desiderio resta alto dopo 30 min)"
+      ],
+      "limites": "Non c'è una durata ottimale di attesa; 10 min sono una convenzione pratica; il desiderio può non calare.",
+      "pasos": [
+        "Se lo faccio adesso, come starò tra un'ora? E la settimana prossima?",
+        "Che altra lettura c'è di quello che sta succedendo?"
+      ]
+    },
+    {
+      "clave": "respuesta_competidora",
+      "nombre": "Risposta incompatibile",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Sostituire un'abitudine motoria con un gesto incompatibile.",
+      "explicacion": "Per le abitudini del corpo (mangiarsi le unghie, toccarsi la pelle o i capelli): sostituire il gesto con un altro incompatibile, come stringere il pugno o premere le mani tra loro per qualche secondo. Ha un buon sostegno per questo tipo di abitudini; non serve per comportamenti più complessi.",
+      "evidencia": [
+        "Bate et al., 2011 (d = 0,80)",
+        "Moritz et al., 2023 (N = 334, d ≈ 0,5)"
+      ],
+      "limites": "Per abitudini motorie (unghie, pelle, capelli); non per comportamenti complessi."
+    },
+    {
+      "clave": "pantalla_desliz",
+      "nombre": "Dopo un passo falso",
+      "experimental": false,
+      "confianza": "Media",
+      "finalidad": "Registrare senza colpa e ricavarne un segnale per la prossima volta.",
+      "explicacion": "Ciò che compare quando segni che hai fatto proprio ciò che volevi evitare. Un passo falso è un dato: che cosa c'era prima, che cosa puoi fare diversamente la prossima volta e, se senti senso di colpa, una frase per lasciarlo andare. La colpa non aiuta a riprendere; guardare ciò che è successo, sì.",
+      "evidencia": [
+        "Witkiewitz & Marlatt, 2004",
+        "Sirois, Kitner & Hirsch, 2015",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "L'autocompassione ha evidenze correlazionali; la formulazione invece è ben fondata."
+    },
+    {
+      "clave": "cierre_del_dia",
+      "nombre": "Chiusura della giornata",
+      "experimental": false,
+      "confianza": "Media",
+      "finalidad": "I fatti della giornata, una cosa che ha funzionato e le cose da fare per iscritto.",
+      "explicacion": "Qualche domanda a fine giornata: che cosa è successo, che cosa ha funzionato e che cosa resta da fare, per iscritto. Mettere per iscritto le cose da fare ha aiutato ad addormentarsi prima in un piccolo studio clinico. Si attiva in Impostazioni e si risponde da Revisione, senza l'obbligo di rispondere a tutto.",
+      "evidencia": [
+        "Scullin et al., 2018 (lista delle cose da fare: latenza del sonno 15,8 vs 25,1 min, d = 0,63)",
+        "Seligman et al., 2005"
+      ],
+      "limites": "Un solo piccolo studio clinico per l'effetto sul sonno."
+    },
+    {
+      "clave": "apertura_del_dia",
+      "nombre": "Apertura della giornata",
+      "experimental": true,
+      "confianza": "Bassa",
+      "finalidad": "Scegliere una priorità e anticipare un ostacolo.",
+      "explicacion": "All'inizio della giornata, scegliere una priorità e anticipare un ostacolo. Si basa sulla logica dei piani se–allora, ma non ci sono studi clinici diretti sulle «intenzioni del mattino»; per questo è sperimentale.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (per la componente se–allora)"
+      ],
+      "limites": "Nessuno studio clinico diretto sulle «intenzioni del mattino»."
+    },
+    {
+      "clave": "tres_cosas_buenas",
+      "nombre": "Una cosa che è andata bene",
+      "experimental": false,
+      "confianza": "Bassa",
+      "finalidad": "Descrivere qualcosa che è andato bene e che cosa l'ha reso possibile.",
+      "explicacion": "Descrivere qualcosa che è andato bene e che cosa l'ha reso possibile. Gli effetti sono piccoli, e la chiave sta nel descrivere, non nell'analizzare. Fa parte della chiusura della giornata.",
+      "evidencia": [
+        "Seligman et al., 2005",
+        "Cregg & Cheavens, 2021 (effetti piccoli)"
+      ],
+      "limites": "Effetti piccoli; descrivere, non analizzare (Lyubomirsky et al., 2006)."
+    },
+    {
+      "clave": "escritura_expresiva",
+      "nombre": "Scrivere di qualcosa di difficile",
+      "experimental": true,
+      "confianza": "Bassa",
+      "finalidad": "Scrivere 15–20 minuti su qualcosa che pesa, tre o quattro volte.",
+      "explicacion": "Scrivere per 15 o 20 minuti, tre o quattro volte, su qualcosa che pesa (la cosiddetta scrittura espressiva). A lungo termine può aiutare; subito dopo di solito il disagio aumenta. Non è adatta a traumi gravi senza il supporto di un professionista. In Remanso è un tipo di voce del diario che scegli tu.",
+      "evidencia": [
+        "Smyth, 1998 (d = 0,47; disagio immediato d = 0,84)",
+        "Frattaroli, 2006 (r = 0,075)"
+      ],
+      "limites": "Può aumentare il disagio a breve termine; non per traumi senza supporto."
+    },
+    {
+      "clave": "revision_aplazamientos",
+      "nombre": "Attività rimandata più volte",
+      "experimental": false,
+      "confianza": "Media",
+      "finalidad": "Rivedere senza colpa che cosa rende difficile un'attività.",
+      "explicacion": "Quando un'attività è stata rimandata tre volte, Remanso offre un minuto per guardare che cosa la rende difficile, senza colpa: è troppo grande? È definita male? Non è più importante? Rimandare di solito dice qualcosa sull'attività, non su di te. La soglia di tre è una scelta di progettazione.",
+      "evidencia": [
+        "Steel, 2007",
+        "Sirois & Pychyl, 2013",
+        "Wohl, Pychyl & Bennett, 2010"
+      ],
+      "limites": "La soglia di tre rinvii è una scelta di progettazione, non un dato della letteratura."
+    },
+    {
+      "clave": "diario_sueno",
+      "nombre": "Diario del sonno e regolarità",
+      "experimental": false,
+      "confianza": "Alta",
+      "finalidad": "Registrare gli orari in cui vai a letto e ti alzi; guardare la regolarità.",
+      "explicacion": "Annotare a che ora vai a letto e ti alzi e guardare la regolarità, che conta più di quanto sembri. Senza punteggi del sonno né fasi: questo un'applicazione come questa non lo può misurare.",
+      "evidencia": [
+        "Carney et al., 2012 (Consensus Sleep Diary)",
+        "Phillips et al., 2017",
+        "Windred et al., 2024"
+      ],
+      "limites": "Senza punteggi del sonno né fasi; la restrizione del sonno è un intervento clinico."
+    },
+    {
+      "clave": "recordatorio_accionable",
+      "nombre": "Promemoria come segnale",
+      "experimental": false,
+      "confianza": "Media",
+      "finalidad": "Avvisi settimanali, scelti dalla persona, con il testo letterale del piano.",
+      "explicacion": "Gli avvisi funzionano meglio quando sono pochi, scelti da te e dicono esattamente che cosa fare (il testo letterale del tuo piano). Un avviso quotidiano non funziona meglio di uno settimanale, e l'effetto si consuma in poche settimane. Per questo Remanso non ripete uno stesso avviso più di due volte.",
+      "evidencia": [
+        "Thakkar et al., 2016 (OR 2,11)",
+        "Pop-Eleches et al., 2011 (settimanale meglio che quotidiano)",
+        "Klasnja et al., 2019 (l'effetto si attenua)"
+      ],
+      "limites": "Assuefazione in poche settimane; uno stesso avviso non si ripete più di due volte."
+    }
+  ]
+}

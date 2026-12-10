@@ -94,13 +94,28 @@
 
 /* Hoy */
 .today-date { padding: var(--sp-8) 0 var(--sp-4); }
-.fab {
-  position: fixed; right: var(--gutter); bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 7;
-  min-height: 52px; padding: 0 var(--sp-6); border-radius: var(--r-pill);
-  background: var(--bg-raised); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-sheet);
-  display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: 600;
+
+/* Atajos de Hoy: fila con desplazamiento horizontal; la última baldosa asoma por el borde. */
+.shortcuts {
+  display: flex; gap: var(--sp-2); overflow-x: auto; scroll-snap-type: x proximity;
+  margin: var(--sp-1) calc(-1 * var(--gutter)) 0; padding: 2px var(--gutter);
+  scroll-padding-inline: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
-@media (min-width: 720px) { .fab { bottom: 32px; } }
+.shortcuts::-webkit-scrollbar { display: none; }
+.shortcut {
+  /* Caben cuatro y un trozo de la quinta en cualquier ancho de móvil. */
+  flex: 0 0 max(72px, calc((100% - 4 * var(--sp-2)) / 4.4)); min-height: 76px; scroll-snap-align: start;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  border-radius: var(--r-card); background: var(--bg-raised); border: 1px solid var(--line);
+  color: var(--ink-2); font-size: var(--fs-foot); text-decoration: none; text-align: center;
+  padding: var(--sp-2) 4px; line-height: 1.2;
+  /* Palabras largas (alemán, ruso): se parten por sílabas con guion según el lang de <html>. */
+  hyphens: auto; overflow-wrap: anywhere;
+  transition: transform var(--t-fast) var(--ease);
+}
+.shortcut svg { color: var(--ink); }
+.shortcut:active { transform: scale(0.96); }
+@media (min-width: 720px) { .shortcuts { display: none; } }
 
 /* Editor */
 .editor-shell { display: flex; flex-direction: column; min-height: 100dvh; }
@@ -186,6 +201,10 @@ a.list-item, a.entry-row { color: var(--ink); }
 
 /* Entrada de pantalla: deslizamiento corto + fundido (DESIGN.md §3.4); sin salida para no remontar. */
 .page-enter { animation: page-in var(--t-slow) var(--ease) both; }
+/* La entrada desplaza la página 16 px: sin recortarlo, Chrome en móvil ensancha el área visible
+   durante la animación, no la vuelve a estrechar y la barra inferior queda medio fuera. `clip`
+   (no `hidden`) no crea un contenedor de desplazamiento, así que la barra superior sigue fija. */
+.shell-main { overflow-x: clip; }
 @keyframes page-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .page-enter { animation: page-fade 120ms var(--ease) both; } @keyframes page-fade { from { opacity: 0; } to { opacity: 1; } } }
 
@@ -270,11 +289,9 @@ a.list-item, a.entry-row { color: var(--ink); }
 :root { --player-h: 64px; }
 .has-player .shell-main { padding-bottom: calc(64px + var(--player-h) + env(safe-area-inset-bottom)); }
 .has-player .editor-shell .editor-body, .has-player .lock { padding-bottom: calc(var(--player-h) + var(--sp-8)); }
-.has-player .fab { bottom: calc(76px + var(--player-h) + env(safe-area-inset-bottom)); }
 @media (min-width: 720px) {
   .has-player .shell-main { padding-bottom: 0; }
   .has-player .editor-shell .editor-body { padding-bottom: var(--sp-8); }
-  .has-player .fab { bottom: 32px; }
 }
 
 /* Minirreproductor: sólo mientras suena algo. Sobre la barra inferior en móvil; al pie de la barra lateral en escritorio. */

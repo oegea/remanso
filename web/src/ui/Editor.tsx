@@ -5,6 +5,7 @@
  */
 import { useCallback, useEffect, useRef } from 'react';
 import { wordCount } from '../domain/diary';
+import { L, plural } from '../i18n';
 
 export function useAutosave(save: (text: string) => void, delay = 2000) {
   const timer = useRef<number | null>(null);
@@ -56,14 +57,13 @@ export function TextEditor({ value, onChange, placeholder, autoFocus, readOnly, 
       onInput={resize}
       spellCheck
       autoCapitalize="sentences"
-      aria-label="Texto"
+      aria-label={L.common.editorText}
     />
   );
 }
 
 export function WordCount({ text }: { text: string }) {
-  const n = wordCount(text);
-  return <span className="num">{n} {n === 1 ? 'palabra' : 'palabras'}</span>;
+  return <span className="num">{plural(wordCount(text), L.common.words)}</span>;
 }
 
 /** Vista de lectura con Markdown ligero: #, -, >, **negrita**, _cursiva_. */

@@ -5,6 +5,7 @@
  */
 import { addDays, diffDays } from '../dates';
 import type { DayValue, MetricKind } from '../metrics';
+import { L, fmt, intlTag } from '../../i18n';
 
 export type Series = readonly DayValue[];
 
@@ -67,7 +68,7 @@ export function enoughForTrend(series: Series, kind: MetricKind, weekly: boolean
   if (n >= need && spanOk) return { ok: true };
   return {
     ok: false,
-    message: `Todavía no hay datos suficientes para ver una tendencia (${Math.min(n, need)} de ${need} registros). Las variaciones de un día a otro son normales.`,
+    message: fmt(L.goals.trendNotEnough, { have: Math.min(n, need), need }),
   };
 }
 
@@ -99,11 +100,12 @@ export function weekOverWeek(series: Series, today: string, useSum: boolean): [n
 export function describeChange(current: number | undefined, previous: number | undefined, unit: string, decimals: number): string | undefined {
   if (current === undefined || previous === undefined) return undefined;
   const diff = current - previous;
-  const fmt = (v: number) => Math.abs(v).toFixed(decimals).replace('.', ',');
-  const u = unit === '' ? '' : ` ${unit}`;
-  if (Math.abs(diff) < 10 ** -decimals / 2) return 'sin cambios respecto a la semana anterior';
-  if (diff > 0) return `subió ${fmt(diff)}${u} respecto a la media de la semana anterior`;
-  return `bajó ${fmt(diff)}${u} respecto a la media de la semana anterior`;
+  const amount = (v: number) => {
+    const s = Math.abs(v).toLocaleString(intlTag, { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: false });
+    return unit === '' ? s : `${s} ${unit}`;
+  };
+  if (Math.abs(diff) < 10 ** -decimals / 2) return L.goals.changeNone;
+  return fmt(diff > 0 ? L.goals.changeUp : L.goals.changeDown, { amount: amount(diff) });
 }
 
 /**

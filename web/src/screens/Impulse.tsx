@@ -18,7 +18,7 @@ import { HBars, Tile } from '../ui/Chart';
 import { Prompt, Choice, Confirm, Sheet } from '../ui/Sheet';
 import { announce } from '../ui/Live';
 import { T } from '../text/texts';
-import catalog from '../text/builtin.json';
+import { CATALOG as catalog, L, fmt, intlTag, plural } from '../i18n';
 
 type Step = 'pick' | 'stop' | 'trigger' | 'context' | 'pathway' | 'wait' | 'after' | 'outcome' | 'lapse' | 'done';
 const ORDER: Step[] = ['stop', 'trigger', 'context', 'pathway', 'wait', 'after', 'outcome', 'done'];
@@ -34,7 +34,9 @@ export function Impulse() {
   const [step, setStep] = useState<Step>(active.length ? 'pick' : 'stop');
   const [goal, setGoal] = useState<goals.Goal | null>(null);
   const [cfg, setCfg] = useState<imp.ImpulseConfig>(() => imp.loadConfig(db, null));
-  const [episode, setEpisode] = useState<number | null>(() => (active.length ? null : imp.start(db, null)));
+  // El episodio se crea al primer paso con contenido (intensidad u «Omitir»), no al entrar: mirar no deja rastro.
+  const [episode, setEpisode] = useState<number | null>(null);
+  const ensureEpisode = () => { if (episode == null) setEpisode(imp.start(db, goal?.id ?? null)); };
   const [before, setBefore] = useState<number | null>(null);
   const [after, setAfter] = useState<number | null>(null);
   const [trigger, setTrigger] = useState<number | null>(null);
@@ -49,7 +51,6 @@ export function Impulse() {
   const [distress, setDistress] = useState(false);
   const [ask, setAsk] = useState<null | 'body' | 'future' | 'reframe' | 'reflection' | 'lapseStep' | { planSit: string } | 'harm' | 'tech' | 'derivation' | 'delete'>(null);
   const [derivLines, setDerivLines] = useState<string[]>([]);
-  const hasHistory = (db.scalar<number>('SELECT count(*) FROM impulse_episodes WHERE ended_at IS NOT NULL') ?? 0) > 0;
   const waitStart = useRef<number | null>(null);
   const breathStart = useRef<number | null>(null);
   const BREATH_TARGET = 240; // tres a cinco minutos (Laborde et al., 2022); se puede terminar antes o seguir después
@@ -63,11 +64,11 @@ export function Impulse() {
     const id = window.setInterval(() => { if (breathing) session.keepAlive(); tick((x) => x + 1); }, breathing ? 1000 : 30_000);
     return () => window.clearInterval(id);
   }, [step, pathway, sub]);
-  const fmtSecs = (s: number) => (s >= 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s} s`);
+  const fmtSecs = (s: number) => (s >= 60 ? fmt(L.impulses.durationMinSecs, { m: Math.floor(s / 60), s: s % 60 }) : fmt(L.impulses.durationSecs, { s }));
   const breathText = () => {
     const elapsed = breathStart.current ? Math.floor((Date.now() - breathStart.current) / 1000) : 0;
     if (elapsed >= BREATH_TARGET) return HELP.BREATH_DONE;
-    return `Llevas ${fmtSecs(elapsed)} · quedan ${fmtSecs(BREATH_TARGET - elapsed)}. ${HELP.BREATH_FREE}`;
+    return `${fmt(L.impulses.breathProgress, { elapsed: fmtSecs(elapsed), left: fmtSecs(BREATH_TARGET - elapsed) })} ${HELP.BREATH_FREE}`;
   };
 
   // Cada paso empieza arriba; el scroll del paso anterior no se hereda.
@@ -81,13 +82,13 @@ export function Impulse() {
   });
   const saveAll = () => {
     if (episode == null) return;
-    imp.setBefore(db, episode, before, trigger != null ? T.IMPULSE_TRIGGERS[trigger] : '');
-    imp.setContext(db, episode, T.IMPULSE_CONTEXTS.filter((_, i) => ctx[i]).join(', '));
+    imp.setBefore(db, episode, before, trigger != null ? imp.storedTrigger(trigger) : '');
+    imp.setContext(db, episode, imp.storedContext(ctx));
     imp.setAfter(db, episode, waited(), after);
     imp.finish(db, episode, outcome, notes.join('\n'));
     bumpData();
   };
-  const exit = () => { saveAll(); navigate('/'); };
+  const exit = () => { saveAll(); navigate('/impulsos'); };
   // Un paso atrás sin perder nada: lo elegido sigue en memoria y se guarda igual al salir.
   const canBack = step !== 'pick' && step !== 'done' && !(step === 'stop' && !active.length);
   const back = () => {
@@ -103,12 +104,11 @@ export function Impulse() {
       case 'lapse': if (lapseStage > 0) setLapseStage(0); else setStep('outcome'); break;
     }
   };
-  const removeEpisode = () => { if (episode != null) imp.remove(db, episode); bumpData(); announce(HELP.IMPULSE_DELETED); navigate('/'); };
+  const removeEpisode = () => { if (episode != null) imp.remove(db, episode); bumpData(); announce(HELP.IMPULSE_DELETED); navigate('/impulsos'); };
   const startEpisode = (g: goals.Goal | null) => {
     setGoal(g);
     const c = imp.loadConfig(db, g?.id ?? null);
     setCfg(c);
-    setEpisode(imp.start(db, g?.id ?? null));
     setStep('stop');
   };
   const choosePathway = (p: imp.Pathway) => {
@@ -155,9 +155,9 @@ export function Impulse() {
       <header className="topbar">
         <div className="content row" style={{ minHeight: 52 }}>
           <button className="btn btn-icon" style={{ marginLeft: -8, visibility: canBack ? 'visible' : 'hidden' }} aria-label={HELP.IMPULSE_BACK} aria-hidden={!canBack} tabIndex={canBack ? 0 : -1} onClick={back}><Icon name="back" /></button>
-          <button className="btn btn-text" onClick={exit}><Icon name="close" /> {step === 'done' ? 'Volver' : 'Guardar y salir'}</button>
-          <div className="grow" style={{ textAlign: 'center' }}><div className="steps" aria-label={`Paso ${progressIdx + 1} de ${ORDER.length}`}>{ORDER.map((s, i) => <span key={s} className={i <= progressIdx ? 'is-on' : ''} />)}</div></div>
-          <button className="btn btn-icon" aria-label="Sobre esta técnica" onClick={() => setAsk('tech')}><Icon name="info" /></button>
+          <button className="btn btn-text" onClick={exit}><Icon name="close" /> {step === 'done' ? L.impulses.back : L.impulses.saveExit}</button>
+          <div className="grow" style={{ textAlign: 'center' }}><div className="steps" aria-label={fmt(L.impulses.stepOf, { n: progressIdx + 1, total: ORDER.length })}>{ORDER.map((s, i) => <span key={s} className={i <= progressIdx ? 'is-on' : ''} />)}</div></div>
+          <button className="btn btn-icon" aria-label={L.impulses.aboutTechnique} onClick={() => setAsk('tech')}><Icon name="info" /></button>
         </div>
       </header>
       <div className="editor-body stack-lg" style={{ maxWidth: 560 }}>
@@ -168,20 +168,19 @@ export function Impulse() {
                 <h1 className="t-title">{T.IMPULSE_PICK_GOAL}</h1>
                 {active.map((g) => <button key={g.id} className="btn btn-secondary btn-block" style={{ justifyContent: 'flex-start', whiteSpace: 'normal' }} onClick={() => startEpisode(g)}>{g.name}</button>)}
                 <button className="btn btn-secondary btn-block" style={{ justifyContent: 'flex-start' }} onClick={() => startEpisode(null)}>{T.IMPULSE_NO_GOAL}</button>
-                {hasHistory && <Link href="/impulsos" className="btn btn-text" style={{ alignSelf: 'flex-start' }}>{T.IMPULSE_HISTORY_LINK}</Link>}
               </div>
             )}
             {step === 'stop' && (
               <div className="stack-lg">
                 <div className="stack">{steps('pausa_stop').map((l, i) => <p key={l} className={i === 0 ? 't-date' : 't-title'} style={{ fontWeight: i === 0 ? 600 : 500 }}>{l}</p>)}</div>
-                <Intensity label={T.IMPULSE_INTENSITY} initial={before} onPick={(v) => { setBefore(v); setStep('trigger'); }} onSkip={() => setStep('trigger')} />
+                <Intensity label={T.IMPULSE_INTENSITY} initial={before} onPick={(v) => { ensureEpisode(); setBefore(v); setStep('trigger'); }} onSkip={() => { ensureEpisode(); setStep('trigger'); }} />
               </div>
             )}
             {step === 'trigger' && (
               <div className="stack">
                 <h1 className="t-title">{T.IMPULSE_TRIGGER}</h1>
                 {T.IMPULSE_TRIGGERS.map((tr, i) => <button key={tr} className="btn btn-secondary btn-block" style={{ justifyContent: 'flex-start' }} onClick={() => { setTrigger(i); setStep('context'); }}>{tr}</button>)}
-                <button className="btn btn-text" onClick={() => setStep('context')}>Omitir</button>
+                <button className="btn btn-text" onClick={() => setStep('context')}>{L.impulses.skip}</button>
               </div>
             )}
             {step === 'context' && (
@@ -189,13 +188,13 @@ export function Impulse() {
                 <h1 className="t-title">{T.IMPULSE_CONTEXT}</h1>
                 <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>{T.IMPULSE_CONTEXTS.map((c, i) => <button key={c} className="chip" aria-pressed={ctx[i]} onClick={() => setCtx((x) => x.map((v, j) => (j === i ? !v : v)))}>{c}</button>)}</div>
                 <p className="t-muted">{T.IMPULSE_CONTEXT_HELP}</p>
-                <button className="btn btn-primary btn-block" onClick={() => setStep('pathway')}>Siguiente</button>
+                <button className="btn btn-primary btn-block" onClick={() => setStep('pathway')}>{L.impulses.next}</button>
               </div>
             )}
             {step === 'pathway' && (
               <div className="stack">
                 <h1 className="t-title">{T.IMPULSE_PATHWAY}</h1>
-                {([['surf', T.IMPULSE_PATHWAY_SURF.split(':')[0]], ['breathe', T.IMPULSE_PATHWAY_BREATHE.split(':')[0]], ['distract', T.IMPULSE_PATHWAY_DISTRACT], ['long_term', T.IMPULSE_PATHWAY_LONGTERM.split(':')[0]], ['competing', T.IMPULSE_PATHWAY_COMPETING.split(' (')[0]]] as [imp.Pathway, string][]).map(([p, label]) => {
+                {([['surf', T.IMPULSE_PATHWAY_SURF_SHORT], ['breathe', T.IMPULSE_PATHWAY_BREATHE_SHORT], ['distract', T.IMPULSE_PATHWAY_DISTRACT], ['long_term', T.IMPULSE_PATHWAY_LONGTERM_SHORT], ['competing', T.IMPULSE_PATHWAY_COMPETING_SHORT]] as [imp.Pathway, string][]).map(([p, label]) => {
                   const prepared = p === 'distract' ? (cfg.distractions.length ? cfg.distractions.join(' · ') : null) : p === 'competing' ? (cfg.competing_response || null) : undefined;
                   return (
                     <button key={p} className={`btn btn-secondary btn-block ${cfg.last_pathway === p ? 'is-on' : ''}`} style={{ justifyContent: 'flex-start', whiteSpace: 'normal', textAlign: 'left', minHeight: 56, padding: '12px 16px', display: 'block', ...(cfg.last_pathway === p ? { borderColor: 'var(--accent)' } : {}) }} onClick={() => choosePathway(p)}>
@@ -213,8 +212,8 @@ export function Impulse() {
                 <h1 className="t-title">{HELP.BREATH_INTRO_TITLE}</h1>
                 {HELP.BREATH_INTRO.map((x) => <p key={x} className="t-lead t-muted">{x}</p>)}
                 <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
-                  <button className="btn btn-primary" onClick={() => { breathStart.current = Date.now(); setSub(1); }}>Empezar</button>
-                  <button className="btn btn-text" onClick={() => setStep('pathway')}>Otra vía</button>
+                  <button className="btn btn-primary" onClick={() => { breathStart.current = Date.now(); setSub(1); }}>{L.impulses.start}</button>
+                  <button className="btn btn-text" onClick={() => setStep('pathway')}>{L.impulses.otherPathway}</button>
                 </div>
               </div>
             )}
@@ -225,9 +224,9 @@ export function Impulse() {
                 {distress && <p className="notice">{T.IMPULSE_DISTRESS}</p>}
                 <p className="t-muted" style={{ textAlign: 'center' }}>{breathText()}</p>
                 <div className="row" style={{ flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
-                  <button className="btn btn-primary" onClick={() => setStep('after')}>Terminar</button>
-                  <button className="btn btn-text" onClick={() => setStep('pathway')}>Otra vía</button>
-                  {!distress && <button className="btn btn-text" onClick={() => setDistress(true)}>Esto me angustia</button>}
+                  <button className="btn btn-primary" onClick={() => setStep('after')}>{L.impulses.finish}</button>
+                  <button className="btn btn-text" onClick={() => setStep('pathway')}>{L.impulses.otherPathway}</button>
+                  {!distress && <button className="btn btn-text" onClick={() => setDistress(true)}>{L.impulses.distressing}</button>}
                 </div>
               </div>
             )}
@@ -237,21 +236,21 @@ export function Impulse() {
                 <p className="t-title" style={{ whiteSpace: 'pre-wrap', fontWeight: 500 }}>{pathwaySteps()[sub]}</p>
                 {pathway === 'surf' && sub === 2 && <Breath />}
                 {distress && <p className="notice">{T.IMPULSE_DISTRESS}</p>}
-                <p className="t-muted">{elapsedMin === 0 ? T.IMPULSE_WAIT_JUST_STARTED : T.IMPULSE_WAIT_ELAPSED.replace('{m}', String(elapsedMin))}{waitDone ? ` ${T.IMPULSE_WAIT_DONE}` : ''}</p>
+                <p className="t-muted">{elapsedMin === 0 ? T.IMPULSE_WAIT_JUST_STARTED : fmt(T.IMPULSE_WAIT_ELAPSED, { m: elapsedMin })}{waitDone ? ` ${T.IMPULSE_WAIT_DONE}` : ''}</p>
                 <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
-                  <button className="btn btn-primary" onClick={nextInWait}>Siguiente</button>
-                  <button className="btn btn-secondary" onClick={() => setStep('after')}>Terminar</button>
-                  <button className="btn btn-text" onClick={() => setStep('pathway')}>Otra vía</button>
-                  {!distress && <button className="btn btn-text" onClick={() => setDistress(true)}>Esto me angustia</button>}
+                  <button className="btn btn-primary" onClick={nextInWait}>{L.impulses.next}</button>
+                  <button className="btn btn-secondary" onClick={() => setStep('after')}>{L.impulses.finish}</button>
+                  <button className="btn btn-text" onClick={() => setStep('pathway')}>{L.impulses.otherPathway}</button>
+                  {!distress && <button className="btn btn-text" onClick={() => setDistress(true)}>{L.impulses.distressing}</button>}
                 </div>
-                <p className="t-foot t-faint">Paso {sub + 1} de {Math.max(1, pathwaySteps().length)}</p>
+                <p className="t-foot t-faint">{fmt(L.impulses.stepOf, { n: sub + 1, total: Math.max(1, pathwaySteps().length) })}</p>
               </div>
             )}
             {step === 'after' && <Intensity label={T.IMPULSE_INTENSITY} initial={after} onPick={(v) => { setAfter(v); setStep('outcome'); }} onSkip={() => setStep('outcome')} />}
             {step === 'outcome' && (
               <div className="stack">
                 <h1 className="t-title">{T.IMPULSE_OUTCOME}</h1>
-                {imp.OUTCOMES.map(([k, l]) => <button key={k} className="btn btn-secondary btn-block" style={{ justifyContent: 'flex-start' }} onClick={() => { setOutcome(k); setAsk('reflection'); }}>{l}</button>)}
+                {imp.outcomes().map(([k, l]) => <button key={k} className="btn btn-secondary btn-block" style={{ justifyContent: 'flex-start' }} onClick={() => { setOutcome(k); setAsk('reflection'); }}>{l}</button>)}
               </div>
             )}
             {step === 'lapse' && (
@@ -262,13 +261,13 @@ export function Impulse() {
                   <>
                     <p>{T.LAPSE_BEFORE}</p>
                     <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>{T.LAPSE_BEFORE_OPTS.map((o, i) => <button key={o} className="chip" aria-pressed={lapseSel[i]} onClick={() => setLapseSel((x) => x.map((v, j) => (j === i ? !v : v)))}>{o}</button>)}</div>
-                    <button className="btn btn-primary btn-block" onClick={() => { const seen = T.LAPSE_BEFORE_OPTS.filter((_, i) => lapseSel[i]); if (seen.length) setNotes((n) => [...n, `Antes: ${seen.join(', ')}`]); setLapseStage(1); setAsk('lapseStep'); }}>Siguiente</button>
+                    <button className="btn btn-primary btn-block" onClick={() => { const seen = T.LAPSE_BEFORE_OPTS.filter((_, i) => lapseSel[i]); if (seen.length) setNotes((n) => [...n, fmt(L.impulses.notesBefore, { list: seen.join(', ') })]); setLapseStage(1); setAsk('lapseStep'); }}>{L.impulses.next}</button>
                   </>
                 ) : (
                   <>
                     {notes.map((n) => <p key={n} className="t-foot t-muted">✓ {n}</p>)}
                     {!forgave && <button className="btn btn-secondary btn-block" style={{ whiteSpace: 'normal' }} onClick={() => { setForgave(true); setNotes((n) => [...n, T.LAPSE_FORGIVE]); }}>{T.LAPSE_FORGIVE}</button>}
-                    <button className="btn btn-primary btn-block" onClick={() => { saveAll(); setStep('done'); }}>Terminar</button>
+                    <button className="btn btn-primary btn-block" onClick={() => { saveAll(); setStep('done'); }}>{L.impulses.finish}</button>
                   </>
                 )}
               </div>
@@ -276,32 +275,31 @@ export function Impulse() {
             {step === 'done' && (
               <div className="stack">
                 <h1 className="t-title">{T.IMPULSE_SAVED}</h1>
-                {before != null && after != null && <p className="t-muted">Intensidad: {before} → {after}. {T.PATTERN_INTENSITY_NOTE}</p>}
-                {waited() != null && <p className="t-muted">Tiempo: {Math.floor(waited()! / 60)} min {waited()! % 60} s.</p>}
+                {before != null && after != null && <p className="t-muted">{fmt(L.impulses.intensityChange, { before, after })} {T.PATTERN_INTENSITY_NOTE}</p>}
+                {waited() != null && <p className="t-muted">{fmt(L.impulses.timeSpent, { m: Math.floor(waited()! / 60), s: waited()! % 60 })}</p>}
                 <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
-                  <button className="btn btn-primary" onClick={() => navigate('/')}>Volver</button>
-                  <Link href="/impulsos" className="btn btn-text">{T.IMPULSE_HISTORY_LINK}</Link>
+                  <button className="btn btn-primary" onClick={() => navigate('/impulsos')}>{L.impulses.back}</button>
                 </div>
                 <button className="btn btn-text btn-danger" style={{ alignSelf: 'flex-start' }} onClick={() => setAsk('delete')}>{HELP.IMPULSE_DELETE}</button>
               </div>
             )}
           </motion.div>
         </AnimatePresence>
-        {step !== 'done' && <p className="t-foot t-faint">«Guardar y salir» guarda lo que haya, en cualquier momento.</p>}
+        {step !== 'done' && <p className="t-foot t-faint">{L.impulses.saveExitHint}</p>}
       </div>
       <Prompt open={ask === 'body'} onClose={() => setAsk(null)} title={T.IMPULSE_BODY_PROMPT} multiline onSubmit={(v) => { if (v.trim()) setNotes((n) => [...n, v.trim()]); }} />
       <Prompt open={ask === 'future'} onClose={() => setAsk(null)} title={T.IMPULSE_FUTURE_PROMPT} multiline onSubmit={(v) => { if (v.trim()) setNotes((n) => [...n, v.trim()]); }} />
       <Prompt open={ask === 'reframe'} onClose={() => setAsk(null)} title={T.IMPULSE_REFRAME_PROMPT} multiline onSubmit={(v) => { if (v.trim()) setNotes((n) => [...n, v.trim()]); }} />
-      <Prompt open={ask === 'reflection'} onClose={() => { setAsk(null); }} title={T.IMPULSE_REFLECTION} multiline submitLabel="Guardar" onSubmit={finishReflection} />
-      <Prompt open={ask === 'lapseStep'} onClose={() => setAsk(null)} title={T.LAPSE_NEXT_STEP} onSubmit={(v) => { if (v.trim()) { setNotes((n) => [...n, `Próxima vez: ${v.trim()}`]); setTimeout(() => setAsk({ planSit: v.trim() }), 0); } else setTimeout(() => setAsk('harm'), 0); }} />
-      <Prompt open={!!(ask && typeof ask === 'object' && 'planSit' in ask)} onClose={() => setTimeout(() => setAsk('harm'), 0)} title={T.LAPSE_SAVE_AS_PLAN} help="Déjalo vacío si no quieres guardarlo como plan." onSubmit={(v) => { if (ask && typeof ask === 'object' && 'planSit' in ask && v.trim()) { plans.create(db, goal?.id ?? null, null, v, ask.planSit, true); bumpData(); setNotes((n) => [...n, 'Plan si–entonces guardado.']); } setTimeout(() => setAsk('harm'), 0); }} />
-      <Choice open={ask === 'harm'} onClose={() => setAsk(null)} title={T.LAPSE_HARM} options={['No', 'Sí']} onPick={(i) => { if (i === 1 && (safety.isSupervised(db) || safety.firstTime(db, 'harm_warning_shown'))) { setDerivLines(safety.derivation(db, goal ? goals.category(goal.category).red_flag : null, { harm: true })); setTimeout(() => setAsk('derivation'), 0); } }} />
-      <Sheet open={ask === 'derivation'} onClose={() => setAsk(null)} title={T.DERIVATION_TITLE} footer={<button className="btn btn-primary btn-block" onClick={() => setAsk(null)}>Entendido</button>}>
+      <Prompt open={ask === 'reflection'} onClose={() => { setAsk(null); }} title={T.IMPULSE_REFLECTION} multiline submitLabel={L.impulses.save} onSubmit={finishReflection} />
+      <Prompt open={ask === 'lapseStep'} onClose={() => setAsk(null)} title={T.LAPSE_NEXT_STEP} onSubmit={(v) => { if (v.trim()) { setNotes((n) => [...n, fmt(L.impulses.notesNextTime, { text: v.trim() })]); setTimeout(() => setAsk({ planSit: v.trim() }), 0); } else setTimeout(() => setAsk('harm'), 0); }} />
+      <Prompt open={!!(ask && typeof ask === 'object' && 'planSit' in ask)} onClose={() => setTimeout(() => setAsk('harm'), 0)} title={T.LAPSE_SAVE_AS_PLAN} help={L.impulses.planHelp} onSubmit={(v) => { if (ask && typeof ask === 'object' && 'planSit' in ask && v.trim()) { plans.create(db, goal?.id ?? null, null, v, ask.planSit, true); bumpData(); setNotes((n) => [...n, L.impulses.planSaved]); } setTimeout(() => setAsk('harm'), 0); }} />
+      <Choice open={ask === 'harm'} onClose={() => setAsk(null)} title={T.LAPSE_HARM} options={L.impulses.harmOptions} onPick={(i) => { if (i === 1 && (safety.isSupervised(db) || safety.firstTime(db, 'harm_warning_shown'))) { setDerivLines(safety.derivation(db, goal ? goals.category(goal.category).red_flag : null, { harm: true })); setTimeout(() => setAsk('derivation'), 0); } }} />
+      <Sheet open={ask === 'derivation'} onClose={() => setAsk(null)} title={T.DERIVATION_TITLE} footer={<button className="btn btn-primary btn-block" onClick={() => setAsk(null)}>{L.impulses.gotIt}</button>}>
         <div className="notice stack">{derivLines.map((l) => <p key={l}>{l}</p>)}</div>
       </Sheet>
-      <Confirm open={ask === 'delete'} onClose={() => setAsk(null)} destructive title="¿Borrar este episodio?" body={HELP.IMPULSE_DELETE_CONFIRM} confirmLabel="Borrar" onConfirm={removeEpisode} />
+      <Confirm open={ask === 'delete'} onClose={() => setAsk(null)} destructive title={L.impulses.deleteTitle} body={HELP.IMPULSE_DELETE_CONFIRM} confirmLabel={L.impulses.delete} onConfirm={removeEpisode} />
       <Sheet open={ask === 'tech'} onClose={() => setAsk(null)} title={tech?.nombre ?? ''}>
-        {tech && <div className="stack t-muted"><p><span className="chip is-on">Confianza {tech.confianza.toLowerCase()}</span>{tech.experimental && <span className="chip" style={{ marginLeft: 8 }}>experimental</span>}</p><p style={{ color: 'var(--ink)' }}>{tech.explicacion}</p><p className="t-foot" style={{ fontWeight: 600 }}>{HELP.EVIDENCE_HEAD}</p><ul className="stack" style={{ gap: 4 }}>{tech.evidencia.map((e) => <li key={e}>· {e}</li>)}</ul>{tech.limites && <><p className="t-foot" style={{ fontWeight: 600 }}>{HELP.LIMITS_HEAD}</p><p>{tech.limites}</p></>}<p className="t-foot">{HELP.CONFIDENCE_LEGEND}</p></div>}
+        {tech && <div className="stack t-muted"><p><span className="chip is-on">{fmt(L.impulses.confidence, { level: tech.confianza.toLowerCase() })}</span>{tech.experimental && <span className="chip" style={{ marginLeft: 8 }}>{L.impulses.experimental}</span>}</p><p style={{ color: 'var(--ink)' }}>{tech.explicacion}</p><p className="t-foot" style={{ fontWeight: 600 }}>{HELP.EVIDENCE_HEAD}</p><ul className="stack" style={{ gap: 4 }}>{tech.evidencia.map((e) => <li key={e}>· {e}</li>)}</ul>{tech.limites && <><p className="t-foot" style={{ fontWeight: 600 }}>{HELP.LIMITS_HEAD}</p><p>{tech.limites}</p></>}<p className="t-foot">{HELP.CONFIDENCE_LEGEND}</p></div>}
       </Sheet>
     </div>
   );
@@ -314,8 +312,8 @@ function Intensity({ label, initial, onPick, onSkip }: { label: string; initial?
     <div className="stack">
       <label htmlFor="intensity" className="t-lead">{label}</label>
       <div className="slider-value" aria-hidden="true">{v}</div>
-      <input id="intensity" type="range" min={0} max={10} step={1} value={v} onChange={(e) => setV(Number(e.target.value))} className="slider" aria-valuetext={`${v} de 10`} />
-      <div className="row"><button className="btn btn-primary" onClick={() => onPick(v)}>Continuar</button><button className="btn btn-text" onClick={onSkip}>Omitir</button></div>
+      <input id="intensity" type="range" min={0} max={10} step={1} value={v} onChange={(e) => setV(Number(e.target.value))} className="slider" aria-valuetext={fmt(L.impulses.intensityValue, { v })} />
+      <div className="row"><button className="btn btn-primary" onClick={() => onPick(v)}>{L.impulses.continue}</button><button className="btn btn-text" onClick={onSkip}>{L.impulses.skip}</button></div>
     </div>
   );
 }
@@ -344,7 +342,7 @@ export function ImpulsePrep({ open, onClose }: { open: boolean; onClose: () => v
       {stage === 0 ? (
         <div className="stack">
           {HELP.PREP_INTRO.map((x) => <p key={x} className="t-muted">{x}</p>)}
-          <div className="list">{gs.map((g) => <button key={g.id} className="list-item" onClick={() => load(g.id)}><span className="grow">{g.name}</span><Icon name="forward" className="t-faint" /></button>)}<button className="list-item" onClick={() => load(null)}><span className="grow">General (sin objetivo concreto)</span><Icon name="forward" className="t-faint" /></button></div>
+          <div className="list">{gs.map((g) => <button key={g.id} className="list-item" onClick={() => load(g.id)}><span className="grow">{g.name}</span><Icon name="forward" className="t-faint" /></button>)}<button className="list-item" onClick={() => load(null)}><span className="grow">{L.impulses.prepGeneral}</span><Icon name="forward" className="t-faint" /></button></div>
         </div>
       ) : (
         <div className="stack">
@@ -352,7 +350,7 @@ export function ImpulsePrep({ open, onClose }: { open: boolean; onClose: () => v
           <div className="field"><label>{T.PREP_SERIOUS}</label><div className="row">{T.PREP_SERIOUS_OPTS.map((o, i) => <button key={o} className="chip" aria-pressed={cfg.serious === (i === 0 ? false : i === 1 ? true : null) && (i !== 2 || cfg.serious === null)} onClick={() => { save({ serious: i === 0 ? false : i === 1 ? true : null }); if (i === 1 && (safety.isSupervised(db) || safety.firstTime(db, 'serious_warning_shown'))) { const g = gs.find((x) => x.id === cfg.goal_id); setSeriousNote(safety.derivation(db, g ? goals.category(g.category).red_flag : null)); } }}>{o}</button>)}</div>
             {seriousNote && <div className="notice stack" role="status" style={{ marginTop: 8 }}>{seriousNote.map((l) => <p key={l}>{l}</p>)}</div>}
           </div>
-          <button className="btn btn-text" onClick={() => setStage(0)}>Otro objetivo</button>
+          <button className="btn btn-text" onClick={() => setStage(0)}>{L.impulses.otherGoal}</button>
         </div>
       )}
     </Sheet>
@@ -376,7 +374,8 @@ export function pathwayName(p: imp.Pathway | null): string {
   return (catalog.tecnicas as { clave: string; nombre: string }[]).find((t) => t.clave === imp.pathwayKey(p))?.nombre ?? '';
 }
 
-const fmt1 = (x: number) => x.toFixed(1).replace('.', ',');
+/** Una cifra decimal siempre (5,0), con el separador del idioma. */
+export const fmt1 = (x: number) => new Intl.NumberFormat(intlTag, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(x);
 
 /**
  * Resumen visual de los últimos 30 días: baldosas con las cifras, barras por franja, por
@@ -400,22 +399,22 @@ export function PatternCard({ link = true }: { link?: boolean } = {}) {
   return (
     <div className="stack-lg">
       <div className="tiles">
-        <Tile value={p.total_7} label="episodios en 7 días" />
-        <Tile value={p.total_30} label="episodios en 30 días" />
-        {p.known_30 > 0 && <Tile value={p.not_acted_30} unit={`de ${p.known_30}`} label="sin actuar en 30 días" />}
+        <Tile value={p.total_7} label={plural(p.total_7, L.impulses.tileEpisodes7)} />
+        <Tile value={p.total_30} label={plural(p.total_30, L.impulses.tileEpisodes30)} />
+        {p.known_30 > 0 && <Tile value={p.not_acted_30} unit={fmt(L.impulses.tileOf, { n: p.known_30 })} label={L.impulses.tileNotActed30} />}
       </div>
-      <Block title="A qué hora aparecen"><HBars rows={slots} /></Block>
+      <Block title={L.impulses.slotsHead}><HBars rows={slots} /></Block>
       {p.mean_before != null && p.mean_after != null && (
-        <Block title="Intensidad media (0–10)" foot={T.PATTERN_INTENSITY_NOTE}>
-          <HBars rows={[['antes', p.mean_before], ['después', p.mean_after]]} max={10} format={fmt1} />
+        <Block title={L.impulses.meanIntensityHead} foot={T.PATTERN_INTENSITY_NOTE}>
+          <HBars rows={[[L.impulses.before, p.mean_before], [L.impulses.after, p.mean_after]]} max={10} format={fmt1} />
         </Block>
       )}
-      {p.triggers.length > 0 && <Block title="Qué había antes del impulso"><HBars rows={p.triggers.slice(0, 4)} /></Block>}
-      {p.contexts.length > 0 && <Block title="En qué contexto"><HBars rows={p.contexts.slice(0, 4)} /></Block>}
-      {p.pathways.length > 0 && <Block title="Qué vía elegiste"><HBars rows={p.pathways.map(([pw, n]) => [pathwayName(pw) || imp.pathwayKey(pw).replace('_', ' '), n] as const)} /></Block>}
-      {rising && <p className="notice is-warn">{T.PATTERN_RISING.replace('{a}', String(p.acted_weekly[0])).replace('{b}', String(p.acted_weekly[1])).replace('{c}', String(p.acted_weekly[2])).replace('{d}', String(p.acted_weekly[3]))}</p>}
+      {p.triggers.length > 0 && <Block title={L.impulses.triggersHead}><HBars rows={p.triggers.slice(0, 4)} /></Block>}
+      {p.contexts.length > 0 && <Block title={L.impulses.contextsHead}><HBars rows={p.contexts.slice(0, 4)} /></Block>}
+      {p.pathways.length > 0 && <Block title={L.impulses.pathwaysHead}><HBars rows={p.pathways.map(([pw, n]) => [pathwayName(pw) || imp.pathwayKey(pw).replace('_', ' '), n] as const)} /></Block>}
+      {rising && <p className="notice is-warn">{fmt(T.PATTERN_RISING, { a: p.acted_weekly[0], b: p.acted_weekly[1], c: p.acted_weekly[2], d: p.acted_weekly[3] })}</p>}
       {showDerivation && <div className="notice stack" role="status">{safety.derivation(db, null).map((l) => <p key={l}>{l}</p>)}</div>}
-      {cfg.env_changes.length > 0 && <div><p style={{ fontWeight: 600 }}>Cambios en el entorno que anotaste. ¿Siguen en pie?</p><ul>{cfg.env_changes.map((c) => <li key={c} className="t-muted">· {c}</li>)}</ul></div>}
+      {cfg.env_changes.length > 0 && <div><p style={{ fontWeight: 600 }}>{L.impulses.envCheck}</p><ul>{cfg.env_changes.map((c) => <li key={c} className="t-muted">· {c}</li>)}</ul></div>}
       {link && <Link href="/impulsos" className="btn btn-text" style={{ alignSelf: 'flex-start' }}>{T.IMPULSE_HISTORY_LINK}</Link>}
     </div>
   );

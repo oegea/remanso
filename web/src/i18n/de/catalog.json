@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "nota": "Deklarativer Katalog der Techniken. Herkunft und Grenzen in docs/research/interventions.md und evidence-matrix.md. Die Zahlen stammen nur aus gelesenen Quellen.",
+  "tecnicas": [
+    {
+      "clave": "registro_conducta",
+      "nombre": "Handlung festhalten",
+      "experimental": false,
+      "confianza": "Hoch",
+      "finalidad": "Mit einer Geste im Moment festhalten, ob die Handlung erledigt wurde.",
+      "explicacion": "Du hältst mit einem einzigen Tippen fest, ob du heute die Handlung getan hast, die du dir vorgenommen hast. Das klingt nach wenig, gehört aber zum am besten Untersuchten: Allein ein Verhalten festzuhalten, macht es wahrscheinlicher, dass es sich wiederholt. In Remanso ist das die tägliche Markierung jeder Handlung, ohne Serien und ohne Punkte.",
+      "evidencia": [
+        "Harkin et al., 2016 (d+ = 0,40; Verhalten festzuhalten verändert das Verhalten)",
+        "Michie et al., 2009"
+      ],
+      "limites": "Kleiner bis mittlerer Effekt; fast immer in begleiteten Interventionen gemessen."
+    },
+    {
+      "clave": "meta_proceso",
+      "nombre": "Konkretes Verhaltensziel",
+      "experimental": false,
+      "confianza": "Hoch",
+      "finalidad": "Das Ziel als konkretes Verhalten mit wöchentlicher Häufigkeit formulieren.",
+      "explicacion": "Statt eines Ergebnisses („fünf Kilo abnehmen“) wird das Ziel als etwas formuliert, das du tust und das von dir abhängt („dreimal pro Woche eine halbe Stunde spazieren gehen“). Konkrete Ziele mit wöchentlicher Häufigkeit wirken besser als vage Ziele oder solche, die „jeden Tag“ verlangen. So bittet dich Remanso, die Handlungen eines Ziels festzulegen.",
+      "evidencia": [
+        "Locke & Latham, 2002",
+        "Epton et al., 2017 (d = 0,34)"
+      ],
+      "limites": "Schwierige Ziele helfen nur, wenn man sie für erreichbar hält; nie standardmäßig „jeden Tag“."
+    },
+    {
+      "clave": "senal_contexto",
+      "nombre": "Auslöser im Kontext",
+      "experimental": false,
+      "confianza": "Hoch",
+      "finalidad": "Die Handlung an einen festen Moment, Ort oder eine vorherige Handlung koppeln.",
+      "explicacion": "Eine Gewohnheit entsteht, wenn eine Handlung immer auf denselben Auslöser folgt: einen Moment, einen Ort oder etwas, das du ohnehin tust („nach dem Frühstück“). Wenn du sie dort wiederholst, läuft die Handlung irgendwann von selbst. Das dauert Wochen oder Monate und ist von Mensch zu Mensch sehr verschieden; einen Tag auszulassen, macht es nicht zunichte. Deshalb kann jede Handlung in Remanso ihren Auslöser haben.",
+      "evidencia": [
+        "Lally et al., 2010",
+        "Wood & Neal, 2016",
+        "Gardner et al., 2012"
+      ],
+      "limites": "Die Automatisierung dauert Wochen oder Monate und ist sehr unterschiedlich; ein ausgelassener Tag macht sie nicht zunichte."
+    },
+    {
+      "clave": "plan_si_entonces",
+      "nombre": "Wenn-dann-Plan",
+      "experimental": false,
+      "confianza": "Hoch",
+      "finalidad": "Den Beginn eines Verhaltens an einen konkreten Auslöser übergeben.",
+      "explicacion": "Ein Wenn-dann-Plan (Durchführungsintention) ist ein Satz der Art „Wenn [konkrete Situation], dann [konkrete Handlung]“: „Wenn ich um 19:00 nach Hause komme, dann ziehe ich die Laufschuhe an.“ Wer vorher festlegt, wann und wo er etwas tut, überlässt den Anfang der Situation statt der Lust im Moment. Es ist eine der Techniken mit der stärksten Unterstützung durch die Forschung. Mit einer vagen Situation („wenn ich Zeit habe“) funktioniert es schlecht. In Remanso schreibst du sie im Reiter Pläne jedes Ziels, und nach 7 und 14 Tagen wirst du gefragt, ob er geholfen hat.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (d = 0,65)",
+        "Sheeran, Listrom & Gollwitzer, 2025",
+        "Milkman et al., 2011 (Datum und Uhrzeit)"
+      ],
+      "limites": "Versagt bei vager Situation („wenn ich Zeit habe“); prüft nicht, ob er umgesetzt wird."
+    },
+    {
+      "clave": "automaticidad_srbai",
+      "nombre": "Automatizität prüfen (SRBAI)",
+      "experimental": false,
+      "confianza": "Mittel",
+      "finalidad": "Messen, ob eine Handlung zur Gewohnheit wird, ohne Tage in Folge zu zählen.",
+      "explicacion": "Vier kurze Fragen, um herauszufinden, ob eine Handlung allmählich von selbst läuft, ohne dass du darüber nachdenken musst. Es ist eine Messung, kein Zeugnis: Remanso erklärt nie, etwas sei „schon eine Gewohnheit“. Du beantwortest sie unter Rückblick, wann immer du mit dem letzten Mal vergleichen willst.",
+      "evidencia": [
+        "Gardner et al., 2012 (4 Items, α ≥ 0,80)"
+      ],
+      "limites": "Es ist eine Messung, keine Schwelle: Die App erklärt nicht „schon eine Gewohnheit“."
+    },
+    {
+      "clave": "revision_semanal",
+      "nombre": "Wochenrückblick",
+      "experimental": true,
+      "confianza": "Mittel",
+      "finalidad": "Die Woche mit der vorigen vergleichen und eine kleine Änderung beschließen.",
+      "explicacion": "Einmal pro Woche anschauen, was passiert ist, im Vergleich zur Vorwoche, und eine kleine Änderung beschließen. Der Vergleich mit der eigenen Vergangenheit wirkt genauso gut wie der Vergleich mit dem Ziel, und mehr braucht es nicht. Es gibt keine Studien zu wöchentlichen Rückblicken auf persönliche Ziele, deshalb kennzeichnen wir ihn als experimentell.",
+      "evidencia": [
+        "Harkin et al., 2016 (Vergleich mit der eigenen Vergangenheit)",
+        "Wrosch, Scheier & Miller, 2013"
+      ],
+      "limites": "Keine Studien zu wöchentlichen Rückblicken auf persönliche Ziele: experimentell."
+    },
+    {
+      "clave": "nuevo_comienzo",
+      "nombre": "Nach einer Pause weitermachen",
+      "experimental": true,
+      "confianza": "Mittel",
+      "finalidad": "Ohne Vorwurf zurückkehren; erst nach ≥ 14 Tagen an einen zeitlichen Einschnitt anknüpfen.",
+      "explicacion": "Wenn du die App ein paar Tage nicht geöffnet hast, zeigt dir Remanso ohne Vorwürfe, was offen ist, und lässt dich weitermachen, neu planen oder schließen. Einige Studien deuten darauf hin, dass besondere Daten (ein Montag, ein neuer Monat) beim Neuanfang helfen, aber die Evidenz ist schwach, und ein „Neustart“ kann denen schaden, bei denen es gut lief; deshalb wird er nur nach einer langen Pause vorgeschlagen.",
+      "evidencia": [
+        "Dai, Milkman & Riis, 2014 (korrelativ)",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "Korrelative Evidenz; ein „Neustart“ schadet nach guter Leistung."
+    },
+    {
+      "clave": "revision_objetivo",
+      "nombre": "Zielüberprüfung",
+      "experimental": false,
+      "confianza": "Mittel",
+      "finalidad": "Beibehalten, anpassen, pausieren oder schließen, ohne Urteil.",
+      "explicacion": "Von Zeit zu Zeit entscheiden, ob ein Ziel beibehalten, angepasst, pausiert oder geschlossen wird. Ein Ziel loszulassen, das nicht mehr passt, ist kein Aufgeben: Es gibt Evidenz, dass rechtzeitiges Loslassen dem Wohlbefinden guttut. Remanso bietet die Überprüfung an; die Entscheidung liegt immer bei dir.",
+      "evidencia": [
+        "Kwasnicka et al., 2016",
+        "Wrosch et al., 2003"
+      ],
+      "limites": "Rät nicht zum Aufgeben; Schließen ist die Entscheidung der Person."
+    },
+    {
+      "clave": "entorno_checklist",
+      "nombre": "Änderungen in der Umgebung",
+      "experimental": false,
+      "confianza": "Hoch",
+      "finalidad": "Die Situation vorher zu ändern, ist wirksamer, als im Moment zu widerstehen.",
+      "explicacion": "Die Situation zu ändern, bevor der Impuls kommt (das Handy in einem anderen Zimmer lassen, nicht im Haus haben, was du nicht nehmen willst), wirkt besser, als im Moment zu widerstehen. Bei der Vorbereitung des Impulsbereichs kannst du notieren, welche Änderungen du in deiner Umgebung vorgenommen hast, und Remanso erinnert dich daran, wenn du das Muster anschaust.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016",
+        "Carter & Tiffany, 1999 (Reizreaktivität, d = 0,92)"
+      ],
+      "limites": "Hängt davon ab, was die Person in ihrer Umgebung ändern kann."
+    },
+    {
+      "clave": "pausa_stop",
+      "nombre": "STOP-Pause",
+      "experimental": false,
+      "confianza": "Mittel",
+      "finalidad": "Den Automatismus in den ersten Sekunden eines Impulses unterbrechen.",
+      "explicacion": "Vier Schritte für die ersten Sekunden eines Impulses: anhalten, einen Schritt zurücktreten, bemerken, was du fühlst und wo, und erst dann entscheiden. Es stammt aus den Fertigkeiten der Dialektisch-Behavioralen Therapie; als eigenständige Selbsthilfe gibt es vorläufige Unterstützung, keine Studien. In Remanso ist es der erste Schritt jeder Episode.",
+      "evidencia": [
+        "Valentine et al., 2015 (Übersicht; vorläufige Unterstützung)",
+        "Linehan et al., 2015"
+      ],
+      "limites": "Keine Studien als eigenständige Selbsthilfe.",
+      "pasos": [
+        "Halt an.",
+        "Ein Schritt zurück.",
+        "Was spürst du, wo spürst du es?",
+        "Dann entscheidest du."
+      ]
+    },
+    {
+      "clave": "surfear_impulso",
+      "nombre": "Urge Surfing (auf der Welle des Impulses reiten)",
+      "experimental": false,
+      "confianza": "Mittel",
+      "finalidad": "Den Impuls beobachten, ohne ihm zu folgen oder ihn zu unterdrücken.",
+      "explicacion": "Den Impuls beobachten, als wäre er eine Welle, ohne ihm zu gehorchen und ohne ihn wegschieben zu wollen: wo du ihn spürst, welche Form er hat, wie er steigt und fällt. In einer Studie konsumierten die Teilnehmenden, die das übten, weniger, obwohl der Drang nicht nachließ. Genau darauf kommt es an: Es geht nicht darum, dass er verschwindet, sondern darum, nicht automatisch zu handeln.",
+      "evidencia": [
+        "Bowen & Marlatt, 2009 (RCT N = 123: weniger Konsum, ohne dass der Drang nachließ)",
+        "Tapper, 2018"
+      ],
+      "limites": "Die Intensität sinkt womöglich nicht; kurze Übungen (unerwünschte Ereignisse bei langer Meditation, Farias et al., 2020).",
+      "pasos": [
+        "Bemerke den Impuls. Du musst nichts mit ihm tun.",
+        "Wo spürst du ihn im Körper? Welche Form hat er: Druck, Wärme, Unruhe?",
+        "Atme und betrachte ihn wie eine Welle: Er kann steigen und fallen. Deine Aufgabe ist, ihn anzuschauen, nicht, ihm zu gehorchen.",
+        "Vielleicht lässt er nicht nach. Was du übst, ist, nicht automatisch zu handeln."
+      ]
+    },
+    {
+      "clave": "respiracion_lenta",
+      "nombre": "Langsames Atmen",
+      "experimental": false,
+      "confianza": "Mittel",
+      "finalidad": "Die körperliche Aktivierung für ein paar Minuten senken.",
+      "explicacion": "Langsamer atmen als sonst, etwa vier Sekunden beim Einatmen und sechs beim Ausatmen, drei bis fünf Minuten lang. Das senkt die Aktivierung des Körpers messbar; nicht belegt ist, dass es für sich allein ein Verhalten verändert. In Remanso gibt dir ein Kreis den Rhythmus vor. Wenn dir schwindelig wird, atme wieder normal.",
+      "evidencia": [
+        "Laborde et al., 2022 (Metaanalyse k = 223 zu langsamem Atmen)"
+      ],
+      "limites": "Physiologischer Effekt; keine Verhaltensstudien zur Selbsthilfe.",
+      "pasos": [
+        "Vier Sekunden ein, sechs aus.",
+        "Drei bis fünf Minuten wiederholen, ohne zu forcieren.",
+        "Wenn dir schwindelig wird, atme normal."
+      ]
+    },
+    {
+      "clave": "distraccion_concreta",
+      "nombre": "Den Ort wechseln oder etwas anderes tun",
+      "experimental": false,
+      "confianza": "Mittel",
+      "finalidad": "Mit einer vorher gewählten Alternative aus der Situation herausgehen.",
+      "explicacion": "Aus der Situation herausgehen und etwas anderes tun, das vorher gewählt wurde: dir das Gesicht waschen, auf den Balkon gehen, jemanden anrufen. Das wirkt viel besser, wenn die Alternative feststeht, bevor der Impuls kommt; deshalb wird sie in Ruhe vorbereitet und dann als Weg angeboten.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016 (Veränderung der Situation)"
+      ],
+      "limites": "Wirkt besser mit konkreten, vorher vorbereiteten Alternativen."
+    },
+    {
+      "clave": "espera_activa",
+      "nombre": "Aktives Abwarten mit Neubewertung und Zukunftsbild",
+      "experimental": false,
+      "confianza": "Mittel",
+      "finalidad": "Zwischen Impuls und Handlung Zeit mit Inhalt legen.",
+      "explicacion": "Zeit zwischen Impuls und Handlung legen, aber mit Inhalt: daran denken, wie es dir in einer Stunde oder nächste Woche geht, oder die Situation anders deuten. An die Folgen zu denken und sich die Zukunft vorzustellen, verringert in Studien das Verlangen. Eine optimale Dauer gibt es nicht; zehn Minuten sind eine Konvention, und das Verlangen lässt womöglich nicht nach.",
+      "evidencia": [
+        "Kober et al., 2010 (an Folgen denken verringert das Craving)",
+        "Colton et al., 2024 (g = 0,55 sich die Zukunft vorstellen)",
+        "Lundahl & Greenwald, 2016 (das Verlangen bleibt nach 30 min hoch)"
+      ],
+      "limites": "Keine optimale Wartezeit; 10 min sind eine praktische Konvention; das Verlangen lässt womöglich nicht nach.",
+      "pasos": [
+        "Wenn ich es jetzt tue, wie geht es mir in einer Stunde? Und nächste Woche?",
+        "Wie lässt sich das, was gerade passiert, noch anders sehen?"
+      ]
+    },
+    {
+      "clave": "respuesta_competidora",
+      "nombre": "Gegenreaktion",
+      "experimental": false,
+      "confianza": "Hoch",
+      "finalidad": "Eine motorische Gewohnheit durch eine unvereinbare Geste ersetzen.",
+      "explicacion": "Für körperliche Gewohnheiten (Nägelkauen, an Haut oder Haaren zupfen): die Geste durch eine unvereinbare ersetzen, etwa die Faust ballen oder die Hände ein paar Sekunden lang zusammendrücken. Für diese Art von Gewohnheiten gut belegt; für komplexere Verhaltensweisen nicht geeignet.",
+      "evidencia": [
+        "Bate et al., 2011 (d = 0,80)",
+        "Moritz et al., 2023 (N = 334, d ≈ 0,5)"
+      ],
+      "limites": "Für motorische Gewohnheiten (Nägel, Haut, Haare); nicht für komplexe Verhaltensweisen."
+    },
+    {
+      "clave": "pantalla_desliz",
+      "nombre": "Nach einem Ausrutscher",
+      "experimental": false,
+      "confianza": "Mittel",
+      "finalidad": "Ohne Schuld festhalten und einen Hinweis für das nächste Mal gewinnen.",
+      "explicacion": "Das erscheint, wenn du markierst, dass du getan hast, was du vermeiden wolltest. Ein Ausrutscher ist eine Information: was davor war, was du nächstes Mal anders machen kannst und, wenn du Schuld spürst, ein Satz, um sie loszulassen. Schuld hilft nicht beim Wiedereinstieg; anzuschauen, was passiert ist, schon.",
+      "evidencia": [
+        "Witkiewitz & Marlatt, 2004",
+        "Sirois, Kitner & Hirsch, 2015",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "Für Selbstmitgefühl gibt es korrelative Evidenz; die Formulierung ist gut begründet."
+    },
+    {
+      "clave": "cierre_del_dia",
+      "nombre": "Tagesabschluss",
+      "experimental": false,
+      "confianza": "Mittel",
+      "finalidad": "Was am Tag geschah, eine Sache, die funktioniert hat, und Offenes schriftlich.",
+      "explicacion": "Ein paar Fragen am Ende des Tages: was passiert ist, was funktioniert hat und was offen bleibt, schriftlich. Offenes aufzuschreiben, half in einer kleinen Studie, schneller einzuschlafen. Du schaltest es in den Einstellungen ein und beantwortest es unter Rückblick, ohne alles beantworten zu müssen.",
+      "evidencia": [
+        "Scullin et al., 2018 (To-do-Liste: Einschlaflatenz 15,8 vs. 25,1 min, d = 0,63)",
+        "Seligman et al., 2005"
+      ],
+      "limites": "Nur eine kleine Studie zur Wirkung auf den Schlaf."
+    },
+    {
+      "clave": "apertura_del_dia",
+      "nombre": "Tagesbeginn",
+      "experimental": true,
+      "confianza": "Niedrig",
+      "finalidad": "Eine Priorität wählen und ein Hindernis vorwegnehmen.",
+      "explicacion": "Zu Beginn des Tages eine Priorität wählen und ein Hindernis vorwegnehmen. Das stützt sich auf die Logik der Wenn-dann-Pläne, aber es gibt keine direkten Studien zu „Morgenvorsätzen“; deshalb ist es experimentell.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (wegen des Wenn-dann-Anteils)"
+      ],
+      "limites": "Keine direkten Studien zu „Morgenvorsätzen“."
+    },
+    {
+      "clave": "tres_cosas_buenas",
+      "nombre": "Eine Sache, die gut lief",
+      "experimental": false,
+      "confianza": "Niedrig",
+      "finalidad": "Etwas beschreiben, das gut lief, und was es möglich gemacht hat.",
+      "explicacion": "Etwas beschreiben, das gut lief, und was es möglich gemacht hat. Die Effekte sind klein, und entscheidend ist das Beschreiben, nicht das Analysieren. Es ist Teil des Tagesabschlusses.",
+      "evidencia": [
+        "Seligman et al., 2005",
+        "Cregg & Cheavens, 2021 (kleine Effekte)"
+      ],
+      "limites": "Kleine Effekte; beschreiben, nicht analysieren (Lyubomirsky et al., 2006)."
+    },
+    {
+      "clave": "escritura_expresiva",
+      "nombre": "Über etwas Schweres schreiben",
+      "experimental": true,
+      "confianza": "Niedrig",
+      "finalidad": "Drei- oder viermal 15–20 Minuten über etwas schreiben, das belastet.",
+      "explicacion": "Drei- oder viermal 15 bis 20 Minuten über etwas schreiben, das dich belastet. Langfristig kann es helfen; direkt danach nimmt das Unbehagen meist zu. Es ist nichts für schwere Traumata ohne Begleitung. In Remanso ist es eine Art von Tagebucheintrag, die du selbst wählst.",
+      "evidencia": [
+        "Smyth, 1998 (d = 0,47; unmittelbares Unbehagen d = 0,84)",
+        "Frattaroli, 2006 (r = 0,075)"
+      ],
+      "limites": "Kann das Unbehagen kurzfristig verstärken; nicht für Traumata ohne Begleitung."
+    },
+    {
+      "clave": "revision_aplazamientos",
+      "nombre": "Mehrmals verschobene Aufgabe",
+      "experimental": false,
+      "confianza": "Mittel",
+      "finalidad": "Ohne Schuld anschauen, was eine Aufgabe schwierig macht.",
+      "explicacion": "Wenn eine Aufgabe dreimal verschoben wurde, bietet Remanso eine Minute an, um ohne Schuld anzuschauen, was sie schwierig macht: Ist sie zu groß? Ist sie schlecht definiert? Ist sie nicht mehr wichtig? Aufschieben sagt meist etwas über die Aufgabe, nicht über dich. Die Schwelle von drei ist eine Designentscheidung.",
+      "evidencia": [
+        "Steel, 2007",
+        "Sirois & Pychyl, 2013",
+        "Wohl, Pychyl & Bennett, 2010"
+      ],
+      "limites": "Die Schwelle von drei Verschiebungen ist eine Designentscheidung, keine Zahl aus der Literatur."
+    },
+    {
+      "clave": "diario_sueno",
+      "nombre": "Schlaftagebuch und Regelmäßigkeit",
+      "experimental": false,
+      "confianza": "Hoch",
+      "finalidad": "Zubettgeh- und Aufstehzeiten festhalten; auf die Regelmäßigkeit schauen.",
+      "explicacion": "Notieren, wann du zu Bett gehst und aufstehst, und auf die Regelmäßigkeit schauen, die wichtiger ist, als sie scheint. Ohne Schlafbewertungen und ohne Schlafphasen: Das kann eine App wie diese nicht messen.",
+      "evidencia": [
+        "Carney et al., 2012 (Consensus Sleep Diary)",
+        "Phillips et al., 2017",
+        "Windred et al., 2024"
+      ],
+      "limites": "Ohne Schlafbewertungen oder Schlafphasen; Schlafrestriktion ist eine klinische Methode."
+    },
+    {
+      "clave": "recordatorio_accionable",
+      "nombre": "Erinnerung als Auslöser",
+      "experimental": false,
+      "confianza": "Mittel",
+      "finalidad": "Wöchentliche, selbst gewählte Hinweise mit dem genauen Wortlaut des Plans.",
+      "explicacion": "Erinnerungen wirken besser, wenn es wenige sind, wenn du sie selbst gewählt hast und wenn sie genau sagen, was zu tun ist (den Wortlaut deines Plans). Eine tägliche Erinnerung wirkt nicht besser als eine wöchentliche, und der Effekt nutzt sich in Wochen ab. Deshalb wiederholt Remanso dieselbe Erinnerung nicht öfter als zweimal.",
+      "evidencia": [
+        "Thakkar et al., 2016 (OR 2,11)",
+        "Pop-Eleches et al., 2011 (wöchentlich besser als täglich)",
+        "Klasnja et al., 2019 (der Effekt lässt nach)"
+      ],
+      "limites": "Gewöhnung innerhalb von Wochen; dieselbe Erinnerung wird nicht öfter als zweimal wiederholt."
+    }
+  ]
+}

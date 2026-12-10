@@ -1,0 +1,58 @@
+/** Textos de: sounds. */
+export const sounds = {
+  title: 'Sons',
+  tabsLabel: 'Tipo',
+  usesLabel: 'Para quê',
+  uses: {
+    write: 'Escrever',
+    calm: 'Acalmar',
+    sleep: 'Dormir',
+    meditate: 'Meditar',
+  },
+  families: {
+    rain: 'Chuva',
+    nature: 'Natureza',
+    noise: 'Ruído contínuo',
+  },
+  /** Ambientes sintetizados, por id. */
+  sounds: {
+    rain_soft: { name: 'Chuva suave', desc: 'Gotas finas e um fundo constante, como uma tarde de chuva atrás da janela.' },
+    rain_heavy: { name: 'Chuva forte', desc: 'Mais densa e grave; abafa melhor os ruídos à volta.' },
+    storm: { name: 'Trovoada distante', desc: 'Chuva forte com trovões de vez em quando, ao longe.' },
+    waves: { name: 'Ondas', desc: 'Ondas que chegam e se retiram, cada uma um pouco diferente.' },
+    wind: { name: 'Vento', desc: 'Vento que sobe e desce devagar, sem rajadas bruscas.' },
+    stream: { name: 'Riacho', desc: 'Água que corre entre pedras, viva mas regular.' },
+    fire: { name: 'Lareira', desc: 'Um fundo grave e o crepitar da lenha, de quando em quando.' },
+    brown: { name: 'Ruído browniano', desc: 'Grave e redondo, como um avião ao longe. O que menos cansa.' },
+    pink: { name: 'Ruído rosa', desc: 'Equilibrado, parecido com uma cascata ao longe.' },
+    grey: { name: 'Ruído cinzento', desc: 'Ajustado para soar igualmente forte em todas as frequências ao ouvido.' },
+    white: { name: 'Ruído branco', desc: 'Todas as frequências por igual; mais agudo e presente.' },
+  },
+  /** Faixas musicais, por id. */
+  tracks: {
+    'pagina-en-blanco': { title: 'Página em branco', desc: 'Piano de feltro e Rhodes sobre um pulso lento e suave; nada que exija atenção.' },
+    orilla: { title: 'Beira-mar', desc: 'Cordas longas e um piano com muito ar, sem ritmo; quieta e calorosa.' },
+    'bajo-la-manta': { title: 'Debaixo da manta', desc: 'Uma camada grave e quente que muda muito devagar; sem melodia nem ritmo.' },
+    'cuerdas-de-nailon': { title: 'Cordas de nylon', desc: 'Guitarra de nylon dedilhada com um padrão simples, contrabaixo e vassourinhas ao longe; regular e próxima.' },
+    'tarde-de-domingo': { title: 'Tarde de domingo', desc: 'Piano solo de feltro, arpejos lentos e muito silêncio entre as frases; calorosa, sem dramatismo.' },
+    'marea-baja': { title: 'Maré baixa', desc: 'Uma camada quente com um pulso lento e abafado, como um batimento cardíaco; hipnótica e constante.' },
+    templo: { title: 'Templo', desc: 'Bordão de tanpura, taças tibetanas de vez em quando e silêncios longos; seca e serena.' },
+    quietud: { title: 'Quietude', desc: 'Um único bordão sustentado, com harmónicos que se movem devagar e um gongo ao longe; quase nada acontece.' },
+  },
+  /** Tempo até desligar: «28 min», «1 h 05 min», «menos de um minuto». */
+  remainingLessThanMinute: 'menos de um minuto',
+  remainingMinutes: '{m} min',
+  remainingHours: '{h} h',
+  remainingHoursMinutes: '{h} h {m} min',
+  timerMinutes: '{m} min',
+  trackPlay: 'Reproduzir {title}',
+  trackPause: 'Pausar {title}',
+  trackDesc: '{desc} · {duration}',
+  unsavedAnnounce: 'Removida deste dispositivo.',
+  savedAnnounce: 'Guardada neste dispositivo.',
+  saveFailed: 'Não foi possível guardar.',
+  miniPaused: 'em pausa · {time}',
+  miniEnds: '{time} · desliga-se dentro de {t}',
+  albumMusic: 'Música',
+  albumSounds: 'Sons',
+};

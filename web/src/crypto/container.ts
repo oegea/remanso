@@ -104,16 +104,32 @@ export async function seal(plain: Uint8Array, key: CryptoKey, params: KdfParams,
 
 /** Lee sólo la cabecera (no necesita la clave): para derivar antes de descifrar. */
 export function readHeader(blob: Uint8Array): Container & { nonce: Uint8Array; cipher: Uint8Array } {
-  for (let i = 0; i < MAGIC.length; i++) if (blob[i] !== MAGIC[i]) throw new Error('no es un archivo de Remanso');
+  for (let i = 0; i < MAGIC.length; i++) if (blob[i] !== MAGIC[i]) throw new BadFile('notRemanso');
   let o = MAGIC.length;
   const hlen = new DataView(blob.buffer, blob.byteOffset).getUint32(o, true); o += 4;
-  if (hlen > 64 * 1024 || o + hlen + 12 > blob.length) throw new Error('archivo dañado');
+  if (hlen > 64 * 1024 || o + hlen + 12 > blob.length) throw new BadFile('damaged');
   const header = JSON.parse(new TextDecoder().decode(blob.subarray(o, o + hlen))) as { kdf: KdfParams; meta: Record<string, string | number> };
   o += hlen;
   const nonce = blob.subarray(o, o + 12); o += 12;
   const cipher = blob.subarray(o);
-  if (!header.kdf || header.kdf.algorithm !== 'argon2id') throw new Error('parámetros de derivación no soportados');
+  if (!header.kdf || header.kdf.algorithm !== 'argon2id') throw new BadFile('unsupported');
   return { params: header.kdf, meta: header.meta ?? {}, nonce, cipher };
+}
+
+/**
+ * El archivo no se puede abrir (no es de Remanso, está dañado o usa parámetros que no se
+ * conocen). Este módulo también lo carga el hilo de derivación, que no tiene los textos de la
+ * interfaz: el mensaje queda en español para depurar y la interfaz lo traduce por `reason`
+ * (`errorText` en app/session).
+ */
+export type BadFileReason = 'notRemanso' | 'damaged' | 'unsupported';
+const BAD_FILE: Record<BadFileReason, string> = {
+  notRemanso: 'no es un archivo de Remanso',
+  damaged: 'archivo dañado',
+  unsupported: 'parámetros de derivación no soportados',
+};
+export class BadFile extends Error {
+  constructor(public readonly reason: BadFileReason) { super(BAD_FILE[reason]); }
 }
 
 export class WrongPassword extends Error {

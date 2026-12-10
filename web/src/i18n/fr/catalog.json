@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "nota": "Catalogue déclaratif des techniques. Origine et limites dans docs/research/interventions.md et evidence-matrix.md. Les chiffres proviennent uniquement de sources lues.",
+  "tecnicas": [
+    {
+      "clave": "registro_conducta",
+      "nombre": "Suivi de l’action",
+      "experimental": false,
+      "confianza": "Élevée",
+      "finalidad": "Noter si l’action a été faite, sur le moment, d’un geste.",
+      "explicacion": "Il s’agit de noter, d’un seul toucher, si tu as fait aujourd’hui l’action que tu t’étais proposée. Cela paraît peu de chose, mais c’est l’un des points les mieux étudiés : le simple fait de noter un comportement rend plus probable qu’il se répète. Dans Remanso, c’est la coche quotidienne de chaque action, sans séries ni scores.",
+      "evidencia": [
+        "Harkin et al., 2016 (d+ = 0,40 ; noter le comportement change le comportement)",
+        "Michie et al., 2009"
+      ],
+      "limites": "Effet faible à modéré ; mesuré presque toujours dans des interventions accompagnées."
+    },
+    {
+      "clave": "meta_proceso",
+      "nombre": "Objectif comportemental précis",
+      "experimental": false,
+      "confianza": "Élevée",
+      "finalidad": "Formuler l’objectif comme un comportement concret avec une fréquence hebdomadaire.",
+      "explicacion": "Au lieu d’un résultat (« perdre cinq kilos »), l’objectif se formule comme quelque chose que tu fais et qui dépend de toi (« marcher une demi-heure, trois fois par semaine »). Les objectifs concrets, avec une fréquence hebdomadaire, fonctionnent mieux que les objectifs vagues ou ceux qui exigent « tous les jours ». C’est ainsi que Remanso te demande de définir les actions d’un objectif.",
+      "evidencia": [
+        "Locke & Latham, 2002",
+        "Epton et al., 2017 (d = 0,34)"
+      ],
+      "limites": "Les objectifs difficiles n’aident que s’ils semblent atteignables ; jamais « tous les jours » par défaut."
+    },
+    {
+      "clave": "senal_contexto",
+      "nombre": "Signal de contexte",
+      "experimental": false,
+      "confianza": "Élevée",
+      "finalidad": "Associer l’action à un moment, un lieu ou une action préalable stable.",
+      "explicacion": "Une habitude se forme quand une action suit toujours le même signal : un moment, un lieu ou quelque chose que tu fais déjà (« après le petit-déjeuner »). À force de la répéter à cet endroit, l’action finit par se faire toute seule. Cela prend des semaines ou des mois et varie beaucoup d’une personne à l’autre ; sauter un jour ne défait rien. C’est pourquoi chaque action dans Remanso peut avoir son signal.",
+      "evidencia": [
+        "Lally et al., 2010",
+        "Wood & Neal, 2016",
+        "Gardner et al., 2012"
+      ],
+      "limites": "L’automatisation prend des semaines ou des mois et varie beaucoup ; sauter un jour ne la défait pas."
+    },
+    {
+      "clave": "plan_si_entonces",
+      "nombre": "Plan si–alors",
+      "experimental": false,
+      "confianza": "Élevée",
+      "finalidad": "Confier le démarrage d’un comportement à un signal concret.",
+      "explicacion": "Un plan si–alors (ou intention de mise en œuvre) est une phrase du type « Si [situation concrète], alors [action concrète] » : « Si j’arrive à la maison à 19:00, alors je mets mes baskets ». Décider à l’avance quand et où tu feras quelque chose confie le démarrage à la situation, et non à l’envie du moment. C’est l’une des techniques les mieux soutenues par la recherche. Cela fonctionne mal si la situation est vague (« quand je pourrai »). Dans Remanso, ils s’écrivent dans l’onglet Plans de chaque objectif, et à 7 et 14 jours on te demande si cela a aidé.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (d = 0,65)",
+        "Sheeran, Listrom & Gollwitzer, 2025",
+        "Milkman et al., 2011 (date et heure)"
+      ],
+      "limites": "Échoue si la situation est vague (« quand je pourrai ») ; ne vérifie pas si le plan a été suivi."
+    },
+    {
+      "clave": "automaticidad_srbai",
+      "nombre": "Vérification de l’automaticité (SRBAI)",
+      "experimental": false,
+      "confianza": "Moyenne",
+      "finalidad": "Mesurer si une action devient une habitude sans compter les jours d’affilée.",
+      "explicacion": "Quatre questions brèves pour savoir si une action commence à se faire toute seule, sans avoir à y penser. C’est une mesure, pas un diplôme : Remanso ne déclare jamais que quelque chose « est déjà une habitude ». On y répond depuis Bilan quand on veut la comparer à la fois précédente.",
+      "evidencia": [
+        "Gardner et al., 2012 (4 items, α ≥ 0,80)"
+      ],
+      "limites": "C’est une mesure, pas un seuil : l’application ne déclare pas « c’est déjà une habitude »."
+    },
+    {
+      "clave": "revision_semanal",
+      "nombre": "Bilan hebdomadaire",
+      "experimental": true,
+      "confianza": "Moyenne",
+      "finalidad": "Comparer la semaine à la précédente et décider d’un petit changement.",
+      "explicacion": "Une fois par semaine, regarder ce qui s’est passé par rapport à la semaine précédente et décider d’un petit changement. Se comparer à son propre passé fonctionne aussi bien que se comparer à l’objectif, et il n’en faut pas plus. Il n’existe pas d’essais sur les bilans hebdomadaires d’objectifs personnels, c’est pourquoi nous l’indiquons comme expérimental.",
+      "evidencia": [
+        "Harkin et al., 2016 (se comparer à son propre passé)",
+        "Wrosch, Scheier & Miller, 2013"
+      ],
+      "limites": "Pas d’essais sur le bilan hebdomadaire d’objectifs personnels : expérimental."
+    },
+    {
+      "clave": "nuevo_comienzo",
+      "nombre": "Reprendre après une absence",
+      "experimental": true,
+      "confianza": "Moyenne",
+      "finalidad": "Revenir sans reproche ; s’ancrer à un repère temporel seulement après ≥ 14 jours.",
+      "explicacion": "Après quelques jours sans ouvrir l’application, Remanso te montre ce qui est en attente sans reproches et te laisse reprendre, replanifier ou clore. Certaines études suggèrent que les dates marquantes (un lundi, un nouveau mois) aident à repartir, mais les preuves sont faibles et un « nouveau départ » peut nuire à qui allait bien ; c’est pourquoi il n’est suggéré qu’après une longue absence.",
+      "evidencia": [
+        "Dai, Milkman & Riis, 2014 (corrélationnel)",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "Preuves corrélationnelles ; un « nouveau départ » nuit après de bonnes performances."
+    },
+    {
+      "clave": "revision_objetivo",
+      "nombre": "Bilan d’objectif",
+      "experimental": false,
+      "confianza": "Moyenne",
+      "finalidad": "Maintenir, ajuster, mettre en pause ou clore sans jugement.",
+      "explicacion": "De temps en temps, décider si un objectif est maintenu, ajusté, mis en pause ou clos. Laisser tomber un objectif qui ne convient plus, ce n’est pas abandonner : des données montrent que se désengager à temps préserve le bien-être. Remanso propose le bilan ; la décision t’appartient toujours.",
+      "evidencia": [
+        "Kwasnicka et al., 2016",
+        "Wrosch et al., 2003"
+      ],
+      "limites": "Ne conseille pas d’abandonner ; clore est une décision de la personne."
+    },
+    {
+      "clave": "entorno_checklist",
+      "nombre": "Changements dans l’environnement",
+      "experimental": false,
+      "confianza": "Élevée",
+      "finalidad": "Changer la situation à l’avance vaut mieux que résister sur le moment.",
+      "explicacion": "Changer la situation avant que l’impulsion n’apparaisse (laisser le téléphone dans une autre pièce, ne pas avoir à la maison ce que tu ne veux pas consommer) fonctionne mieux que résister sur le moment. Dans la préparation du module des impulsions, tu peux noter les changements que tu as faits dans ton environnement, et Remanso te les rappelle quand tu revois le schéma.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016",
+        "Carter & Tiffany, 1999 (réactivité aux signaux, d = 0,92)"
+      ],
+      "limites": "Dépend de ce que la personne peut changer dans son environnement."
+    },
+    {
+      "clave": "pausa_stop",
+      "nombre": "Pause STOP",
+      "experimental": false,
+      "confianza": "Moyenne",
+      "finalidad": "Rompre l’automatisme dans les premières secondes d’une impulsion.",
+      "explicacion": "Quatre étapes pour les premières secondes d’une impulsion : s’arrêter, prendre du recul, remarquer ce que tu ressens et où, et seulement ensuite décider. Cela vient des compétences de la thérapie comportementale dialectique ; en auto-assistance seule, le soutien est préliminaire, sans essais. C’est la première étape de chaque épisode dans Remanso.",
+      "evidencia": [
+        "Valentine et al., 2015 (revue ; soutien préliminaire)",
+        "Linehan et al., 2015"
+      ],
+      "limites": "Pas d’essais en auto-assistance seule.",
+      "pasos": [
+        "Arrête-toi.",
+        "Prends du recul.",
+        "Que remarques-tu, où le sens-tu ?",
+        "Ensuite, tu décides."
+      ]
+    },
+    {
+      "clave": "surfear_impulso",
+      "nombre": "Surfer sur l’impulsion",
+      "experimental": false,
+      "confianza": "Moyenne",
+      "finalidad": "Observer l’impulsion sans agir ni la réprimer.",
+      "explicacion": "Observer l’impulsion comme une vague, sans lui obéir et sans chercher à l’écarter : où tu la sens, quelle forme elle a, comment elle monte et redescend. Dans un essai, les personnes qui l’ont pratiqué ont moins consommé, même si l’envie ne baissait pas. C’est ça l’important : il ne s’agit pas qu’elle disparaisse, mais de ne pas agir en pilote automatique.",
+      "evidencia": [
+        "Bowen & Marlatt, 2009 (ECR N = 123 : moins de consommation sans baisse de l’envie)",
+        "Tapper, 2018"
+      ],
+      "limites": "L’intensité peut ne pas baisser ; pratiques brèves (événements indésirables en méditation longue, Farias et al., 2020).",
+      "pasos": [
+        "Remarque l’impulsion. Tu n’as rien à en faire.",
+        "Où la sens-tu dans ton corps ? Quelle forme a-t-elle : pression, chaleur, agitation ?",
+        "Respire et regarde-la comme une vague : elle peut monter et redescendre. Ton rôle est de la regarder, pas de lui obéir.",
+        "Il se peut qu’elle ne baisse pas. Ce que tu entraînes, c’est ne pas agir en pilote automatique."
+      ]
+    },
+    {
+      "clave": "respiracion_lenta",
+      "nombre": "Respiration lente",
+      "experimental": false,
+      "confianza": "Moyenne",
+      "finalidad": "Réduire l’activation physiologique pendant quelques minutes.",
+      "explicacion": "Respirer plus lentement que d’habitude, environ quatre secondes à l’inspiration et six à l’expiration, pendant trois à cinq minutes. Cela réduit l’activation du corps de façon mesurable ; ce qui n’est pas démontré, c’est que cela change un comportement à soi seul. Dans Remanso, un cercle te donne le rythme. Si tu as la tête qui tourne, reviens à une respiration normale.",
+      "evidencia": [
+        "Laborde et al., 2022 (méta-analyse k = 223 sur la respiration lente)"
+      ],
+      "limites": "Effet physiologique ; pas d’essais comportementaux en auto-assistance.",
+      "pasos": [
+        "Quatre secondes pour inspirer, six pour expirer.",
+        "Répète pendant trois à cinq minutes, sans forcer.",
+        "Si tu as la tête qui tourne, respire normalement."
+      ]
+    },
+    {
+      "clave": "distraccion_concreta",
+      "nombre": "Changer d’endroit ou faire autre chose",
+      "experimental": false,
+      "confianza": "Moyenne",
+      "finalidad": "Sortir de la situation avec une alternative choisie à l’avance.",
+      "explicacion": "Sortir de la situation et faire autre chose, choisi à l’avance : te passer de l’eau sur le visage, sortir sur le balcon, appeler quelqu’un. Cela fonctionne bien mieux si l’alternative est décidée avant que l’impulsion n’arrive ; c’est pourquoi elle se prépare à tête reposée et est ensuite proposée comme une voie.",
+      "evidencia": [
+        "Duckworth, Gendler & Gross, 2016 (modification de la situation)"
+      ],
+      "limites": "Fonctionne mieux avec des alternatives concrètes préparées à l’avance."
+    },
+    {
+      "clave": "espera_activa",
+      "nombre": "Attente active avec réévaluation et image future",
+      "experimental": false,
+      "confianza": "Moyenne",
+      "finalidad": "Mettre un temps rempli de contenu entre l’impulsion et l’action.",
+      "explicacion": "Mettre du temps entre l’impulsion et l’action, mais un temps rempli : penser à comment tu seras dans une heure ou la semaine prochaine, ou chercher une autre lecture de ce qui se passe. Penser aux conséquences et imaginer l’avenir réduisent l’envie dans les études. Il n’y a pas de durée optimale ; dix minutes est une convention, et l’envie peut ne pas baisser.",
+      "evidencia": [
+        "Kober et al., 2010 (penser aux conséquences réduit le craving)",
+        "Colton et al., 2024 (g = 0,55 imaginer l’avenir)",
+        "Lundahl & Greenwald, 2016 (l’envie reste élevée au bout de 30 min)"
+      ],
+      "limites": "Pas de durée d’attente optimale ; 10 min est une convention pratique ; l’envie peut ne pas baisser.",
+      "pasos": [
+        "Si je le fais maintenant, comment serai-je dans une heure ? Et la semaine prochaine ?",
+        "Quelle autre lecture peut-on faire de ce qui se passe ?"
+      ]
+    },
+    {
+      "clave": "respuesta_competidora",
+      "nombre": "Réponse concurrente",
+      "experimental": false,
+      "confianza": "Élevée",
+      "finalidad": "Remplacer une habitude motrice par un geste incompatible.",
+      "explicacion": "Pour les habitudes du corps (se ronger les ongles, toucher sa peau ou ses cheveux) : remplacer le geste par un autre, incompatible, comme serrer le poing ou presser les mains l’une contre l’autre pendant quelques secondes. C’est bien soutenu pour ce type d’habitudes ; cela ne sert pas pour des comportements plus complexes.",
+      "evidencia": [
+        "Bate et al., 2011 (d = 0,80)",
+        "Moritz et al., 2023 (N = 334, d ≈ 0,5)"
+      ],
+      "limites": "Pour les habitudes motrices (ongles, peau, cheveux) ; pas pour les comportements complexes."
+    },
+    {
+      "clave": "pantalla_desliz",
+      "nombre": "Après un écart",
+      "experimental": false,
+      "confianza": "Moyenne",
+      "finalidad": "Noter sans culpabilité et en tirer un signal pour la prochaine fois.",
+      "explicacion": "Ce qui apparaît quand tu indiques que tu as bien fait ce que tu voulais éviter. Un écart est une donnée : ce qu’il y avait avant, ce que tu peux faire autrement la prochaine fois et, si tu ressens de la culpabilité, une phrase pour la laisser partir. La culpabilité n’aide pas à reprendre ; regarder ce qui s’est passé, si.",
+      "evidencia": [
+        "Witkiewitz & Marlatt, 2004",
+        "Sirois, Kitner & Hirsch, 2015",
+        "Silverman & Barasch, 2023"
+      ],
+      "limites": "L’autocompassion repose sur des preuves corrélationnelles ; la formulation, elle, est bien fondée."
+    },
+    {
+      "clave": "cierre_del_dia",
+      "nombre": "Clôture de la journée",
+      "experimental": false,
+      "confianza": "Moyenne",
+      "finalidad": "Les faits du jour, une chose qui a marché et ce qui reste à faire, par écrit.",
+      "explicacion": "Quelques questions en fin de journée : ce qui s’est passé, ce qui a marché et ce qui reste à faire, par écrit. Noter ce qui reste à faire a aidé à s’endormir plus vite dans un petit essai. Cela s’active dans Réglages et se remplit depuis Bilan, sans obligation de répondre à tout.",
+      "evidencia": [
+        "Scullin et al., 2018 (liste de choses à faire : latence d’endormissement 15,8 vs 25,1 min, d = 0,63)",
+        "Seligman et al., 2005"
+      ],
+      "limites": "Un seul petit essai pour l’effet sur le sommeil."
+    },
+    {
+      "clave": "apertura_del_dia",
+      "nombre": "Ouverture de la journée",
+      "experimental": true,
+      "confianza": "Faible",
+      "finalidad": "Choisir une priorité et anticiper un obstacle.",
+      "explicacion": "En début de journée, choisir une priorité et anticiper un obstacle. Cela s’appuie sur la logique des plans si–alors, mais il n’existe pas d’essais directs sur les « intentions du matin » ; c’est pourquoi c’est expérimental.",
+      "evidencia": [
+        "Gollwitzer & Sheeran, 2006 (pour la composante si–alors)"
+      ],
+      "limites": "Pas d’essais directs sur les « intentions du matin »."
+    },
+    {
+      "clave": "tres_cosas_buenas",
+      "nombre": "Une chose qui s’est bien passée",
+      "experimental": false,
+      "confianza": "Faible",
+      "finalidad": "Décrire quelque chose qui s’est bien passé et ce qui l’a rendu possible.",
+      "explicacion": "Décrire quelque chose qui s’est bien passé et ce qui l’a rendu possible. Les effets sont faibles, et la clé est de décrire, pas d’analyser. Cela fait partie de la clôture de la journée.",
+      "evidencia": [
+        "Seligman et al., 2005",
+        "Cregg & Cheavens, 2021 (effets faibles)"
+      ],
+      "limites": "Effets faibles ; décrire, pas analyser (Lyubomirsky et al., 2006)."
+    },
+    {
+      "clave": "escritura_expresiva",
+      "nombre": "Écrire sur quelque chose de difficile",
+      "experimental": true,
+      "confianza": "Faible",
+      "finalidad": "Écrire 15–20 minutes sur quelque chose qui pèse, trois ou quatre fois.",
+      "explicacion": "Écrire 15 ou 20 minutes, trois ou quatre fois, sur quelque chose qui pèse. À long terme, cela peut aider ; juste après, le malaise augmente souvent. Ce n’est pas fait pour des traumatismes graves sans accompagnement. Dans Remanso, c’est un type d’entrée du journal que tu choisis toi-même.",
+      "evidencia": [
+        "Smyth, 1998 (d = 0,47 ; malaise immédiat d = 0,84)",
+        "Frattaroli, 2006 (r = 0,075)"
+      ],
+      "limites": "Peut augmenter le malaise à court terme ; pas pour des traumatismes sans accompagnement."
+    },
+    {
+      "clave": "revision_aplazamientos",
+      "nombre": "Tâche reportée plusieurs fois",
+      "experimental": false,
+      "confianza": "Moyenne",
+      "finalidad": "Revoir sans culpabilité ce qui rend une tâche difficile.",
+      "explicacion": "Quand une tâche a été reportée trois fois, Remanso propose une minute pour regarder ce qui la rend difficile, sans culpabilité : est-elle trop grosse ? mal définie ? ne compte-t-elle plus ? Reporter dit généralement quelque chose de la tâche, pas de toi. Le seuil de trois est un choix de conception.",
+      "evidencia": [
+        "Steel, 2007",
+        "Sirois & Pychyl, 2013",
+        "Wohl, Pychyl & Bennett, 2010"
+      ],
+      "limites": "Le seuil de trois reports est un choix de conception, pas un chiffre issu de la littérature."
+    },
+    {
+      "clave": "diario_sueno",
+      "nombre": "Agenda du sommeil et régularité",
+      "experimental": false,
+      "confianza": "Élevée",
+      "finalidad": "Noter les heures de coucher et de lever ; regarder la régularité.",
+      "explicacion": "Noter à quelle heure tu te couches et te lèves et regarder la régularité, qui compte plus qu’il n’y paraît. Pas de score de sommeil ni de phases : une application comme celle-ci ne peut pas les mesurer.",
+      "evidencia": [
+        "Carney et al., 2012 (Consensus Sleep Diary)",
+        "Phillips et al., 2017",
+        "Windred et al., 2024"
+      ],
+      "limites": "Pas de score de sommeil ni de phases ; la restriction de sommeil relève de la clinique."
+    },
+    {
+      "clave": "recordatorio_accionable",
+      "nombre": "Le rappel comme signal",
+      "experimental": false,
+      "confianza": "Moyenne",
+      "finalidad": "Des rappels hebdomadaires, choisis par la personne, avec le texte exact du plan.",
+      "explicacion": "Les rappels fonctionnent mieux quand ils sont peu nombreux, choisis par toi et disent exactement quoi faire (le texte exact de ton plan). Un rappel quotidien ne fonctionne pas mieux qu’un rappel hebdomadaire, et l’effet s’émousse en quelques semaines. C’est pourquoi Remanso ne répète pas un même rappel plus de deux fois.",
+      "evidencia": [
+        "Thakkar et al., 2016 (OR 2,11)",
+        "Pop-Eleches et al., 2011 (hebdomadaire mieux que quotidien)",
+        "Klasnja et al., 2019 (l’effet s’estompe)"
+      ],
+      "limites": "Accoutumance en quelques semaines ; un même rappel n’est pas répété plus de deux fois."
+    }
+  ]
+}

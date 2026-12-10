@@ -1,0 +1,25 @@
+import type { Messages } from '../..';
+/** Testuak: today. */
+export const today: Messages['L']['today'] = {
+  write: 'Idatzi',
+  lastEntry: 'azken sarrera: {when}',
+  dueToday: 'gaur, {time}',
+  reminderClosed: 'Oroigarria itxi da.',
+  done: 'Eginda',
+  andMore: 'eta {n} gehiago',
+  actionDone: '{name}. Gaur eginda; ukitu egin gabe gisa markatzeko',
+  actionNotDone: '{name}. Egin gabe gisa markatuta; ukitu erregistroa kentzeko',
+  actionBlank: '{name}. Gaur erregistrorik gabe; ukitu eginda gisa markatzeko',
+  activeGoals: { one: 'helburu aktibo {n}', other: '{n} helburu aktibo' },
+  goalsDue: '{n} berrikusteko prest',
+  impulsesWeek: { one: 'bulkada-episodio {n} azken 7 egunetan', other: '{n} bulkada-episodio azken 7 egunetan' },
+  weeklyAvailable: 'Asteko berrikuspena prest',
+  supportNever: 'Ulertuta. Ez da berriro agertuko; esteka «Gehiago» atalean geratzen da.',
+  shortcuts: 'Lasterbideak',
+  shortcutImpulses: 'Bulkadak',
+  shortcutSounds: 'Soinuak',
+  shortcutTasks: 'Zereginak',
+  shortcutReview: 'Berrikuspena',
+  shortcutNotebooks: 'Koadernoak',
+  gotIt: 'Ulertuta',
+};

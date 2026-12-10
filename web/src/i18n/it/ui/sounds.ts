@@ -1,0 +1,58 @@
+/** Testi di: sounds. */
+export const sounds = {
+  title: 'Suoni',
+  tabsLabel: 'Tipo',
+  usesLabel: 'Per cosa',
+  uses: {
+    write: 'Scrivere',
+    calm: 'Calmarsi',
+    sleep: 'Dormire',
+    meditate: 'Meditare',
+  },
+  families: {
+    rain: 'Pioggia',
+    nature: 'Natura',
+    noise: 'Rumore continuo',
+  },
+  /** Ambienti sintetizzati, per id. */
+  sounds: {
+    rain_soft: { name: 'Pioggia leggera', desc: 'Gocce sottili e un fondo costante, come un pomeriggio di pioggia dietro la finestra.' },
+    rain_heavy: { name: 'Pioggia intensa', desc: 'Più fitta e grave; copre meglio i rumori intorno.' },
+    storm: { name: 'Temporale lontano', desc: 'Pioggia intensa con qualche tuono ogni tanto, lontano.' },
+    waves: { name: 'Onde', desc: 'Onde che arrivano e si ritirano, ognuna un po\' diversa.' },
+    wind: { name: 'Vento', desc: 'Vento che sale e scende piano, senza raffiche brusche.' },
+    stream: { name: 'Ruscello', desc: 'Acqua che scorre tra i sassi, viva ma regolare.' },
+    fire: { name: 'Fuoco nel camino', desc: 'Un fondo grave e il crepitio della legna, di tanto in tanto.' },
+    brown: { name: 'Rumore marrone', desc: 'Grave e rotondo, come un aereo lontano. Il meno faticoso.' },
+    pink: { name: 'Rumore rosa', desc: 'Equilibrato, simile a una cascata lontana.' },
+    grey: { name: 'Rumore grigio', desc: 'Regolato perché all\'orecchio suoni ugualmente forte su tutte le frequenze.' },
+    white: { name: 'Rumore bianco', desc: 'Tutte le frequenze in egual misura; più acuto e presente.' },
+  },
+  /** Brani musicali, per id. */
+  tracks: {
+    'pagina-en-blanco': { title: 'Pagina bianca', desc: 'Pianoforte con feltro e Rhodes su un battito lento e morbido; niente che reclami attenzione.' },
+    orilla: { title: 'Riva', desc: 'Archi lunghi e un pianoforte con molto respiro, senza ritmo; immobile e calda.' },
+    'bajo-la-manta': { title: 'Sotto la coperta', desc: 'Un tappeto sonoro grave e caldo che cambia molto lentamente; senza melodia né ritmo.' },
+    'cuerdas-de-nailon': { title: 'Corde di nylon', desc: 'Chitarra con corde di nylon pizzicata su uno schema semplice, contrabbasso e spazzole lontane; regolare e vicina.' },
+    'tarde-de-domingo': { title: 'Domenica pomeriggio', desc: 'Pianoforte solo con feltro, arpeggi lenti e molto silenzio tra le frasi; caldo, senza drammi.' },
+    'marea-baja': { title: 'Bassa marea', desc: 'Un tappeto sonoro caldo con un battito lento e ovattato, come un cuore; ipnotica e costante.' },
+    templo: { title: 'Tempio', desc: 'Bordone di tanpura, campane tibetane di tanto in tanto e lunghi silenzi; asciutta e serena.' },
+    quietud: { title: 'Quiete', desc: 'Un unico bordone tenuto, con armonici che si muovono piano e un gong lontano; non succede quasi nulla.' },
+  },
+  /** Tempo allo spegnimento: «28 min», «1 h 05 min», «meno di un minuto». */
+  remainingLessThanMinute: 'meno di un minuto',
+  remainingMinutes: '{m} min',
+  remainingHours: '{h} h',
+  remainingHoursMinutes: '{h} h {m} min',
+  timerMinutes: '{m} min',
+  trackPlay: 'Riproduci {title}',
+  trackPause: 'Metti in pausa {title}',
+  trackDesc: '{desc} · {duration}',
+  unsavedAnnounce: 'Rimosso da questo dispositivo.',
+  savedAnnounce: 'Salvato su questo dispositivo.',
+  saveFailed: 'Non è stato possibile salvare.',
+  miniPaused: 'in pausa · {time}',
+  miniEnds: '{time} · si spegne tra {t}',
+  albumMusic: 'Musica',
+  albumSounds: 'Suoni',
+};

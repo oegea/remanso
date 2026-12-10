@@ -48,5 +48,6 @@ describe('diario', () => {
     expect(diary.forGoal(db, 7, 5)[0].preview).toBe('cita larga');
     expect(diary.previewOf('a'.repeat(130))).toBe('a'.repeat(120) + '…');
     expect(diary.wordCount('# - hola, mundo 3')).toBe(3);
+    expect(diary.wordCount('今日は晴れ。walk 2')).toBe(7); // 5 caracteres + 2 palabras
   });
 });
